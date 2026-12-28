@@ -40,6 +40,8 @@ export const P = {
   pegang: { hands: { left: [0.55, 3.2, 1.25], right: [-0.55, 3.2, 1.25] }, poles: { left: [1, -0.3, 0], right: [-1, -0.3, 0] }, head: [0.06, 0, 0] },
 };
 
+/** Menguap di detik `at`: mulut membuka pelan, bertahan, menutup. Untuk `mulut` pada adegan. */
+export const nguap = (at, t, d = 1.7) => { const u = (t - at) / d; return u < 0 || u > 1 ? undefined : u < 0.1 || u > 0.93 ? 'small' : u < 0.24 || u > 0.82 ? 'uap' : 'nguap'; };
 /** Label kecil di papan 3D; huruf mengecil sendiri supaya muat. */
 export const label = (parent, str, w = 2.5, color = '#FFE27A', ink = '#1A1519', h = 0.95) => board(parent, w, h, 300 * w, (c, cw, ch) => {
   c.fillStyle = color; c.fillRect(0, 0, cw, ch); let size = ch * 0.58; text(c, str, -9999, 0, size);
@@ -48,7 +50,7 @@ export const label = (parent, str, w = 2.5, color = '#FFE27A', ink = '#1A1519', 
 /** Baris: [kunci, siapa, jeda sebelum, subtitle, { say, tag }]. Subtitle: | = ganti baris, *...* = oranye.
  *  say = yang diucapkan kalau beda dari subtitle; tag = gaya bicara. Subtitle kosong = napas atau tawa. */
 const spoken = ([, , , sub, o = {}]) => o.say || sub.replaceAll('*', '').replaceAll('|', ' ');
-const guess = (line) => (line[3] ? Math.max(0.35, 0.25 + (spoken(line).match(/[aiueo]/gi) || []).length / 5.7) : 0.45);
+const guess = (line) => line[4]?.lama ?? (line[3] ? Math.max(0.35, 0.25 + (spoken(line).match(/[aiueo]/gi) || []).length / 5.7) : 0.45);
 
 /** cut: { kunci: [dari, sampai] } dalam rekaman vo. Tanpa vo, lama bicara diperkirakan dari jumlah suku kata. */
 export async function direct({ lines, vo = null, cut = {}, beeps = () => [], build }) {
@@ -65,8 +67,9 @@ export async function direct({ lines, vo = null, cut = {}, beeps = () => [], bui
     return new Actor(models[name], options);
   };
   const palm = (name, side, z = 0.05) => models[name].userData.bones[`elbow${side}`].children[0].localToWorld(V(side === 'L' ? 1.05 : -1.05, 2.3, z));
+  const muka = (name, x = 0, y = -0.86, z = 0.8) => models[name].userData.bones.neck.children[0].localToWorld(V(x, 5.75 + y, z)); // titik di wajah; bawaannya mulut
   const grab = (name, side, obj, o) => hold(models[name], side, obj, o), press = (name, side, at, o) => touch(models[name], side, at, o);
-  const { scenes, shots, overlay = () => {}, cues = {} } = await build({ S, E, DURATION, renderer, scene, camera, models, actor, palm, grab, press, add: (o, receive) => { shadowed(o, receive); o.traverse((m) => { if (m.userData.floating) floating(m); }); scene.add(o); return o; } });
+  const { scenes, shots, overlay = () => {}, cues = {} } = await build({ S, E, DURATION, renderer, scene, camera, models, actor, palm, muka, grab, press, add: (o, receive) => { shadowed(o, receive); o.traverse((m) => { if (m.userData.floating) floating(m); }); scene.add(o); return o; } });
   const cap = await buildCap(scene, camera);
   const SUBS = lines.filter((l) => l[3]).map((l) => [l[0], l[3].split('|')]);
 
@@ -82,7 +85,7 @@ export async function direct({ lines, vo = null, cut = {}, beeps = () => [], bui
       const a = now.cast[name], on = !!a && (!now.hidden || !now.hidden(name, t));
       models[name].visible = on;
       if (!on) continue;
-      const rest = name === 'tara' ? 'flat' : 'smile', mouth = mouthAt(t, name, rest) || (name === 'tara' ? 'flat' : undefined);
+      const rest = name === 'tara' ? 'flat' : 'smile', mouth = now.mulut?.(name, t) || mouthAt(t, name, rest) || (name === 'tara' ? 'flat' : undefined);
       const laugh = name === 'gitu' && ((t > S.tawa && t < E.tawa) || t > E.hal + 0.15) ? Math.sin(t * 25) : 0;
       a.update(t, { mouth, shake: laugh });
     }

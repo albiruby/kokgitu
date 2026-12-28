@@ -19,7 +19,7 @@ export function timeline(phrases, tail = 1.6) {
   return { S, E, DURATION: Math.ceil((clock + tail) * FPS) / FPS };
 }
 
-/** url null = belum ada rekaman, hanya bunyi efek. silent: kunci yang berisi napas atau tawa. beeps: [detik, frekuensi, lama]. */
+/** url null = belum ada rekaman, hanya bunyi efek. silent: kunci yang berisi napas atau tawa. beeps: [detik, frekuensi, lama], atau [detik, frekuensi, lama, frekuensi akhir] untuk desis. */
 export async function mixVoice(url, phrases, { S, E, DURATION }, silent, beeps = []) {
   const ctx = new OfflineAudioContext(1, Math.round(RATE * DURATION), RATE);
   const buffer = url && await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer());
@@ -40,7 +40,14 @@ export async function mixVoice(url, phrases, { S, E, DURATION }, silent, beeps =
     const node = ctx.createBufferSource();
     node.buffer = buffer; node.connect(fade(S[key], E[key], level, 0.015)); node.start(S[key], from, to - from);
   }
-  for (const [at, freq, len] of beeps) {
+  const hiss = beeps.some((b) => b[3]) && ctx.createBuffer(1, RATE, RATE); // desis untuk seruput, kunyahan, dan embusan
+  if (hiss) { const d = hiss.getChannelData(0); let v = 1; for (let i = 0; i < d.length; i++) { v = (v * 16807) % 2147483647; d[i] = v / 1073741824 - 1; } }
+  for (const [at, freq, len, noise] of beeps) {
+    if (noise) { // [detik, frekuensi, lama, frekuensi akhir]
+      const src = ctx.createBufferSource(), band = ctx.createBiquadFilter(); src.buffer = hiss; src.loop = true;
+      band.type = 'bandpass'; band.Q.value = 1.6; band.frequency.setValueAtTime(freq, at); band.frequency.linearRampToValueAtTime(noise, at + len);
+      src.connect(band); band.connect(fade(at, at + len, 0.5, Math.min(0.06, len / 3))); src.start(at); src.stop(at + len); continue;
+    }
     const tone = ctx.createOscillator();
     tone.type = 'triangle'; tone.frequency.value = freq;
     tone.connect(fade(at, at + len, 0.32, 0.006)); tone.start(at); tone.stop(at + len);

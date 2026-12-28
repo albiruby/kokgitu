@@ -220,6 +220,8 @@ export const EXPRESSIONS = {
   panic: { mouth: 'panic', pupil: 0.45, brow: [[0.1, 0.14], [0.1, 0.14]] },
   eureka: { mouth: 'open', look: [0.07, 0.07], brow: [[0.13, 0.04], [0.13, 0.04]] },
   blink: { mouth: 'open', closed: true },
+  nguap: { mouth: 'nguap', closed: true, brow: [[0.14, 0.05], [0.14, 0.05]] },
+  sruput: { mouth: 'sruput', lid: 0.3, brow: [[0.1, 0.02], [0.1, 0.02]] },
 };
 
 const FX = 1.02, FY0 = -1.2, FY1 = 0.75;
@@ -307,6 +309,12 @@ function faceTexture(name, mouth, lash) {
     g.beginPath(); g.moveTo(-0.24, -0.78); g.quadraticCurveTo(0, -0.93, 0.24, -0.78);
     g.strokeStyle = ink; g.lineWidth = 0.065; g.stroke();
   }
+  if (e.mouth === 'nguap') { // mulut terbuka lebar ke bawah, lidah rebah di dasar
+    const path = () => { g.beginPath(); g.ellipse(0, -0.86, 0.29, 0.31, 0, 0, Math.PI * 2); };
+    path(); g.fillStyle = '#7A1D1B'; g.fill(); g.save(); g.clip(); oval(0, -1.13, 0.23, 0.15, '#EE6A5E'); oval(0, -0.52, 0.2, 0.085, '#FFFFFF'); g.restore(); path(); g.strokeStyle = ink; g.lineWidth = 0.045; g.stroke();
+  }
+  if (e.mouth === 'uap') oval(0, -0.86, 0.2, 0.2, '#7A1D1B', 0.045);
+  if (e.mouth === 'sruput') oval(0, -0.85, 0.085, 0.075, '#8E2420', 0.05);
   if (e.mouth === 'o') oval(0, -0.87, 0.17, 0.21, '#8E2420', 0.045);
   if (e.mouth === 'small') oval(0.06, -0.82, 0.09, 0.11, '#8E2420', 0.045);
   if (e.mouth === 'flat') {
