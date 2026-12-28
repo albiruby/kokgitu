@@ -38,10 +38,10 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
   beeps: (S, E) => [[0.75, 1500, 0.07], [0.95, 1320, 0.1], [1.07, 1760, 0.22], [S.saldo + 1.7, 1200, 0.1], [S.switch + 0.2, 500, 0.35, 900], [S.ting + 0.2, 500, 0.35, 900], [E.ting - 0.35, 1320, 0.1], [E.ting - 0.23, 1760, 0.25], [S.uang + 1.5, 260, 0.08], ...every(E.uang - 0.3, 0.09, 4).map((t, i) => [t, 1500 + 160 * i, 0.06]), [S.kosong - 0.45, 1500, 0.07], [E.kosong + 0.15, 300, 0.3, 200]],
   build({ S, E, DURATION, actor, add, grab }) {
     const TO_STUDIO = S.kode - 0.4, TO_JALUR = S.saldo - 0.35, TO_UANG = S.duluan - 0.35, TO_END = S.kosong - 1.0, TING = E.ting - 0.35, BESOK = S.uang + 1.5;
-    const warung = add(buildWarung()), studio = add(buildPanggung('#E7D3B4')), jalur = add(buildJalur()), besar = floating(standee(2.05)), hp = add(hape(layarBayar, 0.92, 1.75)), kal = kalender(), brankas = bank(), pin = new THREE.Group(); studio.add(besar, kal, brankas, pin);
+    const warung = add(buildWarung()), studio = add(buildPanggung('#E7D3B4')), jalur = add(buildJalur()), besar = floating(standee(2.05)), hp = add(hape(layarBayar, 0.56, 1.08)), kal = kalender(), brankas = bank(), pin = new THREE.Group(); studio.add(besar, kal, brankas, pin);
     mesh(new THREE.ConeGeometry(0.55, 1.15, 32).rotateX(Math.PI), toon(RED), pin, V(0, 0.6)); ball(pin, RED, 0, 1.45, 0, 0.72); ball(pin, '#FFFFFF', 0, 1.45, 0.62, 0.3, 0.3, 0.14, 0.002); floating(pin);
     const koin = Array.from({ length: 5 }, (_, i) => { const k = new THREE.Group(); mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.1, 36).rotateX(Math.PI / 2), toon('#F7C65B'), k); mesh(new THREE.TorusGeometry(0.26, 0.03, 8, 36), toon('#C98F2A', 0), k, V(0, 0, 0.06)); studio.add(k); return floating(k); }), pesan = amplop(); studio.add(floating(pesan));
-    const PINDAI = { hands: { left: [0.75, 3.1, 1.35], right: [-1.05, 2.45, 0.1] }, poles: { left: [1, -0.5, 0], right: [-1, 0, -0.6] }, head: [0.14, 0.22, 0] }, LIHAT = { hands: { left: [0.75, 3.3, 1.3], right: [-1.05, 2.45, 0.1] }, poles: { left: [1, -0.5, 0], right: [-1, 0, -0.6] }, head: [0.12, 0.12, 0] }, PAMER = { hands: { left: [1.3, 4.1, 1.05], right: [-1.6, 3.3, 0.8] }, poles: { left: [0.8, -1, 0], right: [-0.6, -1, -0.3] }, head: [-0.04, 0.1, 0.05] };
+    const PINDAI = { hands: { left: [1.45, 3.75, 1.1], right: [-1.05, 2.45, 0.1] }, poles: { left: [1, -0.5, 0], right: [-1, 0, -0.6] }, head: [0.14, 0.22, 0] }, LIHAT = { hands: { left: [1.4, 3.7, 1.05], right: [-1.05, 2.45, 0.1] }, poles: { left: [1, -0.5, 0], right: [-1, 0, -0.6] }, head: [0.12, 0.12, 0] }, PAMER = { hands: { left: [1.6, 4.0, 1.0], right: [-1.6, 3.3, 0.8] }, poles: { left: [0.8, -1, 0], right: [-0.6, -1, -0.3] }, head: [-0.04, 0.1, 0.05] };
     const intro = {
       gitu: actor('gitu', { at: [-1.6, 1.5, 0.35], start: PINDAI, turns: [[1.15, 0.1, 9], [S.kaget - 0.05, 0.05, 13]], moves: [[1.2, LIHAT, 11, 0.72], [S.masuk + 0.6, PAMER, 12, 0.68], [S.kabar, LIHAT, 10, 0.8], [S.kaget, PAMER, 15, 0.6, 0.1]], exprs: [[0, 'curious'], [1.1, 'surprised'], [S.masuk + 0.7, 'happy'], [S.kabar + 0.6, 'surprised']], blinks: [0.5, 2.6] }),
       tara: actor('tara', { at: [2.0, 1.0, -0.3], phase: 0.8, looks: [[S.kabar - 0.2, [0, -0.15, 0]]], blinks: every(1.2, 2.4, 5) }),
@@ -52,7 +52,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
       tara: actor('tara', { at: [2.0, 1.0, -0.3], phase: 0.8, looks: [[S.malu - 0.3, [0, -0.3, 0]], [S.tawa, [0, 0, 0]]], blinks: every(TO_END + 0.8, 2.4, 7) }),
     };
     const SKY = new THREE.Color('#BDE7F0'), KREM = new THREE.Color('#F6E6CC'), hide = () => { hp.visible = false; };
-    const pegang = (mode, k) => { hp.userData.layar.userData.draw({ mode, k }); hp.visible = true; grab('gitu', 'L', hp, { bentuk: 'genggam:0.13:0.92', at: [0, -0.72, 0], rot: [-0.12, 0.05, -0.05] }); };
+    const pegang = (mode, k, miring = [-0.1, -0.1, -0.06]) => { hp.userData.layar.userData.draw({ mode, k }); hp.visible = true; grab('gitu', 'L', hp, { bentuk: 'sangga:0.12:0.56', at: [-0.28, -0.2, 0], rot: miring }); };
    
     return {
       cues: { TO_STUDIO, TO_JALUR, TO_UANG, TO_END, TING, BESOK },

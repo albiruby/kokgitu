@@ -1,12 +1,13 @@
 // Memegang benda: benda menempel ke tulang pergelangan, bentuk tangan mengikuti bendanya.
 import * as THREE from 'three';
+import { SANGGA } from './gitu.js';
 const V = (x, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const basis = (x, y, z) => new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
 const KEY = { L: 'left', R: 'right' };
 
 /** Arah benda (kanan, atas, depan) dilihat dari tangan. balik = muka benda menghadap ujung jari, bukan telapak. */
 function frame(kind, s, balik) {
-  const pinch = kind.startsWith('jepit'), up = pinch ? V(0, -1, 0) : V(0, 0, 1), front = V(pinch || balik ? -s : s);
+  const pinch = kind.startsWith('jepit'), rest = kind.startsWith('sangga'), up = rest ? V(0, -Math.cos(SANGGA), Math.sin(SANGGA)) : pinch ? V(0, -1, 0) : V(0, 0, 1), front = V((pinch || rest) !== balik ? -s : s);
   return basis(up.clone().cross(front), up, front);
 }
 /**

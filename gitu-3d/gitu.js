@@ -391,12 +391,15 @@ function shortsD(x, y, z) {
 }
 
 // jari: telunjuk di depan sampai kelingking di belakang
+export const SANGGA = 0.75; // miringnya jari terhadap sisi tegak benda pada pegangan `sangga`
 const FINGER_Z = [0.155, 0.052, -0.05, -0.148], FINGER_R = [0.064, 0.068, 0.065, 0.057];
 const THUMB = [[1.0, 2.45, 0.12], [0.93, 2.31, 0.21], [0.915, 2.18, 0.215]];
 /**
  * Pustaka bentuk tangan, ditulis untuk sisi x positif dalam pose diam (telapak menghadap -x, jari ke -y, jempol di +z).
  * kepal, tunjuk: bentuk dasar. buka: telapak rata untuk menopang.
  * genggam:tebal:lebar  jari melingkari benda dari belakang ke depan, jempol menutup dari sisi lain; sumbu benda searah z.
+ * sangga:tebal:lebar  benda pipih (HP, papan jepit, batang cokelat) bersandar di telapak: jari di belakang dengan panjang tetap, jempol di depan.
+ *   Titik pegangnya tepi benda di pangkal jempol; ujung jari melipat di tepi seberang hanya kalau memang sampai.
  * jepit:tebal  benda tipis dijepit: jari lurus di belakang, jempol di depan; benda menjulur melewati ujung jari.
  * cekung: telapak menangkup benda bulat. socket = titik pegang, tempat benda menempel ke tulang pergelangan.
  */
@@ -407,6 +410,17 @@ function handShape(kind) {
     return {
       fingers: all((i) => { const q = i === 3 ? 0.03 : 0; return [[1.06, 2.3], [0.985, end + 0.03 + q], [x + d * 0.2, end - 0.068 + q], [front - 0.055, end + 0.0 + q], [front - 0.066, end + 0.13 + q * 0.5]]; }),
       thumb: [[1.0, 2.47, 0.1], [x + d * 0.1, y + w / 2 + 0.075, 0.13], [front - 0.062, y + w / 2 - 0.02, 0.12], [front - 0.07, y + w / 2 - 0.13, 0.1]], socket: [x, y, 0], gap: 0.012,
+    };
+  }
+  if (name === 'sangga') {
+    const c = Math.cos(SANGGA), s = Math.sin(SANGGA), back = 0.9, front = back - d, web = [2.32, 0.2];
+    return {
+      fingers: all((i) => {
+        const z = FINGER_Z[i], r = FINGER_R[i], tepi = web[0] - (w + (z - web[1]) * c) / s, ujung = 1.8 + [0.02, 0, 0.02, 0.08][i], x = back + r;
+        if (tepi - r < ujung) return [[1.06, 2.3], [x + 0.035, 2.12], [x, 1.98], [x, ujung]];
+        return [[1.06, 2.3], [x + 0.02, Math.max(2.12, tepi)], [x, tepi - r * 0.6], [back - d / 2, tepi - r - 0.012], [front - r * 0.75, tepi - 0.012]];
+      }),
+      thumb: [[1.0, 2.47, 0.1], [0.985, 2.39, 0.235], [back - d / 2, 2.315, 0.292], [front - 0.055, 2.2, 0.262], [front - 0.058, 2.06, 0.235]], socket: [back - d / 2, web[0], web[1]], gap: 0.012,
     };
   }
   if (name === 'jepit') return {

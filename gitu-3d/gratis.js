@@ -159,10 +159,10 @@ function studioAt(t) {
 }
 
 function warungProps(t) { // dihitung setelah pose
-  if (t < TO_STUDIO) hold(models.gitu, 'R', phone, { bentuk: 'genggam:0.12:0.62', at: [0, -0.18, 0], rot: [-0.15, models.gitu.rotation.y - 0.1, 0.08] });
+  if (t < TO_STUDIO) hold(models.gitu, 'R', phone, { bentuk: 'sangga:0.12:0.62', balik: true, at: [-0.31, -0.15, 0], rot: [-0.15, models.gitu.rotation.y - 0.1, 0.08] });
   socks.forEach((s, i) => {
     s.visible = t > TO_END; s.scale.setScalar(1.25); if (!s.visible) return;
-    hold(models.tara, 'R', s, { bentuk: 'genggam:0.32:0.6', at: [i ? 0.13 : -0.13, 0.74, 0], rot: [0.08 * Math.sin(t * 5), -0.65, 0] });
+    hold(models.tara, 'R', s, { bentuk: 'genggam:0.32:0.4', at: [i ? 0.13 : -0.13, 0.74, 0], rot: [0.08 * Math.sin(t * 5), -0.65, 0] });
     if (i || t < TOSS) return;
     const u = clamp((t - TOSS) / (LAND - TOSS)), toe = new THREE.Vector3(-0.98, 0.42, 1.55); // mendarat di ujung jari kaki Gitu
     s.position.lerp(toe, u); s.position.y += 2.2 * Math.sin(Math.PI * u) + 0.18 * Math.abs(Math.sin((t - LAND) * 12)) * (u === 1 ? Math.exp(-5 * (t - LAND)) : 0);

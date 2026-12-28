@@ -83,7 +83,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
     return {
       cues: { TO_STUDIO, TO_MEJA, TO_END, SLAP },
       scenes: [
-        { from: 0, set: warung, bg: SKY, cast: intro, update(t) { hide(); bee.visible = choc.visible = true; bee.scale.setScalar(0.9); const far = smooth(S.coba + 0.6, S.cokelat, t); bee.position.set(-1.7 + 2.3 * Math.cos(t * 3.1) + 1.5 * far, 7.6 + 0.7 * Math.sin(t * 5.3) + 2.2 * far, 2.0 + 0.6 * Math.sin(t * 3.1)); bee.rotation.y = Math.sin(t * 3.1) > 0 ? Math.PI - 0.4 : 0.4; bee.userData.flap(t); }, after() { grab('gitu', 'R', choc, { bentuk: 'genggam:0.17:0.66', at: [0, -0.36, 0], rot: [0, -0.3, 0.1] }); } },
+        { from: 0, set: warung, bg: SKY, cast: intro, update(t) { hide(); bee.visible = choc.visible = true; bee.scale.setScalar(0.9); const far = smooth(S.coba + 0.6, S.cokelat, t); bee.position.set(-1.7 + 2.3 * Math.cos(t * 3.1) + 1.5 * far, 7.6 + 0.7 * Math.sin(t * 5.3) + 2.2 * far, 2.0 + 0.6 * Math.sin(t * 3.1)); bee.rotation.y = Math.sin(t * 3.1) > 0 ? Math.PI - 0.4 : 0.4; bee.userData.flap(t); }, after() { grab('gitu', 'R', choc, { bentuk: 'sangga:0.17:0.66', balik: true, at: [-0.33, -0.12, 0], rot: [0, -0.3, 0.1] }); } },
         { from: TO_STUDIO, set: kebun, bg: SKY, cast: { gitu: kebunG }, update(t) { hide(); bee.visible = true; bee.scale.setScalar(1.15);
           const u = Math.max(0, (t - S.banyak - 0.2) / 1.5), n = Math.floor(u) % 4, seq = [0, 1, 2, 1, 0], k = smooth(0.35, 1, u % 1), a = seq[n], b = seq[n + 1];
           bee.position.set(mix(hop[a], hop[b], k), mix(hopY[a], hopY[b], k) + 0.75 + 0.9 * Math.sin(Math.PI * k) + 0.06 * Math.sin(t * 20), -0.3); bee.rotation.y = b > a ? 0.35 : Math.PI - 0.35; bee.userData.flap(t);
