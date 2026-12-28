@@ -37,3 +37,5 @@ export function jamDinding(r = 1.2) { const o = new THREE.Group(); mesh(new THRE
 export function rebah(model, x, y, z, k = 1) { model.rotation.set(0, 0, Math.PI / 2 * k); model.position.set(x, y, z); }
 /** Kaca pembesar: lensa berpusat di titik nol, gagang ke kanan bawah. */
 export function kaca(r = 1.3) { const o = new THREE.Group(); mesh(new THREE.TorusGeometry(r, 0.14, 16, 60), toon('#4A4750'), o); mesh(new THREE.CircleGeometry(r, 48), new THREE.MeshBasicMaterial({ color: '#DFF4FA', transparent: true, opacity: 0.35, depthWrite: false }), o, V(0, 0, -0.05)); const a = -Math.PI / 4; rod(o, '#B9783F', [Math.cos(a) * r * 1.08, Math.sin(a) * r * 1.08, 0], [Math.cos(a) * r * 2.1, Math.sin(a) * r * 2.1, 0], 0.16, 0.2); return o; }
+/** Orang kecil untuk maket dan hitungan: badan kerucut, kepala bulat. Tinggi 1. */
+export function orang(color = TEAL, rambut = '#3A2620') { const o = new THREE.Group(); lathe(o, color, [[0, 0], [0.24, 0], [0.2, 0.5], [0.1, 0.58], [0, 0.58]]); ball(o, '#F7BE92', 0, 0.76, 0, 0.22); mesh(new THREE.SphereGeometry(0.235, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.45), toon(rambut), o, V(0, 0.78, 0)); return o; }
