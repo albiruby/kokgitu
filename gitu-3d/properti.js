@@ -46,6 +46,7 @@ export const PROP_REGISTRY = {
   pegangan_bus: { id: 'pegangan_bus', assetSrc: 'bumi.js#kait', physics: 'RIGID_CYLINDER', allowedGrips: ['wrap_grip'], bentuk: 'genggam:0.13:0.4', anchor: { R: [0, -0.58, 0] }, pivot: [0, -0.58, 0] },
   bungkus_keripik: { id: 'bungkus_keripik', assetSrc: 'keripik.js#bungkus', physics: 'RIGID_CYLINDER', allowedGrips: ['wrap_grip'], bentuk: 'genggam:0.14:0.5', anchor: { L: [1.13, 0.3, 0] }, pivot: [1.13, 0.3, 0], balik: true }, // menggembung kencang, jadi dilingkari di tepinya
   // lemas: dijepit dari atas dan menjuntai
+  kantong_sampah: { id: 'kantong_sampah', assetSrc: 'bersih.js#kantong', physics: 'SOFT_HANGING', allowedGrips: ['top_pinch'], bentuk: 'jepit:0.12', anchor: { L: [0, -0.12, 0], R: [0, -0.12, 0] }, pivot: [0, -0.12, 0], swayDegrees: 9 },
   kaus_kaki: { id: 'kaus_kaki', assetSrc: 'cokelat.js#kausKaki', physics: 'SOFT_HANGING', allowedGrips: ['top_pinch'], bentuk: 'jepit:0.12', anchor: { L: [0, -0.16, 0], R: [0, -0.16, 0] }, pivot: [0, -0.16, 0], swayDegrees: 8 },
 };
 

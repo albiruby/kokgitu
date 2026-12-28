@@ -38,7 +38,7 @@ function buildHub() { // ban berjalan dan tiga keranjang tujuan
   floating(s); s.children[0].receiveShadow = true; return s;
 }
 const lerp2 = (pts, k) => { const n = pts.length - 1, q = clamp(k) * n, i = Math.min(n - 1, Math.floor(q)), f = q - i; return [mix(pts[i][0], pts[i + 1][0], f), mix(pts[i][1], pts[i + 1][1], f)]; };
-const NODES = { toko: [190, 830], hub1: [520, 620], hub2: [1110, 480], rumah: [1420, 790], jauh: [820, 210] };
+const NODES = { toko: [190, 830], hub1: [520, 620], hub2: [1110, 480], rumah: [1365, 780], jauh: [820, 210] };
 const peta = () => floating(board(new THREE.Group(), 8.4, 5.6, 1600, (c, w, h, { k = 0, jauh = 0, step = 0 }) => {
   c.fillStyle = '#BFE3F2'; c.fillRect(0, 0, w, h); c.fillStyle = '#CFE6B4'; c.beginPath(); c.moveTo(40, 760); c.bezierCurveTo(60, 380, 480, 420, 620, 160); c.bezierCurveTo(820, 0, 1120, 120, 1220, 300); c.bezierCurveTo(1580, 380, 1600, 760, 1500, 930); c.bezierCurveTo(1100, 1080, 500, 940, 240, 990); c.closePath(); c.fill(); c.lineWidth = 10; c.strokeStyle = '#8FB673'; c.stroke();
   const path = jauh ? [NODES.toko, NODES.hub1, NODES.jauh, NODES.hub2, NODES.rumah] : [NODES.toko, NODES.hub1, NODES.hub2, NODES.rumah];

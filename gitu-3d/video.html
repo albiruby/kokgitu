@@ -15,9 +15,9 @@
 <script type="module">
 // (tanpa parameter) putar ulang   ?t=3.6&save=nama  satu frame
 // ?sheet=nama&at=1,2.5  lembar cuplikan     ?export=nama      render MP4 ke preview/
-// ?ep=bulan, barcode, gratis, ukuran, internet, penyerbuk, paket, getar, foley, kopi, keripik, bumi, lampu, menguap, atau ketiak memilih episode; tanpa itu episode 1
+// ?ep=bulan, barcode, gratis, ukuran, internet, penyerbuk, paket, getar, foley, kopi, keripik, bumi, lampu, menguap, ketiak, hotel, qris, pintu, gravitasi, supermarket, tidur, atm, lift, toilet, lagu, waktu, perosotan, atau bersih memilih episode; tanpa itu episode 1
 const params = new URLSearchParams(location.search);
-const { canvas, renderAt, W, H, FPS, DURATION, voice, sampleRate, CUES } = await import({ bulan: './bulan.js', barcode: './barcode.js', gratis: './gratis.js', ukuran: './ukuran.js', internet: './internet.js', penyerbuk: './penyerbuk.js', paket: './paket.js', getar: './getar.js', foley: './foley.js', kopi: './kopi.js', keripik: './keripik.js', bumi: './bumi.js', lampu: './lampu.js', menguap: './menguap.js', ketiak: './ketiak.js' }[params.get('ep')] || './video.js');
+const { canvas, renderAt, W, H, FPS, DURATION, voice, sampleRate, CUES } = await import({ bulan: './bulan.js', barcode: './barcode.js', gratis: './gratis.js', ukuran: './ukuran.js', internet: './internet.js', penyerbuk: './penyerbuk.js', paket: './paket.js', getar: './getar.js', foley: './foley.js', kopi: './kopi.js', keripik: './keripik.js', bumi: './bumi.js', lampu: './lampu.js', menguap: './menguap.js', ketiak: './ketiak.js', bersih: './bersih.js', perosotan: './perosotan.js', waktu: './waktu.js', lagu: './lagu.js', toilet: './toilet.js', lift: './lift.js', atm: './atm.js', tidur: './tidur.js', supermarket: './supermarket.js', gravitasi: './gravitasi.js', pintu: './pintu.js', qris: './qris.js', hotel: './hotel.js' }[params.get('ep')] || './video.js');
 window.CUES = { ...CUES, DURATION };
 document.body.appendChild(canvas);
 const post = (name, body) => fetch(`/save/${name}`, { method: 'POST', body });
