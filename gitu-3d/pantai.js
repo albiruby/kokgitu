@@ -78,7 +78,7 @@ export function buildPantai() {
   return world;
 }
 
-function earthTexture() {
+export function earthTexture() {
   const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512;
   const g = cv.getContext('2d');
   g.fillStyle = '#4DA3D9'; g.fillRect(0, 0, 1024, 512);

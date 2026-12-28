@@ -1,6 +1,6 @@
 # Ada orang yang kerjanya nyeruput kopi?
 
-Pilar: Invisible Jobs. Target 50–55 detik; dikunci ulang dari rekaman suara. Status: naskah, belum ada video.
+Pilar: Invisible Jobs. Durasi sementara 61 detik tanpa VO; dikunci ulang dari rekaman suara. Teks siap salin untuk AI Studio yang terbaru: `laporan-vo.md`. Adegan: `gitu-3d/kopi.js`.
 
 ## Suara
 

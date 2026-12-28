@@ -85,6 +85,7 @@ export async function direct({ lines, vo = null, cut = {}, beeps = () => [], bui
       const a = now.cast[name], on = !!a && (!now.hidden || !now.hidden(name, t));
       models[name].visible = on;
       if (!on) continue;
+      models[name].rotation.x = models[name].rotation.z = 0; // `after` boleh memiringkan badan; mulai dari tegak tiap frame
       const rest = name === 'tara' ? 'flat' : 'smile', mouth = now.mulut?.(name, t) || mouthAt(t, name, rest) || (name === 'tara' ? 'flat' : undefined);
       const laugh = name === 'gitu' && ((t > S.tawa && t < E.tawa) || t > E.hal + 0.15) ? Math.sin(t * 25) : 0;
       a.update(t, { mouth, shake: laugh });

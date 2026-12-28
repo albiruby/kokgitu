@@ -162,10 +162,10 @@ export function stamp(str, x, y, size, scale, color, angle = -0.06) {
   g.restore();
 }
 
-export function note(lines, x, y, k) {
+export function note(lines, x, y, k, color = '#5A4632') {
   if (k <= 0) return;
   g.globalAlpha = k; g.font = `700 26px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillStyle = '#5A4632'; lines.forEach((l, i) => g.fillText(l, x, y + i * 34)); g.globalAlpha = 1;
+  g.fillStyle = color; lines.forEach((l, i) => g.fillText(l, x, y + i * 34)); g.globalAlpha = 1;
 }
 
 // ---------- stempel penutup ----------

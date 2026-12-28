@@ -771,5 +771,6 @@ export const CAST = {
   bapak: { hairStyle: 'cepak', cap: '#E8533F', skin: '#E3A06C', watch: false, shirt: '#FDF6ED', collar: '#DDD0BD', shorts: '#8F5A2E', strap: '#4DA3D9' },
   ibu: { hairStyle: 'bob', hair: '#3A2620', lash: true, skin: '#F2B686', watch: false, shirt: '#C96FB5', collar: '#A5508F', shorts: '#5B3A66', strap: '#7CBF5B' },
   kakak: { hairStyle: 'bob', hair: '#231F24', lash: true, watch: false, shirt: '#4DA3D9', collar: '#3A86B8', shorts: '#FDF6ED', strap: '#E8533F' },
+  penguji: { hairStyle: 'bob', hair: '#231F24', lash: true, watch: false, shirt: '#FFFFFF', collar: '#C9D3D2', shorts: '#4A6FA5', long: '#4A6FA5', strap: '#E8533F' },
   mas: { hairStyle: 'pendek', skin: '#C98A58', shirt: '#7CBF5B', collar: '#5E9C41', shorts: '#4A4750', strap: '#E8533F', watch: false },
 };
