@@ -15,9 +15,9 @@
 <script type="module">
 // (tanpa parameter) putar ulang   ?t=3.6&save=nama  satu frame
 // ?sheet=nama&at=1,2.5  lembar cuplikan     ?export=nama      render MP4 ke preview/
-// ?ep=bulan atau ?ep=barcode memilih episode; tanpa itu episode 1
+// ?ep=bulan, barcode, atau gratis memilih episode; tanpa itu episode 1
 const params = new URLSearchParams(location.search);
-const { canvas, renderAt, W, H, FPS, DURATION, voice, sampleRate, CUES } = await import({ bulan: './bulan.js', barcode: './barcode.js' }[params.get('ep')] || './video.js');
+const { canvas, renderAt, W, H, FPS, DURATION, voice, sampleRate, CUES } = await import({ bulan: './bulan.js', barcode: './barcode.js', gratis: './gratis.js' }[params.get('ep')] || './video.js');
 window.CUES = { ...CUES, DURATION };
 document.body.appendChild(canvas);
 const post = (name, body) => fetch(`/save/${name}`, { method: 'POST', body });

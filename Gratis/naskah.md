@@ -1,6 +1,6 @@
 # Kok kata "GRATIS" bikin kita susah nolak?
 
-Pilar: Consumerism. Target 50–55 detik; dikunci ulang dari rekaman suara.
+Pilar: Consumerism. Durasi sementara 58 detik tanpa VO; dikunci ulang dari rekaman suara. Daftar yang harus direkam: `laporan-vo.md`.
 
 ## Suara
 
@@ -14,9 +14,13 @@ Satu kali Run di Google AI Studio, lima blok. Gitu: Puck. Tara: Achernar. Gaya b
 ```text
 Yah, ongkirnya dua belas ribu.
 
-<excited> Eh! Tambah belanja tiga puluh ribu, ongkirnya gratis!
+<excited> Eh!
 
-<surprised> Lho? Kok aku malah keluar uang lebih banyak?
+Tambah belanja tiga puluh ribu, ongkirnya gratis!
+
+<surprised> Lho?
+
+Kok aku malah keluar uang lebih banyak?
 
 <gasp> Kok gitu?!
 ```
@@ -65,21 +69,21 @@ Ya emang gitu.
 
 | Bagian | Siapa | Kalimat | Yang terlihat |
 |---|---|---|---|
-| Hook | Gitu | Yah, ongkirnya dua belas ribu. | Depan warung, Gitu cemberut melihat HP. Layar: "Ongkir Rp12.000" |
+| Hook | Gitu | Yah, ongkirnya dua belas ribu. | Depan warung, Gitu cemberut melihat HP. Isi layarnya muncul besar di sampingnya: "Ongkir Rp12.000" |
 | | Gitu | Eh! Tambah belanja tiga puluh ribu, ongkirnya gratis! | Tulisan "GRATIS ONGKIR" menyala, Gitu girang memencet HP |
-| | Gitu | Lho? Kok aku malah keluar uang lebih banyak? / Kok gitu?! | Total naik di layar, close-up, "KOK GITU?", transisi oranye |
+| | Gitu | Lho? Kok aku malah keluar uang lebih banyak? / Kok gitu?! | Total naik dari Rp37.000 ke Rp55.000, "+Rp18.000", close-up, "KOK GITU?", transisi oranye |
 | Penjelasan 1 | Gitu | Dulu ada eksperimen jualan cokelat. / Lima belas sen, satu sen. | Meja dengan dua cokelat raksasa dan label harga |
-| | Gitu | Kebanyakan pembeli pilih yang enak. | Orang-orangan berbaris ke cokelat enak |
+| | Gitu | Kebanyakan pembeli pilih yang enak. | Tujuh orang-orangan di sisi cokelat enak, tiga di sisi satunya |
 | | Gitu | Dua-duanya turun satu sen. Yang biasa jadi gratis! | Label berganti jadi "14 sen" dan "GRATIS" |
-| Penjelasan 2 | Gitu | Pilihannya langsung kebalik! | Barisan berbalik arah ke cokelat gratis |
+| Penjelasan 2 | Gitu | Pilihannya langsung kebalik! | Empat orang melompat pindah ke cokelat gratis |
 | | Gitu | Selisih harganya tetap sama. | Dua label selisih: "14 sen" = "14 sen" |
-| Penjelasan 3 | Gitu | Gratis itu rasanya nggak ada ruginya. | Kamera mendekat, kata "GRATIS" berkilau di mata Gitu |
-| | Gitu | Kalau nggak gratis, aku tetap mau, nggak? | Label "GRATIS" dicopot, Gitu berpikir |
+| Penjelasan 3 | Gitu | Gratis itu rasanya nggak ada ruginya. | Gitu berbisik ke kamera, lalu papan "GRATIS" menyala menutupi kotak misteri |
+| | Gitu | Kalau nggak gratis, aku tetap mau, nggak? | Papan "GRATIS" jatuh, tinggal kotak "?", Gitu berpikir |
 | Twist | Tara | Terus, kaus kaki bayi ini buat siapa? | Balik ke warung, paket terbuka, Tara mengangkat kaus kaki mungil |
-| | Gitu | Buat kakiku, muat nggak, ya? | Gitu menempelkan kaus kaki ke sandalnya |
+| | Gitu | Buat kakiku, muat nggak, ya? | Tara melempar sebelah, mendarat di kaki Gitu |
 | Penutup | Tara, Gitu | Ya emang gitu. / Hal biasa, ternyata luar biasa. | Stempel 3D mengecap logo |
 
-Teks kecil saat eksperimen: "Shampanier, Mazar & Ariely, 2007 (Amerika)". Teks kecil di hook: "Harga hanya contoh".
+Teks kecil saat eksperimen: "Shampanier, Mazar & Ariely, 2007 (Amerika)". Teks kecil di hook: "Harga cuma contoh". Teks kecil di adegan pembeli: "Jumlah orang cuma ilustrasi".
 
 ## Fakta
 

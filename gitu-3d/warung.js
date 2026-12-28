@@ -31,7 +31,7 @@ function board(parent, x, y, z, w, h, draw, frame = '#2D292E') {
 }
 
 const text = (g, str, x, y, size, color) => {
-  g.font = `900 ${size}px "Arial Rounded MT Bold", "Segoe UI Black", sans-serif`;
+  g.font = `900 ${size}px Montserrat, "Arial Rounded MT Bold", "Segoe UI Black", sans-serif`;
   g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillStyle = color; g.fillText(str, x, y);
 };

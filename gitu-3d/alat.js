@@ -19,10 +19,10 @@ export function timeline(phrases, tail = 1.6) {
   return { S, E, DURATION: Math.ceil((clock + tail) * FPS) / FPS };
 }
 
-/** silent: kunci yang berisi napas atau tawa. beeps: [detik, frekuensi, lama]. */
+/** url null = belum ada rekaman, hanya bunyi efek. silent: kunci yang berisi napas atau tawa. beeps: [detik, frekuensi, lama]. */
 export async function mixVoice(url, phrases, { S, E, DURATION }, silent, beeps = []) {
   const ctx = new OfflineAudioContext(1, Math.round(RATE * DURATION), RATE);
-  const buffer = await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer());
+  const buffer = url && await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer());
   const fade = (at, end, level, ease) => {
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0, at); gain.gain.linearRampToValueAtTime(level, at + ease);
@@ -30,7 +30,7 @@ export async function mixVoice(url, phrases, { S, E, DURATION }, silent, beeps =
     gain.connect(ctx.destination);
     return gain;
   };
-  for (const [key, , from, to] of phrases) {
+  for (const [key, , from, to] of url ? phrases : []) {
     // ratakan kerasnya tiap kalimat, tapi yang pelan tetap terdengar sedikit lebih pelan
     const part = buffer.getChannelData(0).subarray(Math.round(from * RATE), Math.round(to * RATE));
     let peak = 0, sum = 0;

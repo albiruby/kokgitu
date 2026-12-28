@@ -5,11 +5,11 @@ import { toon, mesh, tube } from './gitu.js';
 import { FONT, INK, ORANGE, RED, TEAL, GREEN } from './alat.js';
 
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z), LINE = 0.0045, PINK = '#F06FA0';
-const box = (parent, color, x, y, z, w, h, d, r = 0.07, line = LINE) =>
+export const box = (parent, color, x, y, z, w, h, d, r = 0.07, line = LINE) =>
   mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2, h / 2, d / 2)), toon(color, line), parent, V(x, y, z));
 
 /** Papan 3D dengan gambar kanvas. draw(c, w, h, state) dipanggil ulang hanya saat state berubah. */
-function board(parent, w, h, px, draw, { frame = '#FFFFFF', depth = 0.3, edge = 0.16, glow = 1 } = {}) {
+export function board(parent, w, h, px, draw, { frame = '#FFFFFF', depth = 0.3, edge = 0.16, glow = 1 } = {}) {
   const group = new THREE.Group(), cv = document.createElement('canvas');
   cv.width = px; cv.height = Math.round(px * h / w);
   const c = cv.getContext('2d'), map = new THREE.CanvasTexture(cv);
@@ -26,7 +26,7 @@ function board(parent, w, h, px, draw, { frame = '#FFFFFF', depth = 0.3, edge = 
   parent.add(group);
   return group;
 }
-const text = (c, str, x, y, size, color = INK, align = 'center', weight = 900) => {
+export const text = (c, str, x, y, size, color = INK, align = 'center', weight = 900) => {
   c.font = `${weight} ${size}px ${FONT}`; c.textAlign = align; c.textBaseline = 'middle'; c.fillStyle = color; c.fillText(str, x, y);
 };
 
