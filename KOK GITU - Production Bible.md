@@ -229,35 +229,23 @@ Sedang dibuat sebagai video tanpa VO: J1 (kopi), "Kok bungkus keripik isinya ban
 
 ### Antrean ide berikutnya
 
-25 ide dari pemilik channel, 28 Desember 2026. Belum diriset. Judul "Gimana kalau" disamakan dengan pola pilar: "Andai".
+13 ide pilihan dari pemilik channel, 28 Desember 2026. Belum diriset. Judul "Gimana kalau" disamakan dengan pola pilar: "Andai".
 
 | Pilar | Topik | Isi | Catatan |
 |---|---|---|---|
-| Consumerism | Kok harga barang sering berakhir 99? | Rp99.900 terasa lebih murah daripada Rp100.000 | Topik ini pernah dihapus dari daftar; perlu dipastikan |
 | Consumerism | Kok supermarket sengaja bikin kita muter-muter? | Penempatan produk dan jalur belanja | |
-| Consumerism | Kok barang gratis bikin kita susah nolak? | Bonus dan sampel gratis | Sama dengan C2 yang sudah jadi; bisa digeser ke sampel gratis |
-| Consumerism | Kok kemasan produk sering berubah? | Rebranding dan menarik perhatian | |
-| Consumerism | Kok kita beli barang yang sebenarnya nggak dibutuhkan? | Belanja impulsif | |
-| What If | Andai semua smartphone hilang 7 hari? | Komunikasi, kerja, transportasi | Dekat dengan W1; tekankan benda HP-nya |
 | What If | Andai gravitasi Bumi hilang 10 detik? | Manusia, kendaraan, benda sekitar | Satu keluarga dengan Bumi berhenti; beri jarak tayang |
-| What If | Andai semua serangga tiba-tiba punah? | Ekosistem dan rantai makanan | Dekat dengan W2; tekankan pengurai dan rantai makanan |
 | What If | Andai manusia nggak perlu tidur lagi? | Rutinitas dan kehidupan sosial | |
-| What If | Andai seluruh dunia kehabisan listrik 24 jam? | Rumah, rumah sakit, internet | |
 | Hidden Systems | Kok ATM tahu kapan uangnya habis? | Pemantauan dan pengisian uang | |
 | Hidden Systems | Kok lift tahu harus berhenti di lantai mana dulu? | Pengaturan perjalanan lift | |
 | Hidden Systems | Kok pembayaran QRIS bisa langsung masuk? | Proses transaksi | |
 | Hidden Systems | Ke mana perginya air setelah kita menyiram toilet? | Perjalanan air limbah | |
-| Hidden Systems | Kok internet bisa sampai ke seluruh dunia? | Kabel laut, serat optik, pusat data | Kabel laut sudah dibahas di W1; tekankan perjalanan satu pesan |
 | Human Behavior | Kok lagu yang sama bisa muter terus di kepala? | Earworm | |
-| Human Behavior | Kok kita suka menunda padahal tahu harus dikerjakan? | Prokrastinasi | |
-| Human Behavior | Kok kita merasa diperhatikan padahal belum tentu? | Spotlight effect | |
 | Human Behavior | Kok waktu terasa lebih cepat saat makin tua? | Persepsi waktu | |
 | Human Behavior | Kok kita lupa mau ngapain saat masuk ruangan? | Doorway effect | |
 | Invisible Jobs | Ada orang yang kerjanya tidur di hotel? | Penguji pengalaman menginap | |
 | Invisible Jobs | Ada orang yang kerjanya menguji perosotan air? | Keamanan wahana | |
-| Invisible Jobs | Ada orang yang kerjanya mencari bau di mobil? | Aroma bahan interior | Mirip penguji bau ketiak; beri jarak tayang |
 | Invisible Jobs | Ada orang yang kerjanya membersihkan pesawat? | Tim kebersihan kabin | |
-| Invisible Jobs | Ada orang yang kerjanya menjaga server tetap dingin? | Teknisi pusat data | |
 
 ## 6. Alur Produksi
 
