@@ -28,7 +28,7 @@ export function toon(color, line = 0.006) {
 
 // outline: salinan sisi belakang yang digembungkan sepanjang normal (inverted hull)
 const hulls = new Map();
-function hull(width) {
+export function hull(width) {
   if (!hulls.has(width)) {
     hulls.set(width, new THREE.ShaderMaterial({
       side: THREE.BackSide,
@@ -343,13 +343,14 @@ function face(head, name, lash) {
 const SHOULDER = (s) => V(s * 0.62, 4.12);
 const ELBOW = (s) => V(s * 0.945, 3.105);
 const HAND = (s) => V(s * 1.05, 2.38, 0.02);
+const TWIST = (s) => V(s * 0.985, 2.85, 0.005), WRIST = (s) => V(s * 1.03, 2.56, 0.01);
 const HIP = (s) => V(s * 0.38, 2.5);
 const KNEE = (s) => V(s * 0.49, 1.35);
 const ANKLE = (s) => V(s * 0.585, 0.38, -0.02);
 
 // Mesh dibentuk dengan lengan dan kaki sedikit terbuka supaya ketiak dan selangkangan tidak lengket.
 const ARM_OPEN = 0.75, LEG_OPEN = 0.16;
-const BONES = { body: 0, neck: 1, shoulderL: 2, shoulderR: 3, elbowL: 4, elbowR: 5, hipL: 6, hipR: 7, kneeL: 8, kneeR: 9, ankleL: 10, ankleR: 11 };
+const BONES = { body: 0, neck: 1, shoulderL: 2, shoulderR: 3, elbowL: 4, elbowR: 5, hipL: 6, hipR: 7, kneeL: 8, kneeR: 9, ankleL: 10, ankleR: 11, twistL: 12, twistR: 13, wristL: 14, wristR: 15 };
 
 // ubah titik dari pose terbuka ke pose diam (untuk sisi x positif)
 function closed(x, y, pivot, angle) {
@@ -383,24 +384,51 @@ function shortsD(x, y, z) {
 
 // jari: telunjuk di depan sampai kelingking di belakang
 const FINGER_Z = [0.155, 0.052, -0.05, -0.148], FINGER_R = [0.064, 0.068, 0.065, 0.057];
-function fingerPath(i, point) {
-  const z = FINGER_Z[i], low = [2.065, 2.06, 2.075, 2.11][i];
-  if (point && i === 0) return [[1.06, 2.3, z], [1.075, 2.02, z], [1.09, 1.74, z]];
-  if (point) return [[1.1, 2.28, z], [1.09, 2.15, z], [0.95, 2.17, z]];
-  return [[1.09, 2.3, z], [1.1, low + 0.08, z], [1.0, low, z]];
+const THUMB = [[1.0, 2.45, 0.12], [0.93, 2.31, 0.21], [0.915, 2.18, 0.215]];
+/**
+ * Pustaka bentuk tangan, ditulis untuk sisi x positif dalam pose diam (telapak menghadap -x, jari ke -y, jempol di +z).
+ * kepal, tunjuk: bentuk dasar. buka: telapak rata untuk menopang.
+ * genggam:tebal:lebar  jari melingkari benda dari belakang ke depan, jempol menutup dari sisi lain; sumbu benda searah z.
+ * jepit:tebal  benda tipis dijepit: jari lurus di belakang, jempol di depan; benda menjulur melewati ujung jari.
+ * cekung: telapak menangkup benda bulat. socket = titik pegang, tempat benda menempel ke tulang pergelangan.
+ */
+function handShape(kind) {
+  const [name, d = 0.2, w = d] = kind.split(':').map((v, i) => (i ? +v : v)), all = (f) => FINGER_Z.map((z, i) => f(i).map(([x, y]) => [x, y, z]));
+  if (name === 'genggam') {
+    const x = 0.9 - d / 2, y = 2.4 - w / 2, end = y - w / 2, front = x - d / 2;
+    return {
+      fingers: all((i) => { const q = i === 3 ? 0.03 : 0; return [[1.06, 2.3], [0.985, end + 0.03 + q], [x + d * 0.2, end - 0.068 + q], [front - 0.055, end + 0.0 + q], [front - 0.066, end + 0.13 + q * 0.5]]; }),
+      thumb: [[1.0, 2.47, 0.1], [x + d * 0.1, y + w / 2 + 0.075, 0.13], [front - 0.062, y + w / 2 - 0.02, 0.12], [front - 0.07, y + w / 2 - 0.13, 0.1]], socket: [x, y, 0], gap: 0.012,
+    };
+  }
+  if (name === 'jepit') return {
+    fingers: all((i) => [[1.06, 2.3], [1.03, 2.12], [0.985, 1.95 + 0.02 * (i === 3)], [0.968, 1.82 + [0.01, 0, 0.015, 0.06][i]]]),
+    thumb: [[1.0, 2.47, 0.12], [0.86 - d, 2.32, 0.18], [0.838 - d, 2.14, 0.1], [0.838 - d, 2.0, 0.03]], socket: [0.9 - d / 2, 2.0, 0], gap: 0.012,
+  };
+  if (name === 'buka') return {
+    fingers: all((i) => [[1.06, 2.3], [1.055, 2.1], [1.035, 1.94], [1.005, 1.81 + [0.02, 0, 0.02, 0.08][i]]]),
+    thumb: [[1.0, 2.45, 0.13], [0.985, 2.29, 0.25], [0.97, 2.15, 0.29]], socket: [0.9, 2.2, 0],
+  };
+  if (name === 'cekung') return {
+    fingers: all((i) => [[1.06, 2.3], [1.055, 2.1], [0.98, 1.92], [0.85, 1.8 + [0.02, 0, 0.02, 0.07][i]]]),
+    thumb: [[1.0, 2.45, 0.13], [0.94, 2.32, 0.27], [0.82, 2.24, 0.32]], socket: [0.88, 2.2, 0],
+  };
+  const point = name === 'tunjuk', low = [2.065, 2.06, 2.075, 2.11];
+  return {
+    fingers: all((i) => (point && i === 0 ? [[1.06, 2.3], [1.075, 2.02], [1.09, 1.74]] : point ? [[1.1, 2.28], [1.09, 2.15], [0.95, 2.17]] : [[1.09, 2.3], [1.1, low[i] + 0.08], [1.0, low[i]]])),
+    thumb: THUMB, socket: [1.05, 2.3, 0.05],
+  };
 }
-function armD(x, y, z, point) { // x positif, pose diam
+function armD(x, y, z, hand) { // x positif, pose diam
   let d = coneD(x, y, z, [0.8, 3.78, 0], [0.945, 3.105, 0], 0.17, 0.155);
   d = Math.min(d, coneD(x, y, z, [0.945, 3.105, 0], [1.03, 2.56, 0.01], 0.155, 0.125));
+  if (y > 3) return d;
   d = smin(d, ellipsoidD(x - 1.05, y - 2.37, z - 0.005, 0.15, 0.21, 0.21), 0.12);
-  for (let i = 0; i < 4; i++) {
-    const [a, b, c] = fingerPath(i, point), r = FINGER_R[i];
-    d = smin(d, Math.min(coneD(x, y, z, a, b, r, r), coneD(x, y, z, b, c, r, r * 0.92)), 0.035);
-  }
-  const thumb = Math.min(
-    coneD(x, y, z, [1.0, 2.45, 0.12], [0.93, 2.31, 0.21], 0.075, 0.07),
-    coneD(x, y, z, [0.93, 2.31, 0.21], [0.915, 2.18, 0.215], 0.07, 0.06));
-  return smin(d, thumb, 0.05);
+  const chain = (pts, r, tip) => { let q = 9; for (let i = 1; i < pts.length; i++) q = Math.min(q, coneD(x, y, z, pts[i - 1], pts[i], r, i === pts.length - 1 ? tip : r)); return q; };
+  hand.fingers.forEach((path, i) => { d = smin(d, chain(path, FINGER_R[i], FINGER_R[i] * 0.92), hand.gap || 0.035); });
+  const [a, b, ...rest] = hand.thumb;
+  const thumb = Math.min(coneD(x, y, z, a, b, 0.075, 0.07), chain([b, ...rest], 0.07, 0.06));
+  return smin(d, thumb, hand.gap ? 0.03 : 0.05);
 }
 // telapak kaki; x negatif = sisi jempol, z = arah jari, alas di y 0.1 (sebelum skala)
 const FOOT = 1.12, FOOT_AT = [0.6, 0.02], FOOT_TURN = 0.55;
@@ -449,13 +477,25 @@ const GEO = {
     const leg = ramp(2.62, 2.2, y), left = ramp(-0.05, 0.05, x);
     return [[BONES.body, 1 - leg], [BONES.hipL, leg * left], [BONES.hipR, leg * (1 - left)]];
   }),
-  arm: (s, point) => {
+  arm: (s, hand) => {
     const lo = s > 0 ? 0.55 : -2.85, hi = s > 0 ? 2.85 : -0.55;
-    const geo = polygonize((x, y, z) => { const [ax, ay] = armSpace(x * s, y); return armD(ax, ay, z, point); },
-      [lo, 2.4, -0.34], [hi, 4.2, 0.4], 0.021);
-    return addSkin(geo, (x, y) => between(s > 0 ? BONES.shoulderL : BONES.shoulderR, s > 0 ? BONES.elbowL : BONES.elbowR,
-      ramp(3.265, 2.945, armSpace(x * s, y)[1])));
+    const geo = polygonize((x, y, z) => { const [ax, ay] = armSpace(x * s, y); return armD(ax, ay, z, hand); },
+      [lo, hand.gap ? 2.0 : 2.4, -0.34], [hi, 4.2, 0.4], 0.021);
+    const [shoulder, elbow, twist, wrist] = ['shoulder', 'elbow', 'twist', 'wrist'].map((k) => BONES[k + (s > 0 ? 'L' : 'R')]);
+    return addSkin(geo, (x, y) => { // puntiran pergelangan dibagi dua supaya lengan tidak mengecil
+      const ly = armSpace(x * s, y)[1], e = ramp(3.265, 2.945, ly), t = ramp(3.0, 2.78, ly), w = ramp(2.74, 2.5, ly);
+      return [[shoulder, 1 - e], [elbow, e * (1 - t)], [twist, e * t * (1 - w)], [wrist, e * t * w]];
+    });
   },
+  // celana panjang: kaki yang sama, lebih lebar, dengan ujung rata di atas sepatu
+  trousers: (s) => addSkin(polygonize((x, y, z) => {
+    const [lx, ly] = legSpace(x * s, y);
+    const d = Math.min(coneD(lx, ly, z, [0.4, 2.35, 0], [0.49, 1.35, 0], 0.34, 0.285), coneD(lx, ly, z, [0.49, 1.35, 0], [0.57, 0.4, -0.02], 0.285, 0.27));
+    return smax(d, 0.62 - ly, 0.05);
+  }, s > 0 ? [0.0, 0.3, -0.45] : [-1.6, 0.3, -0.45], s > 0 ? [1.6, 2.8, 0.45] : [0.0, 2.8, 0.45], 0.03), (x, y) => {
+    const ly = legSpace(x * s, y)[1], side = s > 0 ? 'L' : 'R';
+    return ly > 0.95 ? between(BONES['hip' + side], BONES['knee' + side], ramp(1.55, 1.15, ly)) : [[BONES['knee' + side], 1]];
+  }),
   leg: (s) => {
     const lo = s > 0 ? 0.1 : -1.95, hi = s > 0 ? 1.95 : -0.1;
     const geo = polygonize((x, y, z) => { const [lx, ly] = legSpace(x * s, y); return legD(lx, ly, z); },
@@ -491,6 +531,13 @@ function strapD(x, y, z) {
   return smin(strap, coneD(x, y, z, [SLOT[0], 0.1, 0.61], [SLOT[0], 0.225, 0.54], 0.022, 0.028), 0.04);
 }
 
+function boot(parent, s, color) {
+  const g = new THREE.Group(); g.position.set(s * FOOT_AT[0], 0, FOOT_AT[1]); g.rotation.y = s * FOOT_TURN; parent.add(g);
+  const upper = (x, y, z) => smax(smin(coneD(x, y, z, [0, 0.95, -0.06], [0, 0.4, -0.06], 0.235, 0.235), smin(ellipsoidD(x, y - 0.32, z + 0.08, 0.27, 0.3, 0.31), ellipsoidD(x, y - 0.27, z - 0.36, 0.29, 0.25, 0.44), 0.2), 0.12), 0.1 - y, 0.04);
+  const sole = (x, y, z) => smax(smax(smin(ellipsoidD(x, 0, z - 0.36, 0.33, 1, 0.48), ellipsoidD(x, 0, z + 0.1, 0.3, 1, 0.33), 0.2), y - 0.16, 0.03), 0.01 - y, 0.03);
+  mesh(shape('bot', () => polygonize(upper, [-0.45, 0, -0.5], [0.45, 1.35, 1.0], 0.028)), toon(color), g);
+  mesh(shape('solbot', () => polygonize(sole, [-0.45, -0.1, -0.6], [0.45, 0.3, 1.0], 0.028)), toon('#F1E2C4', 0.0055), g);
+}
 function sandal(parent, s, strap) {
   const g = new THREE.Group();
   g.position.set(s * FOOT_AT[0], 0, FOOT_AT[1]);
@@ -567,33 +614,21 @@ export function buildGitu({ expr = 'happy', bust = false, look: custom } = {}) {
 
   const arms = {}, legs = {}, hands = {}, bones = { body: body.j, neck: neck.j };
   for (const [key, s, side] of [['left', 1, 'L'], ['right', -1, 'R']]) { // kiri/kanan dari sisi Gitu
-    const shoulder = joint(B_, SHOULDER(s)), elbow = joint(shoulder.inner, ELBOW(s));
+    const shoulder = joint(B_, SHOULDER(s)), elbow = joint(shoulder.inner, ELBOW(s)), twist = joint(elbow.inner, TWIST(s)), wrist = joint(elbow.inner, WRIST(s));
     const hip = joint(gitu, HIP(s)), knee = joint(hip.inner, KNEE(s)), ankle = joint(knee.inner, ANKLE(s));
-    arms[key] = { shoulder: shoulder.j, elbow: elbow.j };
+    arms[key] = { shoulder: shoulder.j, elbow: elbow.j, twist: twist.j, wrist: wrist.j, inner: wrist.inner };
     legs[key] = { hip: hip.j, knee: knee.j, ankle: ankle.j };
-    Object.assign(bones, { ['shoulder' + side]: shoulder.j, ['elbow' + side]: elbow.j, ['hip' + side]: hip.j, ['knee' + side]: knee.j, ['ankle' + side]: ankle.j });
+    Object.assign(bones, { ['shoulder' + side]: shoulder.j, ['elbow' + side]: elbow.j, ['twist' + side]: twist.j, ['wrist' + side]: wrist.j, ['hip' + side]: hip.j, ['knee' + side]: knee.j, ['ankle' + side]: ankle.j });
 
-    // garis pemisah jari
-    hands[key] = [false, true].map((point) => {
-      const lines = new THREE.Group();
-      for (let i = point ? 1 : 0; i < 3; i++) {
-        const [a, b, c] = fingerPath(i, point).map((p, n) => {
-          const q = fingerPath(i + 1, point)[n];
-          return V(s * (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2);
-        });
-        for (const [p, q] of [[a, b], [b, c]]) limb(lines, toon('#8A4B34', 0), p, q, 0.062, 0.062).geometry.scale(1, 1, 0.13);
-      }
-      elbow.inner.add(lines);
-      return [lines];
-    });
+    hands[key] = {};
 
     if (s > 0 && look.watch) { // jam tangan: pergelangan kiri Gitu (+x)
       const a = V(0.945, 3.105), b = V(1.03, 2.56, 0.01);
-      drum(elbow.inner, toon(C.dark, 0.004), a.clone().lerp(b, 0.62), a.clone().lerp(b, 0.92), 0.17);
-      ellipsoid(elbow.inner, toon('#5C5860', 0.003), a.clone().lerp(b, 0.77).add(V(0.15, 0, 0.04)), 0.06, 0.11, 0.1);
+      drum(twist.inner, toon(C.dark, 0.004), a.clone().lerp(b, 0.62), a.clone().lerp(b, 0.92), 0.17);
+      ellipsoid(twist.inner, toon('#5C5860', 0.003), a.clone().lerp(b, 0.77).add(V(0.15, 0, 0.04)), 0.06, 0.11, 0.1);
     }
     if (!bust) {
-      sandal(ankle.inner, s, look.strap);
+      if (look.boots) boot(ankle.inner, s, look.boots); else sandal(ankle.inner, s, look.strap);
     }
   }
 
@@ -615,12 +650,22 @@ export function buildGitu({ expr = 'happy', bust = false, look: custom } = {}) {
     gitu.add(all);
     return all;
   };
+  const makeHand = (key, s, kind) => { // bentuk lain dibuat saat pertama kali dipakai
+    const hand = handShape(kind), lines = new THREE.Group(), arm = skin(`lengan${s}${kind}`, () => GEO.arm(s, hand), toon(look.skin, 0.0055));
+    for (let i = kind === 'tunjuk' ? 1 : 0; i < 3 && !hand.gap; i++) { // garis pemisah jari
+      const mid = hand.fingers[i].map((p, n) => { const q = hand.fingers[i + 1][n]; return V(s * (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2); });
+      for (let n = 1; n < mid.length; n++) limb(lines, toon('#8A4B34', 0), mid[n - 1], mid[n], 0.062, 0.062).geometry.scale(1, 1, 0.13);
+    }
+    arms[key].inner.add(lines);
+    const first = hands[key].kepal?.parts[0];
+    if (first) arm.children.forEach((m, i) => { m.castShadow = first.children[i].castShadow; m.receiveShadow = first.children[i].receiveShadow; });
+    hands[key][kind] = { parts: [arm, lines], socket: V(s * hand.socket[0], hand.socket[1], hand.socket[2]) };
+  };
+  const showHand = (key, kind) => { if (!hands[key][kind]) makeHand(key, key === 'left' ? 1 : -1, kind); for (const k in hands[key]) hands[key][k].parts.forEach((o) => { o.visible = k === kind; }); return hands[key][kind]; };
   skin('kaus', GEO.shirt, toon(look.shirt));
   for (const [key, s] of [['left', 1], ['right', -1]]) {
-    [false, true].forEach((point) => {
-      hands[key][+point].push(skin(`lengan${s}${point}`, () => GEO.arm(s, point), toon(look.skin, 0.0055)));
-    });
-    if (!bust) skin(`kaki${s}`, () => GEO.leg(s), toon(look.skin));
+    for (const kind of ['kepal', 'tunjuk']) makeHand(key, s, kind);
+    if (!bust) { if (look.long) skin(`panjang${s}`, () => GEO.trousers(s), toon(look.long)); else skin(`kaki${s}`, () => GEO.leg(s), toon(look.skin)); }
   }
   if (!bust) skin('celana', GEO.shorts, toon(look.shorts));
 
@@ -651,11 +696,35 @@ export function buildGitu({ expr = 'happy', bust = false, look: custom } = {}) {
         knee.rotation.set(kneeX, 0, 0);
         ankle.rotation.set(0, 0, 0);
       }
-      hands[key].forEach((parts, i) => parts.forEach((o) => { o.visible = !!i === (p.point === key); }));
+      arms[key].wrist.quaternion.identity(); arms[key].twist.quaternion.identity();
+      if (pole) arms[key].pole = V(...pole);
+      showHand(key, p.point === key ? 'tunjuk' : 'kepal');
     }
     neck.j.rotation.set(...(p.head || [0, 0, 0]));
     body.j.position.y = 2.5 + (p.bob || 0);
     body.j.rotation.set(p.lean || 0, p.twist || 0, 0);
+  };
+  /**
+   * Memutar pergelangan supaya tangan menghadap `turn` (quaternion dunia), sebatas sendi manusia.
+   * at (titik dunia, opsional): lengan ikut menjangkau sampai titik pegang tepat di situ; k = seberapa jauh menjangkau.
+   * Mengembalikan matriks dunia titik pegang.
+   */
+  gitu.userData.grip = (key, kind, turn, { at, k = 1, bend = 0.95 } = {}) => {
+    const s = key === 'left' ? 1 : -1, arm = arms[key], { socket } = showHand(key, kind), W_ = WRIST(s), axis = HAND(s).sub(ELBOW(s)).normalize();
+    const inBody = new THREE.Quaternion(); B_.getWorldQuaternion(inBody).invert().multiply(turn);
+    if (at) {
+      gitu.updateMatrixWorld(true);
+      const now = B_.worldToLocal(arm.inner.localToWorld(W_.clone())), goal = B_.worldToLocal(at.clone()).sub(socket.clone().sub(W_).applyQuaternion(inBody));
+      reach(arm.shoulder, arm.elbow, SHOULDER(s), ELBOW(s), W_, now.lerp(goal, k), arm.pole || V(s, 0, -0.6));
+    }
+    const rel = arm.shoulder.quaternion.clone().multiply(arm.elbow.quaternion).invert().multiply(inBody); if (rel.w < 0) rel.set(-rel.x, -rel.y, -rel.z, -rel.w);
+    const along = rel.x * axis.x + rel.y * axis.y + rel.z * axis.z, twist = new THREE.Quaternion(axis.x * along, axis.y * along, axis.z * along, rel.w);
+    if (twist.lengthSq() < 1e-6) twist.identity(); twist.normalize();
+    const swing = rel.multiply(twist.clone().invert()), none = new THREE.Quaternion(), angle = none.angleTo(swing);
+    if (angle > bend) swing.copy(none.clone().slerp(swing, bend / angle));
+    const hold = swing.multiply(twist); arm.wrist.quaternion.slerp(hold, k); arm.twist.quaternion.slerp(twist, 0.5 * k);
+    gitu.updateMatrixWorld(true);
+    return arm.inner.matrixWorld.clone().multiply(new THREE.Matrix4().makeTranslation(socket));
   };
   gitu.userData.pose();
   return gitu;

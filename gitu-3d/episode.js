@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { buildGitu, CAST, toon, mesh, ellipsoid, tube } from './gitu.js';
 import { box, board, text } from './toko.js';
+import { hold, touch } from './pegang.js';
 import { Actor, clamp, mix, pop, smooth } from './gerak.js';
 import { W, H, FPS, RATE, buildStage, shadowed, timeline, mixVoice, mouths, frameCamera, buildCap, capLines, CAP, canvas, g, card, stamp, wipe, ORANGE } from './alat.js';
 
@@ -13,6 +14,13 @@ export const glow = (color, k = 2) => new THREE.MeshBasicMaterial({ color: new T
 export const place = (o, k) => { o.visible = k > 0.01; o.scale.setScalar(Math.max(0.01, k)); };
 export const every = (from, gap, n) => Array.from({ length: n }, (_, i) => from + i * gap);
 export const rand = (i, k = 1) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+/** Tinggi benda di atas lantai, u detik setelah dilepas dari tinggi h: jatuh bebas, memantul mengecil, lalu diam. */
+export function jatuh(h, u, bounce = 0.28, G = 42) {
+  if (u <= 0) return h;
+  let t = Math.sqrt(2 * h / G), v = G * t; if (u < t) return h - G * u * u / 2;
+  for (let i = 0; i < 3; i++) { u -= t; v *= bounce; t = 2 * v / G; if (u < t) return v * u - G * u * u / 2; }
+  return 0;
+}
 /** Benda melayang: tidak menggelapkan lantai atau latar. */
 export const floating = (o) => { o.userData.floating = true; o.traverse((m) => { m.castShadow = m.receiveShadow = false; }); return o; };
 export function buildPanggung(floor = '#EDC48F') { const s = new THREE.Group(); box(s, floor, 0, -0.4, 0, 60, 0.8, 16, 0.01, 0); return s; }
@@ -57,7 +65,8 @@ export async function direct({ lines, vo = null, cut = {}, beeps = () => [], bui
     return new Actor(models[name], options);
   };
   const palm = (name, side, z = 0.05) => models[name].userData.bones[`elbow${side}`].children[0].localToWorld(V(side === 'L' ? 1.05 : -1.05, 2.3, z));
-  const { scenes, shots, overlay = () => {}, cues = {} } = await build({ S, E, DURATION, scene, camera, models, actor, palm, add: (o, receive) => { shadowed(o, receive); o.traverse((m) => { if (m.userData.floating) floating(m); }); scene.add(o); return o; } });
+  const grab = (name, side, obj, o) => hold(models[name], side, obj, o), press = (name, side, at, o) => touch(models[name], side, at, o);
+  const { scenes, shots, overlay = () => {}, cues = {} } = await build({ S, E, DURATION, renderer, scene, camera, models, actor, palm, grab, press, add: (o, receive) => { shadowed(o, receive); o.traverse((m) => { if (m.userData.floating) floating(m); }); scene.add(o); return o; } });
   const cap = await buildCap(scene, camera);
   const SUBS = lines.filter((l) => l[3]).map((l) => [l[0], l[3].split('|')]);
 

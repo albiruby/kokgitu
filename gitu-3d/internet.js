@@ -67,7 +67,7 @@ function buildCash() { const s = new THREE.Group(); for (let i = 0; i < 3; i++) 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
   lines: LINES,
   beeps: (S, E) => [[E.beli + 0.2, 900, 0.06], [S.muter + 1.1, 420, 0.13], [S.muter + 1.3, 320, 0.2], [S.bayar + 1.1, 420, 0.1], [S.ojek + 1.1, 380, 0.1], [S.grup + 1.2, 340, 0.1], [S.hilang + 2.2, 420, 0.1], [S.hilang + 2.6, 380, 0.1], [S.hilang + 3.0, 340, 0.1], [S.perintah + 0.8, 1000, 0.05]],
-  build({ S, E, DURATION, actor, add, palm }) {
+  build({ S, E, DURATION, actor, add, grab }) {
     const TO_STUDIO = S.andai - 0.4, TO_LAUT = S.laut - 0.45, TO_APP = S.hilang - 0.25, TO_END = S.tunai - 0.95, OFF = S.muter + 1.1;
     const warung = add(buildWarung()), studio = add(buildPanggung()), laut = add(buildLaut(), false), big = add(phoneBoard()), app = appBoard(), cash = add(buildCash());
     const icons = ['qr', 'ojek', 'grup'].map((k, i) => { const b = floating(icon(k)); b.position.x = [-3.15, 0, 3.15][i]; studio.add(b); return b; }); studio.add(app);
@@ -81,7 +81,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
     const appG = actor('gitu', { at: [0, 1.4, 0], scale: 0.72, moves: [[S.hilang + 0.3, P.atas, 12, 0.7], [S.hilang + 2.4, 'kaget', 14, 0.62], [S.perintah, 'mikir', 10, 0.8], [S.perintah + 1.2, P.angkat, 12, 0.66]], exprs: [[0, 'curious'], [S.hilang + 2.2, 'panic'], [S.perintah, 'curious'], [S.perintah + 1.2, 'surprised']], blinks: every(S.hilang + 1.2, 2.5, 5) });
     const outro = {
       tara: actor('tara', { at: [2.3, 1.0, -0.3], phase: 0.8, looks: [[S.mainan - 0.2, [0, -0.25, 0]], [S.tawa, [0, 0, 0]]], blinks: every(TO_END + 0.7, 2.4, 7) }),
-      gitu: actor('gitu', { at: [-1.9, 1.3, 0.4], start: 'diam', moves: [[S.tunai - 0.1, { hands: { left: [1.05, 2.45, 0.1], right: [-1.25, 4.4, 1.1] }, poles: { left: [1, 0, -0.6], right: [-0.8, -1, 0] } }, 13, 0.65]], turns: [[S.tawa - 0.1, 0.1, 9]], exprs: [[0, 'happy'], [S.mainan + 0.5, 'surprised'], [S.tawa, 'laughing'], [S.hal - 0.05, 'happy'], [E.hal + 0.15, 'laughing']], blinks: every(TO_END + 0.5, 2.1, 7) }),
+      gitu: actor('gitu', { at: [-1.9, 1.3, 0.4], start: 'diam', moves: [[S.tunai - 0.1, { hands: { left: [1.05, 2.45, 0.1], right: [-1.4, 4.0, 1.15] }, poles: { left: [1, 0, -0.6], right: [-0.8, -1, 0] } }, 13, 0.65]], turns: [[S.tawa - 0.1, 0.1, 9]], exprs: [[0, 'happy'], [S.mainan + 0.5, 'surprised'], [S.tawa, 'laughing'], [S.hal - 0.05, 'happy'], [E.hal + 0.15, 'laughing']], blinks: every(TO_END + 0.5, 2.1, 7) }),
     };
     const SKY = new THREE.Color('#BDE7F0'), WALL = new THREE.Color('#F6D9B0'), GRAY = new THREE.Color('#D9D3CB'), SEA = new THREE.Color('#3E9CC4');
     const hideAll = () => { big.visible = cash.visible = false; };
@@ -95,7 +95,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
           fish.forEach((f, i) => { const dir = i % 2 ? 1 : -1, x = ((rand(i, 6) * 16 + t * (0.9 + rand(i, 7)) * 1) % 16) - 8; f.position.set(x * dir, [10.3, 8.9, 4.6, 11.4, 5.2, 9.6][i] + 0.2 * Math.sin(t * 2 + i), -1.5 - i * 0.2); f.rotation.y = dir > 0 ? 0 : Math.PI; f.children[1].rotation.y = 0.4 * Math.sin(t * 9 + i); });
           bubbles.forEach((b, i) => b.position.set(-5 + rand(i, 8) * 10 + 0.2 * Math.sin(t * 2 + i), (rand(i, 9) * 14 + t * 1.6) % 14, 0.5 - rand(i, 3))); } },
         { from: TO_APP, wipe: false, set: studio, bg: WALL, cast: { gitu: appG }, update(t) { hideAll(); icons.forEach((b) => { b.visible = false; }); place(app, pop(TO_APP, t)); app.position.set(0, 8.7 + 0.08 * Math.sin(t * 2), 0); app.userData.draw({ off: clamp((t - S.hilang - 2.0) / 1.2) * 3 | 0, jam: Math.round(12 * smooth(S.hilang + 3.0, E.hilang, t)) / 2 }); place(term, show(S.perintah, TO_END + 1, t)); term.position.set(0, 5.75, 0.6); term.userData.draw({ n: Math.floor(clamp((t - S.perintah - 0.2) / 0.9) * 12) }); } },
-        { from: TO_END, set: warung, bg: SKY, cast: outro, update() { hideAll(); cash.visible = true; }, after(t) { cash.position.copy(palm('gitu', 'R')); cash.position.y += 0.45; cash.position.z += 0.3; cash.rotation.z = 0.08 * Math.sin(t * 6); } },
+        { from: TO_END, set: warung, bg: SKY, cast: outro, update() { hideAll(); cash.visible = true; }, after(t) { grab('gitu', 'R', cash, { bentuk: 'jepit:0.16', at: [0, -0.3, 0.05], rot: [0, 0, 0.1 + 0.07 * Math.sin(t * 6)] }); } },
       ],
       shots: [['potong', 0], [0, 0, 6.5, 18.8], [OFF, 0.2, 6.4, 17.4], [S.mati, 0.2, 6.0, 16.4], [E.mati, 0.2, 5.9, 16], [S.kaget + 0.35, -2.1, 5.5, 8.6], [TO_STUDIO, -2.1, 5.6, 7.8],
         ['potong', TO_STUDIO], [TO_STUDIO, 0, 6.5, 19.2], [S.andai + 1, 0, 6.5, 18], [TO_LAUT, 0, 6.4, 17.4], ['potong', TO_LAUT], [TO_LAUT, 0, 6.8, 20], [S.laut + 1, 0, 6.6, 18.4], [E.persen, 0, 6.6, 17.8], [S.tahu + 0.15, 0, 4.0, 8.4], [TO_APP, 0, 4.0, 8.0],

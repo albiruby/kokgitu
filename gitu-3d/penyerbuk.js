@@ -61,7 +61,7 @@ function buildMeja() { // piring raksasa berisi nasi, buah, kopi, cokelat
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
   lines: LINES,
   beeps: (S, E) => [...every(0.1, 0.16, 12).map((t, i) => [t, i % 2 ? 210 : 235, 0.15]), [S.nama + 0.5, 1320, 0.12], ...[0.5, 0.9, 1.4].map((d) => [S.sepi + d, 420 - d * 80, 0.1]), [S.agas + 1.2, 1500, 0.08], ...every(S.maaf - 0.7, 0.14, 5).map((t) => [t, 640, 0.13]), [S.nyamuk + 0.75, 260, 0.05]],
-  build({ S, E, DURATION, actor, add, palm }) {
+  build({ S, E, DURATION, actor, add, grab, press }) {
     const TO_STUDIO = S.banyak - 0.4, TO_MEJA = S.andai - 0.45, TO_END = S.maaf - 0.95, SLAP = E.nyamuk + 0.1;
     const warung = add(buildWarung()), kebun = add(buildKebun()), meja = add(buildMeja()), bee = add(serangga('lebah')), agas = add(serangga('agas')), nyamuk = add(serangga('nyamuk'));
     const choc = add(new THREE.Group()); box(choc, '#7A4A30', 0, 0, 0, 0.62, 0.95, 0.14, 0.05); box(choc, RED, 0, -0.25, 0, 0.66, 0.5, 0.17, 0.04);
@@ -83,7 +83,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
     return {
       cues: { TO_STUDIO, TO_MEJA, TO_END, SLAP },
       scenes: [
-        { from: 0, set: warung, bg: SKY, cast: intro, update(t) { hide(); bee.visible = choc.visible = true; bee.scale.setScalar(0.9); const far = smooth(S.coba + 0.6, S.cokelat, t); bee.position.set(-1.7 + 2.3 * Math.cos(t * 3.1) + 1.5 * far, 7.6 + 0.7 * Math.sin(t * 5.3) + 2.2 * far, 2.0 + 0.6 * Math.sin(t * 3.1)); bee.rotation.y = Math.sin(t * 3.1) > 0 ? Math.PI - 0.4 : 0.4; bee.userData.flap(t); }, after() { choc.position.copy(palm('gitu', 'R')); choc.position.y += 0.45; choc.position.z += 0.25; } },
+        { from: 0, set: warung, bg: SKY, cast: intro, update(t) { hide(); bee.visible = choc.visible = true; bee.scale.setScalar(0.9); const far = smooth(S.coba + 0.6, S.cokelat, t); bee.position.set(-1.7 + 2.3 * Math.cos(t * 3.1) + 1.5 * far, 7.6 + 0.7 * Math.sin(t * 5.3) + 2.2 * far, 2.0 + 0.6 * Math.sin(t * 3.1)); bee.rotation.y = Math.sin(t * 3.1) > 0 ? Math.PI - 0.4 : 0.4; bee.userData.flap(t); }, after() { grab('gitu', 'R', choc, { bentuk: 'genggam:0.17:0.66', at: [0, -0.36, 0], rot: [0, -0.3, 0.1] }); } },
         { from: TO_STUDIO, set: kebun, bg: SKY, cast: { gitu: kebunG }, update(t) { hide(); bee.visible = true; bee.scale.setScalar(1.15);
           const u = Math.max(0, (t - S.banyak - 0.2) / 1.5), n = Math.floor(u) % 4, seq = [0, 1, 2, 1, 0], k = smooth(0.35, 1, u % 1), a = seq[n], b = seq[n + 1];
           bee.position.set(mix(hop[a], hop[b], k), mix(hopY[a], hopY[b], k) + 0.75 + 0.9 * Math.sin(Math.PI * k) + 0.06 * Math.sin(t * 20), -0.3); bee.rotation.y = b > a ? 0.35 : Math.PI - 0.35; bee.userData.flap(t);
@@ -93,13 +93,14 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
           tray.position.set(0, 7.3 + up + 0.08 * Math.sin(t * 2), -0.5); tray.rotation.set(0.32, 0.08 * Math.sin(t * 1.2), 0); tray.scale.setScalar(pop(TO_MEJA + 0.1, t));
           const lose = (at) => 1 - 0.68 * smooth(at, at + 0.35, t); place(nasi, (1 + 0.15 * show(S.andai + 1.5, S.andai + 2, t)) * (1 - alone)); place(buah, lose(S.sepi + 0.5) * (1 - alone)); place(kopi, lose(S.sepi + 0.9) * (1 - alone)); place(cokelat, mix(lose(S.sepi + 1.4), 1.5, alone)); cokelat.position.x = mix(2.7, 0, alone);
           agas.visible = t > S.agas + 0.7; const k = smooth(S.agas + 0.7, S.agas + 1.6, t); agas.scale.setScalar(0.42); agas.position.set(mix(5, 1.45, k) + 0.2 * Math.sin(t * 5), mix(11, 9.5, k) + 0.2 * Math.sin(t * 7), 1.6); agas.rotation.y = Math.PI - 0.4; agas.userData.flap(t); } },
-        { from: TO_END, set: warung, bg: SKY, cast: outro, update() { hide(); }, after(t) { nyamuk.visible = t < SLAP; const h = palm('gitu', 'L'), k = smooth(TO_END, S.maaf - 0.1, t); nyamuk.scale.setScalar(0.62); nyamuk.position.set(mix(2.5, h.x + 0.1, k), mix(9, h.y + 0.55, k) + (k < 1 ? 0.3 * Math.sin(t * 8) : 0), h.z + 0.25); nyamuk.rotation.y = Math.PI - 0.5; nyamuk.userData.flap(k < 1 ? t : 0); } },
+        { from: TO_END, set: warung, bg: SKY, cast: outro, update() { hide(); }, after(t) { nyamuk.visible = t < SLAP; const h = V(0, 0).setFromMatrixPosition(press('gitu', 'L', undefined, { telapak: [0, 1, 0.12], jari: [-0.75, 0.05, 0.6] })), k = smooth(TO_END, S.maaf - 0.1, t); nyamuk.scale.setScalar(0.62); nyamuk.position.set(mix(2.5, h.x + 0.1, k), mix(9, h.y + 0.4, k) + (k < 1 ? 0.3 * Math.sin(t * 8) : 0), h.z);
+          press('gitu', 'R', h.clone().add(V(0, 0.09)), { telapak: [0, -1, 0], jari: [0.8, 0, 0.5], k: smooth(SLAP - 0.1, SLAP, t) * (1 - smooth(S.tawa + 0.05, S.tawa + 0.35, t)) }); nyamuk.rotation.y = Math.PI - 0.5; nyamuk.userData.flap(k < 1 ? t : 0); } },
       ],
       shots: [['potong', 0], [0, 0.1, 6.4, 18.4], [S.coba, 0.2, 6.2, 16.8], [E.cokelat, 0.3, 6.0, 16], [S.kaget + 0.35, -1.7, 5.5, 8.6], [TO_STUDIO, -1.7, 5.6, 7.8],
         ['potong', TO_STUDIO], [TO_STUDIO, 0, 6.6, 19.6], [S.banyak + 1, 0, 6.6, 18.2], [TO_MEJA, 0, 6.6, 17.6], ['potong', TO_MEJA], [TO_MEJA, 0, 6.4, 19], [S.andai + 1, 0, 6.4, 17.8], [E.sepi, 0, 6.4, 17.2], [S.tahu + 0.15, 0, 4.0, 8.4], [E.tahu, 0, 4.0, 8.0], [S.agas + 0.5, 0, 6.5, 17.6], [TO_END, 0, 6.5, 16.6],
         ['potong', TO_END], [TO_END, 0.1, 6.2, 17.4], [S.maaf + 0.6, -0.9, 5.4, 12.6], [E.maaf, -0.8, 5.4, 12.2], [S.nyamuk + 0.2, 0.1, 5.6, 14.8], [S.tawa, 0.1, 5.8, 15.4], [S.hal + 0.1, 0, 7.6, 19.5], [DURATION, 0, 7.7, 19.9]],
       overlay(t) {
-        stamp('PENYERBUK', W / 2, 1610, 120, show(S.nama + 0.45, S.persen - 0.1, t), TEAL); stamp('75% JENIS', W / 2, 1610, 130, show(S.persen + 0.4, TO_MEJA - 0.3, t), ORANGE); stamp('AGAS', W / 2, 1610, 150, show(S.agas + 1.1, TO_END - 0.3, t), ORANGE); stamp('PLAK!', 420, 1330, 150, show(SLAP, SLAP + 0.5, t), RED);
+        stamp('PENYERBUK', W / 2, 1610, 120, show(S.nama + 0.45, S.persen - 0.1, t), TEAL); stamp('75% JENIS', W / 2, 1610, 130, show(S.persen + 0.4, TO_MEJA - 0.3, t), ORANGE); stamp('AGAS', W / 2, 1610, 150, show(S.agas + 1.1, TO_END - 0.3, t), ORANGE); stamp('PLAK!', 420, 1560, 150, show(SLAP, SLAP + 0.5, t), RED);
         if (t >= TO_STUDIO && t < TO_END) note([t < TO_MEJA ? 'Sumber: FAO. 75% dari jenis tanaman, bukan jumlah makanan' : 'Sumber: FAO. Ukuran cuma ilustrasi'], W / 2, 1765, t > S.tahu - 0.1 && t < S.agas + 0.4 ? 0 : smooth(TO_STUDIO + 0.3, TO_STUDIO + 0.6, t));
       },
     };

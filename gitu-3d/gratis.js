@@ -1,6 +1,7 @@
 // Episode "Kok kata 'GRATIS' bikin kita susah nolak?". Semua gerak dihitung dari waktu (renderAt).
 import * as THREE from 'three';
 import { buildGitu, CAST } from './gitu.js';
+import { hold } from './pegang.js';
 import { buildWarung } from './warung.js';
 import { buildPhone } from './pantai.js';
 import { buildBigPhone, buildCokelat, buildPaket, buildSock, slot } from './cokelat.js';
@@ -49,7 +50,7 @@ const every = (from, gap, n) => Array.from({ length: n }, (_, i) => from + i * g
 const OUT = { left: [1, 0, -0.6], right: [-1, 0, -0.6] }, DOWN = { left: [0.6, -1, -0.3], right: [-0.6, -1, -0.3] };
 const P = {
   lihat: { hands: { left: [0.95, 2.6, 0.35], right: [-0.4, 3.5, 1.3] }, poles: { left: OUT.left, right: [-1, -0.6, 0] }, head: [0.12, -0.1, 0.05] },
-  pencet: { hands: { left: [0.05, 3.75, 1.45], right: [-0.4, 3.5, 1.3] }, poles: { left: [1, -0.5, 0], right: [-1, -0.6, 0] }, head: [0.12, -0.05, 0] },
+  pencet: { hands: { left: [0.05, 3.75, 1.45], right: [-0.4, 3.5, 1.3] }, poles: { left: [1, -0.5, 0], right: [-1, -0.6, 0] }, head: [0.12, -0.05, 0], point: 'left' },
   girang: { hands: { left: [1.5, 4.95, 0.55], right: [-0.6, 3.9, 1.3] }, poles: { left: [0.8, -1, 0], right: [-1, -0.7, 0] }, head: [-0.1, 0, 0.06] },
   angkat: { hands: { left: [1.6, 3.15, 0.85], right: [-1.6, 3.15, 0.85] }, poles: DOWN, head: [0, 0, 0.1] },
   atas: { hands: { left: [1.55, 4.75, 0.75], right: [-1.05, 2.45, 0.1] }, poles: { left: [0.7, -1, 0], right: OUT.right }, head: [-0.12, 0.12, 0], point: 'left' },
@@ -57,7 +58,7 @@ const P = {
   sorak: { hands: { left: [1.5, 4.95, 0.55], right: [-1.5, 4.95, 0.55] }, poles: { left: [0.8, -1, 0], right: [-0.8, -1, 0] }, head: [-0.16, 0, 0] },
   bisik: { hands: { left: [1.05, 2.45, 0.1], right: [-1.05, 4.45, 1.05] }, poles: { left: OUT.left, right: [-1, -0.6, 0] }, head: [0.03, 0.12, -0.12], lean: 0.12 },
   ambil: { hands: { left: [1.05, 2.4, 0.1], right: [-0.75, 2.5, 1.1] }, poles: { left: OUT.left, right: [-1, 0, 0] }, head: [0.2, -0.15, 0] },
-  pamer: { hands: { left: [1.05, 2.4, 0.1], right: [-1.3, 4.3, 1.15] }, poles: { left: OUT.left, right: [-0.8, -1, 0] }, head: [0, -0.15, 0.04] },
+  pamer: { hands: { left: [1.05, 2.4, 0.1], right: [-0.75, 3.75, 1.4] }, poles: { left: OUT.left, right: [-1, -0.6, 0] }, head: [0, -0.15, 0.04] },
 };
 const warungCast = {
   tara: new Actor(models.tara, { at: [2.2, 1.0, -0.25], start: P.ambil, phase: 0.8,
@@ -157,21 +158,15 @@ function studioAt(t) {
   free.position.set(-0.6 * d, 7.7 + float(0) + 1.2 * d - 9 * d * d, 1.0 + 1.6 * Math.min(1, d * 2)); free.rotation.z = -0.07 + 1.1 * d;
 }
 
-const palm = (name, side, v) => models[name].userData.bones[`elbow${side}`].children[0].localToWorld(v);
 function warungProps(t) { // dihitung setelah pose
-  phone.visible = t < TO_STUDIO;
-  if (phone.visible) {
-    const turn = models.gitu.rotation.y; phone.position.copy(palm('gitu', 'R', new THREE.Vector3(-1.05, 2.3, 0.05)));
-    phone.position.y += 0.4; phone.position.x += 0.12 * Math.sin(turn); phone.position.z += 0.12 * Math.cos(turn) + 0.12; phone.rotation.set(0, turn, 0);
-  }
-  const held = palm('tara', 'R', new THREE.Vector3(-1.05, 2.3, 0.05)); held.z += 0.25;
+  if (t < TO_STUDIO) hold(models.gitu, 'R', phone, { bentuk: 'genggam:0.12:0.62', at: [0, -0.18, 0], rot: [-0.15, models.gitu.rotation.y - 0.1, 0.08] });
   socks.forEach((s, i) => {
-    s.visible = t > TO_END; s.scale.setScalar(1.25);
-    s.position.copy(held); s.position.x += i ? 0.24 : -0.24; s.position.y -= 0.55; s.rotation.set(0, -0.9, (i ? 0.12 : -0.12) + 0.08 * Math.sin(t * 5));
+    s.visible = t > TO_END; s.scale.setScalar(1.25); if (!s.visible) return;
+    hold(models.tara, 'R', s, { bentuk: 'genggam:0.32:0.6', at: [i ? 0.13 : -0.13, 0.74, 0], rot: [0.08 * Math.sin(t * 5), -0.65, 0] });
     if (i || t < TOSS) return;
     const u = clamp((t - TOSS) / (LAND - TOSS)), toe = new THREE.Vector3(-0.98, 0.42, 1.55); // mendarat di ujung jari kaki Gitu
     s.position.lerp(toe, u); s.position.y += 2.2 * Math.sin(Math.PI * u) + 0.18 * Math.abs(Math.sin((t - LAND) * 12)) * (u === 1 ? Math.exp(-5 * (t - LAND)) : 0);
-    s.rotation.set(0, mix(-0.9, 1.05, u), Math.PI * 2 * u);
+    s.rotation.set(0, mix(-0.65, 1.05, u), Math.PI * 2 * u);
   });
 }
 function bigPhoneAt(t) {

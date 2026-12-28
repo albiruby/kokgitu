@@ -59,7 +59,7 @@ const glowBulb = new THREE.MeshBasicMaterial({ color: new THREE.Color('#FFE9A8')
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
   lines: LINES,
   beeps: (S) => [[S.deh + 0.3, 900, 0.06], [S.coba + 1.2, 500, 0.1], [S.balik + 0.8, 700, 0.08], [S.untung + 0.7, 1320, 0.09], [S.untung + 0.8, 1760, 0.16], [S.umpan + 0.6, 420, 0.1]],
-  build({ S, E, DURATION, actor, add, palm }) {
+  build({ S, E, DURATION, actor, add, palm, press }) {
     const TO_STUDIO = S.coba - 0.4, TO_END = S.bantu - 0.95, OUT = S.coba + 1.1, IN = S.balik + 0.6;
     const hall = add(buildBioskop()), studio = add(buildPanggung('#E9B58C'));
     const X = [-3.15, 0, 3.15];
@@ -96,7 +96,8 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
           const drop = smooth(S.umpan + 0.1, S.umpan + 0.6, t) * (1 - smooth(S.selalu - 0.2, S.selalu + 0.2, t)); hook.visible = drop > 0; hook.position.set(0.0, 8.75 + up + 9 * (1 - drop) + 0.08 * Math.sin(t * 2 + 1), 1.15); hook.rotation.z = 0.05 * Math.sin(t * 2.2);
         } },
         { from: TO_END, set: hall, bg: DARK, cast: outro, update() { big.visible = small.visible = true; big.position.set(-0.15, 0, 2.0); }, after(t) {
-          const h = palm('tara', 'L'), k = palm('tara', 'R'); small.position.copy(h).add(k).multiplyScalar(0.5); small.position.y -= 0.45; small.position.z += 0.15;
+          const h = palm('tara', 'L'), k = palm('tara', 'R'); small.position.copy(h).add(k).multiplyScalar(0.5); small.position.y -= 0.5; small.position.z += 0.2;
+          for (const [side, s] of [['L', 1], ['R', -1]]) press('tara', side, small.position.clone().add(V(s * 0.38, 0.5)), { bentuk: 'cekung', telapak: [-s, 0, 0], jari: [0, 0.1, 1] });
         } },
       ],
       shots: [['potong', 0], [0, 0.2, 6.4, 18.6], [S.besar, 0.6, 6.2, 17.2], [E.deh, 0.4, 6.1, 17], [S.tadi + 0.3, -1.6, 5.6, 13.6], [E.tadi, -1.6, 5.6, 13.2], [S.kaget + 0.35, -0.95, 5.5, 8.6], [TO_STUDIO, -0.95, 5.6, 7.8],
