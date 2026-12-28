@@ -126,18 +126,11 @@ Keduanya belum punya desain. Buat setelah ada episode yang benar-benar memerluka
 | Human Behavior | "Kamu juga gini nggak?" | Situasi relatable, lalu penelitiannya |
 | Invisible Jobs | "Ada orang yang kerjanya...?" | Sehari di balik layar |
 
-## 5. 12 Konsep Episode
+## 5. 11 Konsep Episode
 
 Sumber dicek lewat ringkasan hasil pencarian web pada 28 Desember 2026. **Sebelum menulis naskah final, buka sumbernya dan cocokkan angkanya.**
 
 ### Consumerism
-
-#### C1. Kok Rp9.900 kerasa jauh lebih murah dari Rp10.000?
-- **Alur:** Gitu girang lihat "cuma 9 ribuan" → otak memberi bobot besar ke angka paling kiri → harga berakhiran 9 terasa lebih kecil.
-- **Twist:** efek ini muncul kalau angka paling kirinya berubah. Turun dari Rp3.000 ke Rp2.900 "terasa" lebih besar daripada dari Rp3.600 ke Rp3.500.
-- **Catatan fakta:** penelitiannya memakai harga dolar. Contoh rupiah adalah ilustrasi.
-- **Brand:** retail, e-commerce, FMCG.
-- **Sumber:** [Thomas & Morwitz, 2005, Journal of Consumer Research](https://ideas.repec.org/a/oup/jconrs/v32y2005i1p54-64.html)
 
 #### C2. Kok kata "GRATIS" bikin kita susah nolak?
 - **Alur:** Gitu nambah belanjaan demi gratis ongkir → eksperimen cokelat: saat harga dua cokelat diturunkan sama besar sampai yang murah jadi gratis, pilihan orang berbalik ke yang gratis.
@@ -225,7 +218,7 @@ Sumber dicek lewat ringkasan hasil pencarian web pada 28 Desember 2026. **Sebelu
 
 | Minggu | Episode |
 |---|---|
-| 1 | C1, W1, B1 |
+| 1 | W1, B1 |
 | 2 | H1, J1, C2 |
 | 3 | W2, B2, C3 |
 | 4 | H2, J2, W3 |
@@ -271,7 +264,7 @@ Kerja awal ini jauh lebih besar daripada 2D. Jadwal tayang baru ditetapkan setel
 - [ ] Subtitle tidak typo dan tidak tertutup tombol aplikasi.
 - [ ] Brand (kalau ada) menyatu dengan cerita dan ditandai sebagai sponsor.
 
-### Evaluasi setelah 12 episode
+### Evaluasi setelah 11 episode
 
 Catat per episode: views, reach, rata-rata durasi tonton, completion rate, shares, saves, engagement rate, dan follower baru. Bandingkan per pilar dan per pola hook. Ambil metrik di hari yang sama (hari ke-7) supaya adil. Dengan hanya 2–3 episode per pilar, anggap hasilnya petunjuk awal, belum kesimpulan.
 
