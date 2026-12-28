@@ -34,6 +34,7 @@ function buildRuangTV() {
   mesh(new THREE.CylinderGeometry(5.6, 5.6, 0.06, 64).scale(1, 1, 0.5), toon('#E8737F', 0.003), s, V(0, 0.0, 1.0)); mesh(new THREE.CylinderGeometry(4.7, 4.7, 0.07, 64).scale(1, 1, 0.5), toon('#F9E6C8', 0), s, V(0, 0.01, 1.0));
   box(s, '#8F5A2E', 1.9, 1.1, -4.4, 6.6, 1.9, 1.3, 0.08); for (const x of [0.4, 3.4]) box(s, '#A86C37', x, 1.1, -3.72, 2.8, 1.4, 0.06, 0.05);
   const pot = new THREE.Group(); pot.position.set(-4.3, 0, -3.6); s.add(pot); lathe(pot, '#FC6A01', [[0, 0], [0.55, 0], [0.75, 1.2], [0, 1.15]]); for (let i = 0; i < 7; i++) { const l = ball(pot, i % 2 ? '#5E9C41' : '#7CBF5B', 0.55 * Math.cos(i * 0.9), 2.4 + 0.5 * (i % 3), 0.4 * Math.sin(i * 0.9), 0.3, 1.1, 0.12); l.rotation.z = -0.55 * Math.cos(i * 0.9); }
+  const puf = new THREE.Group(); puf.position.set(2.05, 0, 0.75); s.add(puf); lathe(puf, '#F7C65B', [[0, 0], ...Array.from({ length: 17 }, (_, i) => { const a = (i / 16 - 0.5) * Math.PI; return [0.86 + 0.42 * Math.cos(a), 0.6 + 0.6 * Math.sin(a)]; }), [0, 1.22]]); lathe(puf, '#FC6A01', [[0, 0.5], [1.31, 0.52], [1.31, 0.68], [0, 0.7]], 0); s.userData.puf = puf; // bangku empuk tempat Tara duduk
   const tv = board(s, 6.4, 3.9, 1280, kartu, { frame: '#2D292E', edge: 0.4, glow: 1.0 }); tv.position.set(1.9, 5.4, -4.2); s.userData.tv = tv; floating(tv); return s;
 }
 function mik() { const s = new THREE.Group(); rod(s, '#4A4750', [0, 0, 0], [0, 2.7, 0], 0.05); lathe(s, '#4A4750', [[0, 0], [0.55, 0], [0.5, 0.1], [0, 0.12]]); ball(s, '#B9C2C6', 0, 3.0, 0.1, 0.24, 0.32, 0.24); box(s, '#2D292E', 0, 2.7, 0.1, 0.34, 0.3, 0.34, 0.06); return s; }
@@ -76,11 +77,11 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
     return {
       cues: { TO_STUDIO, TO_END, KUDA, SALJU },
       scenes: [
-        { from: 0, set: ruang, bg: BG, cast: intro, update(t) { nuts.forEach((b) => { b.visible = false; }); film.render('kaki', t, 0.12, 0.45); } },
+        { from: 0, set: ruang, bg: BG, cast: intro, update(t) { ruang.userData.puf.position.z = 0.75; nuts.forEach((b) => { b.visible = false; }); film.render('kaki', t, 0.12, 0.45); } },
         { from: TO_STUDIO, set: studio, bg: BG2, cast: mid, hidden: (n, t) => n === 'mas' && t > S.tahu - 0.05 && t < E.tahu + 0.35, update(t) { nuts.forEach((b) => { b.visible = false; }); const { tv, tray, fill, bag } = studio.userData;
           const mode = t < S.kuda ? 'kaki' : t < S.salju ? 'kuda' : t < S.jack - 0.1 ? 'salju' : t < S.asli ? 'jack' : 'kaki', up = 6 * smooth(S.tahu - 0.2, S.tahu + 0.2, t) * (1 - smooth(S.jack - 0.3, S.jack + 0.3, t)); layar.visible = mode !== 'jack'; if (layar.visible) film.render(mode, t, mode === 'kuda' ? KUDA : mode === 'salju' ? SALJU : 0.12, mode === 'kuda' ? CLOP * 2 : mode === 'salju' ? 0.5 : 0.45); tv.position.y = 8.7 + up;
           const snow = show(S.salju + 0.3, S.tahu - 0.2, t); place(tray, snow); place(bag, show(S.salju + 0.9, S.tahu - 0.2, t)); fill.position.y = 0.42 - 0.03 * Math.abs(Math.sin(t * 6)); }, after(t) { if (t > S.kuda + 0.35 && t < S.salju + 0.05) shells('mas', t, KUDA, 6, 0, 0.8); } },
-        { from: TO_END, set: ruang, bg: BG, cast: outro, update(t) { film.render('kuda', t, TO_END + 0.3, CLOP * 2); }, after(t) { shells('tara', t, TO_END + 0.3, 6, S.biar + 0.1, 1); } },
+        { from: TO_END, set: ruang, bg: BG, cast: outro, update(t) { ruang.userData.puf.position.z = -1.5; film.render('kuda', t, TO_END + 0.3, CLOP * 2); }, after(t) { shells('tara', t, TO_END + 0.3, 6, S.biar + 0.1, 1); } },
       ],
       shots: [['potong', 0], [0, 0.6, 5.9, 14.5], [S.keren - 0.1, 0, 6.2, 17.4], [E.keren, 0, 6.1, 16.8], [E.bukan, 0.1, 5.9, 16], [S.kaget + 0.35, -2.3, 5.5, 8.6], [TO_STUDIO, -2.3, 5.6, 7.8],
         ['potong', TO_STUDIO], [TO_STUDIO, 0, 6.4, 19.2], [S.foley + 1, 0, 6.4, 18], [S.kuda + 0.3, 0.1, 6.4, 17.6], [E.salju, 0.2, 6.4, 17.4], [S.tahu + 0.15, -2.4, 4.0, 8.4], [E.tahu, -2.4, 4.0, 8.0], [S.jack + 0.5, 0, 6.4, 17.8], [TO_END, 0, 6.4, 17],
