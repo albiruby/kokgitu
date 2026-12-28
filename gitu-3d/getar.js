@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import { mesh, toon } from './gitu.js';
 import { box, board, text } from './toko.js';
 import { buildWarung } from './warung.js';
+import { buildOtak } from './otak.js';
+import { ikon } from './ikon.js';
 import { INK, RED, ORANGE, TEAL, GREEN, W, stamp, note, show, words } from './alat.js';
 import { direct, label, P, V, ball, rod, lathe, place, every, rand, floating, buildPanggung, clamp, mix, pop, smooth } from './episode.js';
 export { canvas, W, H, FPS, sampleRate } from './episode.js';
@@ -33,11 +35,10 @@ function hantu() { // hantu memeluk HP
   for (const x of [-1, 1]) ball(s, '#FFFFFF', x * 1.35, 1.5, 0.75, 0.32, 0.26, 0.42);
   const p = hape(0.95, (c, w, h) => { text(c, 'drrt', w / 2, h / 2, 170, '#7CF0C0'); }); p.position.set(0, 1.15, 1.75); s.add(p); s.userData.phone = p; return floating(s);
 }
-function otak() {
-  const s = new THREE.Group(), pink = '#F2A0B4'; for (const x of [-1, 1]) for (let i = 0; i < 13; i++) { const a = i * 2.4, y = 1 - (i + 0.5) / 6.5, r = Math.sqrt(1 - y * y); ball(s, i % 2 ? pink : '#EE93AA', x * 0.62 + x * 0.45 * Math.abs(Math.cos(a)) * r, y * 0.95, Math.sin(a) * r * 1.0, 0.62, 0.5, 0.62); }
-  ball(s, '#E58AA0', 0, -1.05, -0.3, 0.5, 0.42, 0.45); for (const x of [-0.5, 0.5]) { ball(s, '#FFFFFF', x, 0.1, 1.5, 0.3, 0.36, 0.14, 0.003); ball(s, INK, x * 0.9, 0.08, 1.64, 0.12, 0.16, 0.05, 0); } return floating(s);
+function otak() { // otak yang sama dengan episode Tanpa tidur, dimiringkan supaya lipatan dan dua belahannya terlihat
+  const s = new THREE.Group(), o = buildOtak(); o.scale.setScalar(0.95); o.rotation.y = 0.35; s.add(o); return s;
 }
-const grid = () => floating(board(new THREE.Group(), 7.2, 5.2, 1440, (c, w, h, { n = 0 }) => { c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, w, h); for (let i = 0; i < 100; i++) { const x = 90 + (i % 20) * 66, y = 130 + Math.floor(i / 20) * 118, on = i < n; c.fillStyle = on ? ORANGE : '#D3DAD9'; c.beginPath(); c.arc(x, y - 26, 19, 0, 7); c.fill(); c.beginPath(); c.roundRect(x - 24, y - 2, 48, 52, [22, 22, 6, 6]); c.fill(); } text(c, `${n}%`, 330, 850, 230, ORANGE); text(c, 'pernah merasakan', 600, 815, 74, INK, 'left'); text(c, '169 staf medis, satu rumah sakit di AS', 600, 910, 38, '#5A4632', 'left', 700); }));
+const grid = () => floating(board(new THREE.Group(), 7.2, 5.2, 1440, (c, w, h, { n = 0 }) => { c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, w, h); for (let i = 0; i < 100; i++) { ikon(c, 'orang', 93 + (i % 20) * 66, 120 + Math.floor(i / 20) * 118, 66, i < n ? ORANGE : '#D3DAD9'); } text(c, `${n}%`, 300, 850, 200, ORANGE); text(c, 'pernah merasakan', 590, 815, 74, INK, 'left'); text(c, '169 staf medis, satu rumah sakit di AS', 590, 910, 38, '#5A4632', 'left', 700); }));
 const banding = () => floating(board(new THREE.Group(), 7.6, 4.9, 1520, (c, w, h, { a = 0, b = 0 }) => { c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, w, h); [['SAKU DADA', a, 1.66, ORANGE, 190], ['SABUK', b, 1, TEAL, 590]].forEach(([n, k, v, col, y]) => { text(c, n, 80, y - 70, 92, INK, 'left'); const l = 760 * v * k; if (l > 50) { c.fillStyle = col; c.beginPath(); c.roundRect(80, y + 10, l, 170, 44); c.fill(); } if (k > 0.95) text(c, v > 1 ? '± 1,7 kali' : '1 kali', 80 + l - 40, y + 98, 100, '#FFFFFF', 'right'); }); }));
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({

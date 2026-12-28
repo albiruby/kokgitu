@@ -10,12 +10,21 @@ export function pola(c, x, y, s, ink = T.STROKE_COLOR) {
 }
 
 /** Aset ikon terdaftar; asal dan lisensinya di aset/SUMBER.md. Tiap berkas berisi gambar 140×140 dengan garis 4px. */
-const IKON = { qr: 'qr.svg', ojek: 'ojek.svg', grup: 'grup.svg', sampah: 'sampah.svg', sabuk: 'sabuk.svg', toilet: 'toilet.svg' }, GAMBAR = {};
+const IKON = { qr: 'qr.svg', ojek: 'ojek.svg', grup: 'grup.svg', sampah: 'sampah.svg', sabuk: 'sabuk.svg', toilet: 'toilet.svg', orang: 'orang.svg' }, GAMBAR = {};
 await Promise.all(Object.entries(IKON).map(async ([k, f]) => {
   const im = new Image(); im.src = new URL(`./aset/ikon/${f}`, import.meta.url).href; await im.decode();
   const buat = (abu) => { const cv = document.createElement('canvas'); cv.width = cv.height = T.ICON_MAX * 4; const c = cv.getContext('2d', { willReadFrequently: true }); c.drawImage(im, 0, 0, cv.width, cv.height); if (abu) { const d = c.getImageData(0, 0, cv.width, cv.height), p = d.data; for (let i = 0; i < p.length; i += 4) p[i] = p[i + 1] = p[i + 2] = 0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2]; c.putImageData(d, 0, 0); } return cv; };
   GAMBAR[k] = { warna: buat(false), abu: buat(true) };
 }));
+
+/** Gambar satu ikon terdaftar di papan; `warna` mengganti seluruh bidangnya (untuk ikon satu warna). */
+const TINTA = {};
+export function ikon(c, nama, x, y, s, warna) {
+  const im = GAMBAR[nama]; if (!im) throw new Error(`Ikon "${nama}" belum didaftarkan di ikon.js`);
+  let src = im.warna;
+  if (warna) { src = TINTA[nama + warna]; if (!src) { src = TINTA[nama + warna] = document.createElement('canvas'); src.width = src.height = im.warna.width; const k = src.getContext('2d'); k.drawImage(im.warna, 0, 0); k.globalCompositeOperation = 'source-in'; k.fillStyle = warna; k.fillRect(0, 0, src.width, src.height); } }
+  c.drawImage(src, x - s / 2, y - s / 2, s, s);
+}
 
 /**
  * Setara <IconCardRow />. items: 3 buah { ikon, nama, muncul: 0..1, macet: 0..1 }; y = titik tengah baris dalam piksel.
