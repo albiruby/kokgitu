@@ -39,6 +39,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
   build({ S, E, DURATION, actor, add, models, muka, press, grab }) {
     const TO_STUDIO = S.adegan - 0.4, TO_DUA = S.niat - 0.4, TO_OTAK = S.penuh - 0.35, TO_END = S.minum - 0.95, LUPA = S.niat + 1.0, BUKA = E.minum + 0.3;
     const rumah = add(buildRumah()), ruang = add(buildPanggung('#E7D3B4')), dua = add(buildDua()), bk = buku(), air = gelembung((() => { const g = gelas(); g.position.set(0, -0.55, 0); return g; })()), tanya = gelembung(label(new THREE.Group(), '?', 1.1, '#FFFFFF', RED, 1.2)); ruang.add(bk); dua.add(air, tanya);
+    dua.traverse((m) => { m.receiveShadow = false; }); dua.userData.g.traverse((m) => { m.castShadow = false; m.receiveShadow = true; }); // rumah boneka melayang: bayangannya tidak jatuh ke lantai studio
     const pikir = [hape((c, w, h) => { c.fillStyle = '#BDE7F0'; c.fillRect(0, 0, w, h); }, 0.8, 1.35), amplop(), sepatu(), gelas(), jamDinding(0.62)].map((o, i) => { const g = gelembung(null, 0.98); o.scale.setScalar([1, 0.95, 0.75, 1.1, 1][i]); if (i === 3) o.position.y = -0.55; if (i === 2) o.position.set(0, -0.35, 0); g.add(o); floating(o); ruang.add(g); return g; });
     const garuk = { hands: { left: [1.05, 2.45, 0.1], right: [-1.15, 5.35, 0.45] }, poles: { left: [1, 0, -0.6], right: [-1, 0.1, 0] }, head: [0.06, 0.05, 0.14] };
     const intro = {
@@ -63,7 +64,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
         { from: TO_END, set: rumah, bg: WALL, cast: outro, update(t) { rumah.userData.masuk.userData.buka(0); rumah.userData.wc.userData.buka(smooth(BUKA + 0.35, BUKA + 0.9, t)); } },
       ],
       shots: [['potong', 0], [0, -1.6, 5.2, 16.6], [1.5, -0.6, 5.8, 14.4], [S.ngapain + 0.4, 0.1, 5.8, 15.4], [E.nanya, 0.1, 5.8, 15], [S.kaget + 0.35, -1.2, 5.5, 8.9], [TO_STUDIO, -1.2, 5.6, 8.0],
-        ['potong', TO_STUDIO], [TO_STUDIO, 0, 6.5, 18.6], [TO_DUA, 0, 6.5, 17.6], ['potong', TO_DUA], [TO_DUA, 0, 6.3, 17.6], [S.teliti + 1.5, 0, 6.3, 16.8], [S.tahu, 0, 6.3, 16.8], [S.tahu + 0.35, 0.9, 5.9, 11.5], [S.ulang - 0.5, 0.9, 5.9, 11.2], ['potong', S.ulang - 0.4], [S.ulang - 0.4, 0, 6.3, 17.2], [TO_OTAK, 0, 6.3, 16.6], ['potong', TO_OTAK], [TO_OTAK, 0, 6.4, 18.4], [TO_END, 0, 6.4, 17],
+        ['potong', TO_STUDIO], [TO_STUDIO, 0, 6.5, 18.6], [TO_DUA, 0, 6.5, 17.6], ['potong', TO_DUA], [TO_DUA, 0, 6.3, 17.6], [S.teliti + 1.5, 0, 6.3, 16.8], [S.tahu, 0, 6.3, 16.8], [S.tahu + 0.35, 0.9, 6.5, 12.6], [S.ulang - 0.5, 0.9, 6.5, 12.3], ['potong', S.ulang - 0.4], [S.ulang - 0.4, 0, 6.3, 17.2], [TO_OTAK, 0, 6.3, 16.6], ['potong', TO_OTAK], [TO_OTAK, 0, 6.4, 18.4], [TO_END, 0, 6.4, 17],
         ['potong', TO_END], [TO_END, -0.4, 6.0, 15.6], [E.minum, 0, 5.8, 15.8], [S.mandi, 0.4, 5.8, 15.6], [S.tawa, 0.3, 5.9, 16], [S.hal + 0.1, 0, 7.6, 19.5], [DURATION, 0, 7.7, 19.9]],
       overlay(t) {
         stamp('BAB BARU', W / 2, 1610, 130, show(S.bab + 1.4, TO_DUA, t), TEAL); stamp('LUPA!', W / 2, 1560, 160, show(S.niat + 1.3, S.teliti - 0.1, t), RED, -0.08); stamp('LUPA LAGI!', W / 2, 1560, 130, show(S.teliti + 1.9, S.tahu - 0.1, t), RED, -0.08); stamp('INGAT!', W / 2, 1560, 150, show(S.ulang + 2.1, TO_OTAK, t), GREEN, -0.06); stamp('OTAK PENUH', W / 2, 1610, 120, show(S.penuh + 1.1, TO_END - 0.2, t), RED);

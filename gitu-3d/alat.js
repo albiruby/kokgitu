@@ -153,6 +153,7 @@ export function card(lines, y, scale, size = 52) {
 export function stamp(str, x, y, size, scale, color, angle = -0.06) {
   if (scale <= 0) return;
   g.save();
+  g.font = `900 ${size}px ${FONT}`; const muat = 2 * (Math.min(x, W - x) - 48) / (g.measureText(str).width + size * 0.24); if (muat < 1) size *= muat; // selalu menyisakan tepi 48px
   g.translate(x, y); g.rotate(angle); g.scale(scale, scale);
   g.font = `900 ${size}px ${FONT}`;
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';

@@ -88,7 +88,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
         ['potong', TO_END], [TO_END, -0.6, 5.9, 16.4], [E.tiang, -0.7, 5.8, 15.6], [S.tawa, -0.4, 5.9, 16.4], [S.hal + 0.1, 0, 7.6, 19.5], [DURATION, 0, 7.7, 19.9]],
       overlay(t) {
         stamp('LEPAS!', W / 2, 1610, 150, show(NOL + 0.3, S.pelan, t), ORANGE); stamp('± 1,5 METER', W / 2, 1610, 130, show(S.meter + 2.3, TO_LOMPAT, t), ORANGE); stamp('> 20 METER', W / 2, 1610, 140, show(LONCAT + 1.1, TO_AIR, t), RED); stamp('DETIK KE-11', W / 2, 1610, 125, show(S.sebelas + 1.3, S.balik, t), RED); stamp('BRUUUK!', W / 2, 1600, 180, show(E.balik - 0.18, E.balik + 0.8, t), RED, -0.08); stamp('KREK...', 330, 1250, 110, show(S.jemur + 0.95, S.tawa, t), '#8F5A2E', -0.1);
-        if (t >= TO_LAPANG && t < TO_END) note([t < TO_LOMPAT ? 'Dihitung dari putaran Bumi di sekitar khatulistiwa' : t < TO_AIR ? 'Dihitung dari kecepatan lompat sekitar 2,5 m/detik' : 'Cuma pengandaian, bukan ramalan'], W / 2, 1765, t > S.tahu - 0.1 && t < S.sebelas - 0.3 ? 0 : 1);
+        if (t >= TO_LAPANG && t < TO_END) note([t < TO_LOMPAT ? 'Dihitung dari putaran Bumi di sekitar khatulistiwa' : t < TO_AIR ? 'Dihitung dari kecepatan lompat sekitar 2,5 m/detik' : 'Cuma pengandaian, bukan ramalan'], W / 2, t > S.meter - 0.3 && t < TO_LOMPAT ? 1865 : 1765, t > S.tahu - 0.1 && t < S.sebelas - 0.3 ? 0 : 1);
       },
     };
   },
