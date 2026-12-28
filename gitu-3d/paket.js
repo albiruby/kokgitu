@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { mesh, toon } from './gitu.js';
 import { box, board, text } from './toko.js';
 import { buildWarung } from './warung.js';
-import { buildPaket, buildSock } from './cokelat.js';
+import { buildPaket, kausKaki } from './cokelat.js';
 import { INK, RED, ORANGE, TEAL, GREEN, W, stamp, note, show } from './alat.js';
 import { direct, jatuh, label, P, V, ball, rod, place, every, rand, floating, buildPanggung, clamp, mix, pop, smooth } from './episode.js';
 export { canvas, W, H, FPS, sampleRate } from './episode.js';
@@ -54,7 +54,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
   beeps: (S, E) => [[0.35, 1320, 0.12], [0.55, 1050, 0.25], ...every(S.sortir + 0.3, 0.55, 4).map((t) => [t, 520, 0.06]), [S.bareng + 0.3, 240, 0.25], [E.kurir - 0.2, 1320, 0.1], [S.mampir + 1.6, 420, 0.14], [S.isi + 0.5, 700, 0.08]],
   build({ S, E, DURATION, actor, add, palm, grab, press }) {
     const TO_STUDIO = S.jemput - 0.4, TO_PETA = S.bareng - 0.3, TO_END = S.isi - 0.95;
-    const warung = add(buildWarung()), hub = add(buildHub()), studio = add(buildPanggung()), map = peta(), truck = truk(), sock = [add(buildSock()), add(buildSock())], held = add(kardus(1, 1.25)), open = add(buildPaket());
+    const warung = add(buildWarung()), hub = add(buildHub()), studio = add(buildPanggung()), map = peta(), truck = truk(), sock = [add(kausKaki()), add(kausKaki())], held = add(kardus(1, 1.25)), open = add(buildPaket());
     studio.add(map, truck);
     const bawa = { ...P.pegang, hands: { left: [0.85, 3.05, 1.4], right: [-0.85, 3.05, 1.4] } };
     const intro = {
@@ -66,7 +66,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
     const petaG = actor('gitu', { at: [0, 1.7, 0], scale: 0.72, moves: [[S.bareng, P.sorak, 13, 0.65], [S.kurir, P.atas, 12, 0.7], [S.tahu - 0.1, P.bisik, 10, 0.8], [S.mampir, P.kiri, 12, 0.7], [S.mampir + 1.5, 'kaget', 14, 0.62], [S.soal, 'eureka', 13, 0.65], [S.beda, P.angkat, 12, 0.7]], exprs: [[0, 'happy'], [S.tahu - 0.1, 'curious'], [S.mampir + 1.4, 'surprised'], [S.soal, 'happy'], [S.beda, 'curious']], blinks: every(S.bareng + 1, 2.6, 9) });
     const outro = {
       tara: actor('tara', { at: [2.4, 1.0, -0.3], phase: 0.8, looks: [[S.lagi - 0.4, [0.1, -0.25, 0]], [S.tawa, [0, 0, 0]]], blinks: every(TO_END + 0.7, 2.4, 7) }),
-      gitu: actor('gitu', { at: [-1.7, 1.1, 0.35], start: { hands: { left: [1.0, 2.9, 1.2], right: [-0.4, 2.6, 1.2] }, poles: { left: [1, 0, 0], right: [-1, 0, 0] }, head: [0.2, 0.1, 0] }, moves: [[S.isi + 0.35, { hands: { left: [1.05, 2.45, 0.1], right: [-0.75, 3.75, 1.4] }, poles: { left: [1, 0, -0.6], right: [-0.8, -1, 0] } }, 12, 0.7], [S.tawa, P.angkat, 12, 0.66]], exprs: [[0, 'happy'], [S.isi + 1.0, 'surprised'], [S.lagi + 0.2, 'confused'], [S.tawa, 'laughing'], [S.hal - 0.05, 'happy'], [E.hal + 0.15, 'laughing']], blinks: every(TO_END + 0.5, 2.1, 6) }),
+      gitu: actor('gitu', { at: [-1.7, 1.1, 0.35], start: { hands: { left: [1.0, 2.9, 1.2], right: [-0.4, 2.6, 1.2] }, poles: { left: [1, 0, 0], right: [-1, 0, 0] }, head: [0.2, 0.1, 0] }, moves: [[S.isi + 0.35, { hands: { left: [1.05, 2.45, 0.1], right: [-1.05, 4.3, 1.4] }, poles: { left: [1, 0, -0.6], right: [-1, 0.1, 0] } }, 12, 0.7], [S.tawa, P.angkat, 12, 0.66]], exprs: [[0, 'happy'], [S.isi + 1.0, 'surprised'], [S.lagi + 0.2, 'confused'], [S.tawa, 'laughing'], [S.hal - 0.05, 'happy'], [E.hal + 0.15, 'laughing']], blinks: every(TO_END + 0.5, 2.1, 6) }),
     };
     const SKY = new THREE.Color('#BDE7F0'), WALL = new THREE.Color('#F6D9B0'), GUDANG = new THREE.Color('#DDE6EA'), hide = () => { for (const o of [...sock, held, open]) o.visible = false; };
     const speed = 2.1, gap = 1.75;
@@ -86,7 +86,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
         { from: TO_PETA, wipe: false, set: studio, bg: WALL, cast: { gitu: petaG }, update(t) { hide(); const far = t > S.mampir - 0.2, k = far ? smooth(S.mampir + 0.3, S.soal + 0.6, t) : 0.02 + 0.98 * smooth(S.bareng + 0.1, E.kurir - 0.1, t), up = 6 * smooth(S.tahu - 0.2, S.tahu + 0.2, t) * (1 - smooth(S.mampir - 0.25, S.mampir + 0.25, t));
           place(map, pop(TO_PETA, t)); map.position.set(0, 8.25 + up + 0.06 * Math.sin(t * 2), 0); map.userData.draw({ k: Math.round(k * 60) / 60, jauh: far ? 1 : 0 });
           const path = far ? [NODES.toko, NODES.hub1, NODES.jauh, NODES.hub2, NODES.rumah] : [NODES.toko, NODES.hub1, NODES.hub2, NODES.rumah], [x, y] = lerp2(path, k), [x2] = lerp2(path, Math.min(1, k + 0.02)); truck.position.set((x / 1600 - 0.5) * 8.4, map.position.y + (0.5 - y / 1067) * 5.6 + 0.25 + 0.05 * Math.abs(Math.sin(t * 12)), 0.7); truck.rotation.y = x2 < x - 0.5 ? Math.PI : 0; truck.scale.setScalar(0.72 * Math.max(0.01, pop(TO_PETA + 0.1, t))); } },
-        { from: TO_END, set: warung, bg: SKY, cast: outro, update() { hide(); open.visible = true; open.position.set(0.2, 0, 2.1); }, after(t) { sock.forEach((s, i) => { s.scale.setScalar(1.25); if (t > S.isi + 0.3) grab('gitu', 'R', s, { bentuk: 'genggam:0.32:0.4', at: [i ? 0.13 : -0.13, 0.74, 0], rot: [0.08 * Math.sin(t * 5), -0.65, 0] }); }); } },
+        { from: TO_END, set: warung, bg: SKY, cast: outro, update() { hide(); open.visible = true; open.position.set(0.2, 0, 2.1); }, after(t) { sock.forEach((s, i) => { s.scale.setScalar(1.0); if (t > S.isi + 0.3) grab('gitu', 'R', s, 'kaus_kaki', 'top_pinch', { rot: [0, i ? 0.25 : -0.25, i ? 0.13 : -0.11], gerak: [S.isi + 0.2, S.isi + 0.45], fase: i }); }); } },
       ],
       shots: [['potong', 0], [0, -0.3, 6.4, 18.8], [E.cepat, -0.4, 6.2, 17.2], [E.antar, 0, 6.1, 16.8], [S.cuma + 0.4, -1.6, 5.8, 13.5], [S.kaget, -1.8, 5.8, 13], [S.kaget + 0.35, -3.0, 5.5, 8.6], [TO_STUDIO, -3.0, 5.6, 7.8],
         ['potong', TO_STUDIO], [TO_STUDIO, 0, 6.6, 19.2], [S.jemput + 1, 0, 6.6, 18.2], [TO_PETA, 0, 6.6, 17.6], ['potong', TO_PETA], [TO_PETA, 0, 6.5, 18.6], [E.kurir, 0, 6.5, 17.8], [S.tahu + 0.15, 0, 4.0, 8.4], [E.tahu, 0, 4.0, 8.0], [S.mampir + 0.5, 0, 6.5, 18], [TO_END, 0, 6.5, 17.2],

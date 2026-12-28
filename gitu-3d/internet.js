@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { mesh, toon } from './gitu.js';
 import { box, board, text } from './toko.js';
 import { buildWarung } from './warung.js';
+import { barisKartu, pola } from './ikon.js';
 import { INK, RED, ORANGE, TEAL, GREEN, W, stamp, note, show } from './alat.js';
 import { direct, label, P, V, ball, rod, glow, place, every, rand, floating, buildPanggung, clamp, mix, pop, smooth } from './episode.js';
 export { canvas, W, H, FPS, sampleRate } from './episode.js';
@@ -29,23 +30,11 @@ const LINES = [
 const phoneBoard = () => floating(board(new THREE.Group(), 3.7, 5.9, 920, (c, w, h, { a = 0, off = 0 }) => {
   c.fillStyle = '#F4FAF9'; c.fillRect(0, 0, w, h); c.fillStyle = TEAL; c.fillRect(0, 0, w, 200); text(c, 'BAYAR', w / 2, 112, 110, '#FFFFFF');
   if (off) { text(c, 'TIDAK ADA', w / 2, 960, 110, RED); text(c, 'INTERNET', w / 2, 1090, 110, RED); c.lineWidth = 40; c.lineCap = 'round'; c.strokeStyle = '#A9B5B3'; for (const r of [90, 180, 270]) { c.beginPath(); c.arc(w / 2, 690, r, -2.35, -0.79); c.stroke(); } c.strokeStyle = RED; c.beginPath(); c.moveTo(250, 380); c.lineTo(670, 780); c.stroke(); return; }
-  c.fillStyle = INK; for (let i = 0; i < 81; i++) if (rand(i, 7) > 0.5) c.fillRect(230 + (i % 9) * 51, 270 + Math.floor(i / 9) * 51, 51, 51);
-  for (const [x, y] of [[230, 270], [230 + 6 * 51, 270], [230, 270 + 6 * 51]]) { c.fillStyle = INK; c.fillRect(x, y, 153, 153); c.fillStyle = '#F4FAF9'; c.fillRect(x + 25, y + 25, 103, 103); c.fillStyle = INK; c.fillRect(x + 50, y + 50, 53, 53); }
+  c.fillStyle = '#FFFFFF'; c.beginPath(); c.roundRect(w / 2 - 270, 235, 540, 540, 36); c.fill(); pola(c, w / 2 - 231, 274, 462);
   c.lineWidth = 36; c.lineCap = 'round'; c.strokeStyle = '#D5E1DF'; c.beginPath(); c.arc(w / 2, 960, 100, 0, 7); c.stroke(); c.strokeStyle = ORANGE; c.beginPath(); c.arc(w / 2, 960, 100, a, a + 1.8); c.stroke();
   text(c, 'memuat...', w / 2, 1180, 76, '#6B6570');
 }, { frame: '#2D292E', edge: 0.4 }));
 
-function icon(kind) { // tiga hal yang ikut macet
-  return board(new THREE.Group(), 2.8, 3.3, 700, (c, w, h, { x = 0 }) => {
-    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, w, h); c.lineCap = c.lineJoin = 'round';
-    if (kind === 'qr') { c.fillStyle = INK; for (let i = 0; i < 49; i++) if (rand(i, 3) > 0.45) c.fillRect(140 + (i % 7) * 60, 110 + Math.floor(i / 7) * 60, 60, 60); text(c, 'BAYAR QR', w / 2, 700, 100); }
-    if (kind === 'ojek') { // motor dari samping
-      c.lineWidth = 34; c.strokeStyle = INK; for (const q of [170, 530]) { c.beginPath(); c.arc(q, 470, 82, 0, 7); c.stroke(); }
-      c.strokeStyle = GREEN; c.lineWidth = 62; c.beginPath(); c.moveTo(180, 400); c.lineTo(300, 330); c.lineTo(400, 400); c.lineTo(490, 390); c.stroke(); c.strokeStyle = INK; c.lineWidth = 28; c.beginPath(); c.moveTo(530, 470); c.lineTo(470, 220); c.lineTo(400, 200); c.stroke(); c.lineWidth = 48; c.beginPath(); c.moveTo(170, 290); c.lineTo(320, 290); c.stroke(); text(c, 'OJEK', w / 2, 700, 120); }
-    if (kind === 'grup') { [['#D5F0E6', 70, 100, 430], ['#FFE9BE', 200, 250, 430], ['#D5F0E6', 70, 400, 330]].forEach(([q, a, b, l]) => { c.fillStyle = q; c.beginPath(); c.roundRect(a, b, l, 110, 40); c.fill(); }); text(c, 'Selamat pagi', 285, 155, 54); text(c, 'Sudah makan?', 415, 305, 54); text(c, '...', 235, 440, 100); text(c, 'GRUP', w / 2, 700, 120); }
-    if (x) { c.globalAlpha = 0.72; c.fillStyle = '#E4E4E4'; c.fillRect(0, 0, w, 590); c.globalAlpha = 1; c.lineWidth = 60; c.strokeStyle = RED; const k = 190 * x; c.beginPath(); c.moveTo(w / 2 - k, 340 - k); c.lineTo(w / 2 + k, 340 + k); c.moveTo(w / 2 + k, 340 - k); c.lineTo(w / 2 - k, 340 + k); c.stroke(); }
-  });
-}
 function buildLaut() {
   const s = new THREE.Group(); box(s, '#D9C48F', 0, -0.4, 0, 60, 0.8, 24, 0.01, 0);
   const curve = new THREE.CatmullRomCurve3(Array.from({ length: 13 }, (_, i) => V(-14 + i * 2.33, 6.9 + 0.55 * Math.sin(i * 1.3), -1)));
@@ -70,7 +59,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
   build({ S, E, DURATION, actor, add, grab }) {
     const TO_STUDIO = S.andai - 0.4, TO_LAUT = S.laut - 0.45, TO_APP = S.hilang - 0.25, TO_END = S.tunai - 0.95, OFF = S.muter + 1.1;
     const warung = add(buildWarung()), studio = add(buildPanggung()), laut = add(buildLaut(), false), big = add(phoneBoard()), app = appBoard(), cash = add(buildCash());
-    const icons = ['qr', 'ojek', 'grup'].map((k, i) => { const b = floating(icon(k)); b.position.x = [-3.15, 0, 3.15][i]; studio.add(b); return b; }); studio.add(app);
+    studio.add(app);
     const term = floating(board(new THREE.Group(), 6.4, 1.2, 1280, (c, w, h, { n = 0 }) => { c.fillStyle = '#16302E'; c.fillRect(0, 0, w, h); text(c, `> ${'cek jaringan'.slice(0, n)}_`, 60, h * 0.54, 120, '#7CF0C0', 'left'); }, { frame: '#2D292E', glow: 1.5 })); studio.add(term);
     const intro = {
       gitu: actor('gitu', { at: [-2.1, 1.4, 0.5], start: P.lihat, turns: [[S.kaget - 0.05, 0, 13]], moves: [[S.beli + 0.2, P.sorak, 13, 0.65], [E.beli - 0.2, P.lihat, 12, 0.75], [S.muter + 0.9, P.angkat, 12, 0.66], [S.kaget, 'kaget', 15, 0.6, 0.1]], exprs: [[0, 'happy'], [S.muter - 0.2, 'curious'], [OFF + 0.1, 'confused'], [S.kaget, 'surprised']], blinks: every(1.5, 2.6, 5) }),
@@ -89,18 +78,19 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
       cues: { TO_STUDIO, TO_LAUT, TO_APP, TO_END, OFF },
       scenes: [
         { from: 0, set: warung, bg: SKY, cast: introT, hidden: (n, t) => n === 'tara' && t < S.mati - 0.5, update(t) { hideAll(); place(big, show(0.2, S.mati - 0.55, t)); big.position.set(2.2, 7.0 + 0.08 * Math.sin(t * 2), 1.4); big.rotation.y = -0.14; big.userData.draw({ a: Math.floor(t * 10) * 0.6 % 6.3, off: t > OFF ? 1 : 0 }); if (t > OFF) big.position.x += 0.18 * Math.exp(-6 * (t - OFF)) * Math.sin(40 * (t - OFF)); } },
-        { from: TO_STUDIO, set: studio, bg: (t) => WALL.clone().lerp(GRAY, smooth(S.bayar, S.grup, t)), cast: { gitu: studioG }, update(t) { hideAll(); app.visible = term.visible = false; icons.forEach((b, i) => { place(b, pop(S.andai + 0.4 + i * 0.25, t)); b.position.y = 8.4 + 0.08 * Math.sin(t * 2 + i); b.userData.draw({ x: Math.round(10 * pop([S.bayar, S.ojek, S.grup][i] + 1.1, t) * (t > [S.bayar, S.ojek, S.grup][i] + 1.1)) / 10 }); }); } },
+        { from: TO_STUDIO, set: studio, bg: (t) => WALL.clone().lerp(GRAY, smooth(S.bayar, S.grup, t)), cast: { gitu: studioG }, update(t) { hideAll(); app.visible = term.visible = false; } },
         { from: TO_LAUT, set: laut, bg: SEA, cast: { gitu: lautG }, update(t) { hideAll(); const { curve, data, fish, bubbles } = laut.userData;
           data.forEach((d, i) => { d.position.copy(curve.getPointAt((i / 14 + t * 0.09 * (i % 2 ? 1 : -1) + 9) % 1)); d.position.z += 0.62; });
           fish.forEach((f, i) => { const dir = i % 2 ? 1 : -1, x = ((rand(i, 6) * 16 + t * (0.9 + rand(i, 7)) * 1) % 16) - 8; f.position.set(x * dir, [10.3, 8.9, 4.6, 11.4, 5.2, 9.6][i] + 0.2 * Math.sin(t * 2 + i), -1.5 - i * 0.2); f.rotation.y = dir > 0 ? 0 : Math.PI; f.children[1].rotation.y = 0.4 * Math.sin(t * 9 + i); });
           bubbles.forEach((b, i) => b.position.set(-5 + rand(i, 8) * 10 + 0.2 * Math.sin(t * 2 + i), (rand(i, 9) * 14 + t * 1.6) % 14, 0.5 - rand(i, 3))); } },
-        { from: TO_APP, wipe: false, set: studio, bg: WALL, cast: { gitu: appG }, update(t) { hideAll(); icons.forEach((b) => { b.visible = false; }); place(app, pop(TO_APP, t)); app.position.set(0, 8.7 + 0.08 * Math.sin(t * 2), 0); app.userData.draw({ off: clamp((t - S.hilang - 2.0) / 1.2) * 3 | 0, jam: Math.round(12 * smooth(S.hilang + 3.0, E.hilang, t)) / 2 }); place(term, show(S.perintah, TO_END + 1, t)); term.position.set(0, 5.75, 0.6); term.userData.draw({ n: Math.floor(clamp((t - S.perintah - 0.2) / 0.9) * 12) }); } },
-        { from: TO_END, set: warung, bg: SKY, cast: outro, update() { hideAll(); cash.visible = true; }, after(t) { grab('gitu', 'R', cash, { bentuk: 'jepit:0.16', at: [0, -0.3, 0.05], rot: [0, 0, 0.1 + 0.07 * Math.sin(t * 6)] }); } },
+        { from: TO_APP, wipe: false, set: studio, bg: WALL, cast: { gitu: appG }, update(t) { hideAll(); place(app, pop(TO_APP, t)); app.position.set(0, 8.7 + 0.08 * Math.sin(t * 2), 0); app.userData.draw({ off: clamp((t - S.hilang - 2.0) / 1.2) * 3 | 0, jam: Math.round(12 * smooth(S.hilang + 3.0, E.hilang, t)) / 2 }); place(term, show(S.perintah, TO_END + 1, t)); term.position.set(0, 5.75, 0.6); term.userData.draw({ n: Math.floor(clamp((t - S.perintah - 0.2) / 0.9) * 12) }); } },
+        { from: TO_END, set: warung, bg: SKY, cast: outro, update() { hideAll(); cash.visible = true; }, after(t) { grab('gitu', 'R', cash, 'uang_mainan', 'side_hold', { rot: [0, 0, 0.1 + 0.07 * Math.sin(t * 6)] }); } },
       ],
       shots: [['potong', 0], [0, 0, 6.5, 18.8], [OFF, 0.2, 6.4, 17.4], [S.mati, 0.2, 6.0, 16.4], [E.mati, 0.2, 5.9, 16], [S.kaget + 0.35, -2.1, 5.5, 8.6], [TO_STUDIO, -2.1, 5.6, 7.8],
         ['potong', TO_STUDIO], [TO_STUDIO, 0, 6.5, 19.2], [S.andai + 1, 0, 6.5, 18], [TO_LAUT, 0, 6.4, 17.4], ['potong', TO_LAUT], [TO_LAUT, 0, 6.8, 20], [S.laut + 1, 0, 6.6, 18.4], [E.persen, 0, 6.6, 17.8], [S.tahu + 0.15, 0, 4.0, 8.4], [TO_APP, 0, 4.0, 8.0],
         ['potong', TO_APP], [TO_APP, 0, 6.5, 18.6], [TO_END, 0, 6.5, 17.4], ['potong', TO_END], [TO_END, 0.2, 6.2, 17.6], [S.mainan, 0, 5.8, 15.4], [S.tawa, 0, 5.8, 15.6], [S.hal + 0.1, 0, 7.6, 19.5], [DURATION, 0, 7.7, 19.9]],
       overlay(t) {
+        if (t >= TO_STUDIO && t < TO_LAUT) barisKartu([['qr', 'Bayar QR', S.bayar], ['ojek', 'Ojek', S.ojek], ['grup', 'Grup', S.grup]].map(([ikon, nama, at], i) => ({ ikon, nama, muncul: pop(S.andai + 0.4 + i * 0.25, t), macet: pop(at + 1.1, t) })), { geser: 6 * Math.sin(t * 2) });
         if (t >= TO_STUDIO && t < TO_LAUT) stamp('ANDAI...', W / 2, 1610, 130, show(S.andai + 0.2, S.bayar, t), TEAL);
         stamp('>99%', W / 2, 1610, 170, show(S.persen + 0.6, S.tahu - 0.15, t), ORANGE);
         if (t >= TO_LAUT && t < TO_END) note([t < TO_APP ? 'Sumber: ITU. Gambar cuma ilustrasi' : 'Sumber: Meta Engineering. Yang mati cuma layanan Meta'], W / 2, 1765, t > S.tahu - 0.1 && t < TO_APP ? 0 : smooth(TO_LAUT + 0.3, TO_LAUT + 0.6, t));

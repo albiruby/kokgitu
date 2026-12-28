@@ -4,6 +4,7 @@ import { mesh, toon } from './gitu.js';
 import { box, board, text } from './toko.js';
 import { buildWarung } from './warung.js';
 import { hape, amplop } from './sarana.js';
+import { pola } from './ikon.js';
 import { INK, RED, ORANGE, TEAL, GREEN, W, stamp, note, show } from './alat.js';
 import { direct, label, P, V, ball, rod, lathe, place, every, rand, floating, buildPanggung, mix, pop, smooth, clamp } from './episode.js';
 export { canvas, W, H, FPS, sampleRate } from './episode.js';
@@ -23,8 +24,6 @@ const LINES = [
   ['malu', 'tara', 0.6, 'Yang masuk *malunya.*', { baca: 'Datar' }],
   ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
 ];
-/** Pola kotak mirip kode QR; sengaja bukan kode asli supaya tidak bisa dipindai. */
-const pola = (c, x, y, s, ink = INK, n = 21) => { const u = s / n; c.fillStyle = ink; const mata = (a, b) => { c.fillRect(x + a * u, y + b * u, 7 * u, 7 * u); c.fillStyle = '#FFFFFF'; c.fillRect(x + (a + 1) * u, y + (b + 1) * u, 5 * u, 5 * u); c.fillStyle = ink; c.fillRect(x + (a + 2) * u, y + (b + 2) * u, 3 * u, 3 * u); }; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const sudut = (i < 8 && j < 8) || (i > n - 9 && j < 8) || (i < 8 && j > n - 9); if (!sudut && rand(i * 31 + j, 4) > 0.52) c.fillRect(x + i * u, y + j * u, u + 0.6, u + 0.6); } mata(0, 0); mata(n - 7, 0); mata(0, n - 7); };
 function standee(s = 1) { const o = new THREE.Group(); const l = board(o, 1.5, 2.0, 600, (c, w, h) => { c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, w, h); c.fillStyle = RED; c.fillRect(0, 0, w, 130); text(c, 'BAYAR DI SINI', w / 2, 68, 62, '#FFFFFF'); pola(c, 90, 180, 420); text(c, 'WARUNG BU SARI', w / 2, 690, 50); text(c, 'contoh, bukan kode asli', w / 2, 755, 34, '#8A8496'); }, { frame: '#4A4750' }); l.position.y = 1.15; box(o, '#8F5A2E', 0, 0.08, 0, 1.7, 0.18, 0.8, 0.05); o.scale.setScalar(s); return o; }
 const layarBayar = (c, w, h, { mode = 'pindai', k = 1 } = {}) => { c.fillStyle = mode === 'lunas' ? '#3FAE5A' : mode === 'kosong' ? RED : '#F4F8FA'; c.fillRect(0, 0, w, h); if (mode === 'pindai') { c.strokeStyle = TEAL; c.lineWidth = 16; c.strokeRect(w * 0.14, h * 0.24, w * 0.72, w * 0.72); pola(c, w * 0.2, h * 0.24 + w * 0.06, w * 0.6); c.fillStyle = RED; c.fillRect(w * 0.14, h * 0.24 + w * 0.72 * k, w * 0.72, 9); text(c, 'PINDAI', w / 2, h * 0.13, 64); } else if (mode === 'tunggu') { text(c, 'MENUNGGU', w / 2, h * 0.45, 58, '#8A8496'); text(c, '...', w / 2, h * 0.55, 90, '#8A8496'); } else if (mode === 'saldo') { text(c, 'SALDO', w / 2, h * 0.2, 60, '#8A8496'); text(c, 'Rp50.000', w / 2, h * 0.33, 72); text(c, 'BAYAR', w / 2, h * 0.52, 54, '#8A8496'); text(c, 'Rp5.000', w / 2, h * 0.64, 72, ORANGE); if (k > 0.5) { c.fillStyle = GREEN; c.beginPath(); c.roundRect(w * 0.15, h * 0.76, w * 0.7, h * 0.13, 26); c.fill(); text(c, 'CUKUP', w / 2, h * 0.828, 62, '#FFFFFF'); } } else if (mode === 'kosong') { text(c, 'SALDO', w / 2, h * 0.36, 72, '#FFFFFF'); text(c, 'Rp0', w / 2, h * 0.52, 120, '#FFFFFF'); } else { c.strokeStyle = '#FFFFFF'; c.lineWidth = 38; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(w * 0.27, h * 0.42); c.lineTo(w * 0.44, h * 0.51); c.lineTo(w * 0.74, h * 0.3); c.stroke(); text(c, 'BERHASIL', w / 2, h * 0.68, 66, '#FFFFFF'); text(c, 'Rp5.000', w / 2, h * 0.79, 66, '#FFFFFF'); } };
 /** Kantor pos pusat: gedung kecil dengan pintu masuk dan keluar untuk amplop. */
@@ -52,7 +51,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
       tara: actor('tara', { at: [2.0, 1.0, -0.3], phase: 0.8, looks: [[S.malu - 0.3, [0, -0.3, 0]], [S.tawa, [0, 0, 0]]], blinks: every(TO_END + 0.8, 2.4, 7) }),
     };
     const SKY = new THREE.Color('#BDE7F0'), KREM = new THREE.Color('#F6E6CC'), hide = () => { hp.visible = false; };
-    const pegang = (mode, k, miring = [-0.1, -0.1, -0.06]) => { hp.userData.layar.userData.draw({ mode, k }); hp.visible = true; grab('gitu', 'L', hp, { bentuk: 'sangga:0.12:0.56', at: [-0.28, -0.2, 0], rot: miring }); };
+    const pegang = (mode, k, miring = [-0.1, -0.1, -0.06]) => { hp.userData.layar.userData.draw({ mode, k }); hp.visible = true; grab('gitu', 'L', hp, 'hp', 'side_hold', { rot: miring }); };
    
     return {
       cues: { TO_STUDIO, TO_JALUR, TO_UANG, TO_END, TING, BESOK },

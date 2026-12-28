@@ -1,10 +1,10 @@
 // Episode "Kok kata 'GRATIS' bikin kita susah nolak?". Semua gerak dihitung dari waktu (renderAt).
 import * as THREE from 'three';
 import { buildGitu, CAST } from './gitu.js';
-import { hold } from './pegang.js';
+import { pegangProp } from './pegang.js';
 import { buildWarung } from './warung.js';
 import { buildPhone } from './pantai.js';
-import { buildBigPhone, buildCokelat, buildPaket, buildSock, slot } from './cokelat.js';
+import { buildBigPhone, buildCokelat, buildPaket, kausKaki, slot } from './cokelat.js';
 import { Actor, clamp, mix, pop, smooth } from './gerak.js';
 import { W, H, FPS, RATE, buildStage, shadowed, timeline, mixVoice, mouths, frameCamera, buildCap, capLines, CAP, canvas, g, card, stamp, note, show, wipe, RED, ORANGE, TEAL } from './alat.js';
 
@@ -35,8 +35,8 @@ const mouthAt = VO ? mouths(voice, PHRASES, time, SILENT) : (t, who, rest) => { 
 
 // ---------- panggung ----------
 const { scene, camera, renderer, draw } = buildStage();
-const warung = shadowed(buildWarung()), studio = shadowed(buildCokelat()), big = shadowed(buildBigPhone()), phone = shadowed(buildPhone()), paket = shadowed(buildPaket());
-const socks = [shadowed(buildSock()), shadowed(buildSock())];
+const warung = shadowed(buildWarung()), studio = shadowed(buildCokelat()), big = shadowed(buildBigPhone()), phone = shadowed(new THREE.Group().add(buildPhone().rotateY(Math.PI))), paket = shadowed(buildPaket());
+const socks = [shadowed(kausKaki()), shadowed(kausKaki())];
 const { enak, biasa, truffle, bar, tagA, tagB, stands, crowd, diff, mystery, free } = studio.userData;
 for (const o of [big, enak, biasa, tagA, tagB, diff, mystery, free]) o.traverse((m) => { m.castShadow = m.receiveShadow = false; }); // yang melayang tidak menggelapkan latar
 for (const p of crowd) p.traverse((m) => { m.receiveShadow = false; });
@@ -49,9 +49,9 @@ const cap = await buildCap(scene, camera);
 const every = (from, gap, n) => Array.from({ length: n }, (_, i) => from + i * gap);
 const OUT = { left: [1, 0, -0.6], right: [-1, 0, -0.6] }, DOWN = { left: [0.6, -1, -0.3], right: [-0.6, -1, -0.3] };
 const P = {
-  lihat: { hands: { left: [0.95, 2.6, 0.35], right: [-0.4, 3.5, 1.3] }, poles: { left: OUT.left, right: [-1, -0.6, 0] }, head: [0.12, -0.1, 0.05] },
-  pencet: { hands: { left: [0.05, 3.75, 1.45], right: [-0.4, 3.5, 1.3] }, poles: { left: [1, -0.5, 0], right: [-1, -0.6, 0] }, head: [0.12, -0.05, 0], point: 'left' },
-  girang: { hands: { left: [1.5, 4.95, 0.55], right: [-0.6, 3.9, 1.3] }, poles: { left: [0.8, -1, 0], right: [-1, -0.7, 0] }, head: [-0.1, 0, 0.06] },
+  lihat: { hands: { left: [0.95, 2.6, 0.35], right: [-1.35, 3.7, 1.05] }, poles: { left: OUT.left, right: [-1, -0.5, 0] }, head: [0.12, -0.25, 0] },
+  pencet: { hands: { left: [-0.3, 3.75, 1.5], right: [-1.05, 3.6, 1.1] }, poles: { left: [1, -0.5, 0], right: [-1, -0.5, 0] }, head: [0.14, -0.2, 0], point: 'left' },
+  girang: { hands: { left: [1.5, 4.95, 0.55], right: [-1.45, 4.0, 1.0] }, poles: { left: [0.8, -1, 0], right: [-1, -0.6, 0] }, head: [-0.1, 0, 0.06] },
   angkat: { hands: { left: [1.6, 3.15, 0.85], right: [-1.6, 3.15, 0.85] }, poles: DOWN, head: [0, 0, 0.1] },
   atas: { hands: { left: [1.55, 4.75, 0.75], right: [-1.05, 2.45, 0.1] }, poles: { left: [0.7, -1, 0], right: OUT.right }, head: [-0.12, 0.12, 0], point: 'left' },
   kiri: { hands: { left: [1.05, 2.45, 0.1], right: [-1.6, 4.55, 0.8] }, poles: { left: OUT.left, right: [-0.7, -1, 0] }, head: [-0.1, -0.15, 0], point: 'right' },
@@ -159,14 +159,14 @@ function studioAt(t) {
 }
 
 function warungProps(t) { // dihitung setelah pose
-  if (t < TO_STUDIO) hold(models.gitu, 'R', phone, { bentuk: 'sangga:0.12:0.62', balik: true, at: [-0.31, -0.15, 0], rot: [-0.15, models.gitu.rotation.y - 0.1, 0.08] });
+  if (t < TO_STUDIO) pegangProp(models.gitu, 'R', phone, 'hp_belanja', 'side_hold', t, { rot: [-0.1, 0.1, 0.06] });
   socks.forEach((s, i) => {
-    s.visible = t > TO_END; s.scale.setScalar(1.25); if (!s.visible) return;
-    hold(models.tara, 'R', s, { bentuk: 'genggam:0.32:0.4', at: [i ? 0.13 : -0.13, 0.74, 0], rot: [0.08 * Math.sin(t * 5), -0.65, 0] });
+    s.visible = t > TO_END; s.scale.setScalar(1); if (!s.visible) return;
+    pegangProp(models.tara, 'R', s, 'kaus_kaki', 'top_pinch', t, { rot: [0, i ? -0.15 : -0.6, i ? 0.13 : -0.11], gerak: [TO_END + 0.2, S.kaus - 0.2, TOSS], fase: i });
     if (i || t < TOSS) return;
-    const u = clamp((t - TOSS) / (LAND - TOSS)), toe = new THREE.Vector3(-0.98, 0.42, 1.55); // mendarat di ujung jari kaki Gitu
-    s.position.lerp(toe, u); s.position.y += 2.2 * Math.sin(Math.PI * u) + 0.18 * Math.abs(Math.sin((t - LAND) * 12)) * (u === 1 ? Math.exp(-5 * (t - LAND)) : 0);
-    s.rotation.set(0, mix(-0.65, 1.05, u), Math.PI * 2 * u);
+    const u = clamp((t - TOSS) / (LAND - TOSS)), toe = new THREE.Vector3(-1.05, 0.5, 1.15); // terhampar di punggung kaki Gitu
+    s.position.lerp(toe, u); s.position.y += 2.2 * Math.sin(Math.PI * u) + 0.05 * Math.abs(Math.sin((t - LAND) * 12)) * (u === 1 ? Math.exp(-5 * (t - LAND)) : 0);
+    s.rotation.set(mix(0, -1.45, u), mix(-0.6, 0.15, u), 0.35 * Math.sin(Math.PI * u));
   });
 }
 function bigPhoneAt(t) {

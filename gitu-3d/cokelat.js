@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { toon, mesh, ellipsoid, tube } from './gitu.js';
 import { box, board, text } from './toko.js';
 import { INK, ORANGE, RED, TEAL, GREEN } from './alat.js';
+import { smin, smax, coneD, polygonize } from './sdf.js';
 
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z), LINE = 0.0045;
 const YELLOW = '#FFE27A', CARD = '#D9A066';
@@ -103,11 +104,18 @@ export function buildPaket() { // kardus terbuka
   for (const x of [-1, 1]) { const f = box(s, '#E8B67E', x * 1.12, 1.3, 0, 0.7, 0.07, 1.3, 0.03); f.rotation.z = x * 0.55; }
   return s;
 }
-export function buildSock() { // kaus kaki bayi; ujung jari ke +z
-  const s = new THREE.Group(), pink = toon('#F7A8C4', LINE);
-  tube(s, pink, V(0, 0.18, 0), V(0, 0.6, 0), 0.17, 0.18);
-  ellipsoid(s, pink, V(0, 0.15, 0.12), 0.18, 0.17, 0.32);
-  tube(s, toon('#FFFFFF', LINE), V(0, 0.55, 0), V(0, 0.72, 0), 0.21, 0.21);
-  ellipsoid(s, toon('#FFFFFF', 0), V(0, 0.15, 0.32), 0.15, 0.145, 0.14);
-  return s;
+/**
+ * Kaus kaki bayi dari kain: tipis dan lemas, menjuntai ke bawah dari karetnya. Titik nol di ujung atas karet.
+ * Dipegang sebagai properti kaus_kaki (top_pinch); ayunannya otomatis dari properti.js.
+ */
+export function kausKaki(warna = '#F7A8C4') {
+  const o = new THREE.Group(), lipat = (x, y) => 0.035 * Math.sin(y * 9 + x * 4) * Math.min(1, -y * 2.5), dasar = (x, y, z, tebal = 0) => {
+    const q = z - lipat(x, y), kaki = coneD(x, y, 0, [0, -0.12, 0], [0.02, -0.74, 0], 0.185, 0.17), telapak = coneD(x, y, 0, [0.02, -0.78, 0], [0.36, -1.08, 0], 0.18, 0.165), d2 = smin(kaki, telapak, 0.08);
+    return smax(d2 - tebal, Math.abs(q) - 0.062 - tebal, 0.07);
+  }, A = [-0.35, -1.4, -0.22], B = [0.68, 0.1, 0.22], kain = (f, c, garis) => mesh(polygonize(f, A, B, 0.032), toon(c, garis), o);
+  kain((x, y, z) => smax(dasar(x, y, z), y + 0.02, 0.03), warna, LINE);
+  kain((x, y, z) => smax(smax(dasar(x, y, z, 0.022), y, 0.02), -0.2 - y, 0.03), '#FFFFFF', LINE);
+  kain((x, y, z) => smax(dasar(x, y, z, 0.012), 0.27 - x * 0.75 + (y + 0.98) * 0.66, 0.02), '#FFFFFF', 0.002);
+  kain((x, y, z) => smax(dasar(x, y, z, 0.01), Math.hypot(x + 0.12, y + 0.84) - 0.17, 0.02), '#FFFFFF', 0.002);
+  return o;
 }

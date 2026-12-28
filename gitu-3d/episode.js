@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { buildGitu, CAST, toon, mesh, ellipsoid, tube } from './gitu.js';
 import { box, board, text } from './toko.js';
-import { hold, touch } from './pegang.js';
+import { pegangProp, touch } from './pegang.js';
 import { Actor, clamp, mix, pop, smooth } from './gerak.js';
 import { W, H, FPS, RATE, buildStage, shadowed, timeline, mixVoice, mouths, frameCamera, buildCap, capLines, CAP, canvas, g, card, stamp, wipe, ORANGE } from './alat.js';
 
@@ -61,19 +61,20 @@ export async function direct({ lines, vo = null, cut = {}, beeps = () => [], bui
     if (!PHRASES.some(([key, name]) => name === who && !SILENT.has(key) && t >= S[key] && t < E[key])) return undefined;
     return ['open', 'half', 'open', rest, 'half', 'open', 'half'][Math.floor(t * 8) % 7];
   };
-  const { scene, camera, renderer, draw } = buildStage(), models = {};
+  const { scene, camera, renderer, draw } = buildStage(), models = {}; let jam = 0;
   const actor = (name, options) => { // satu model per nama, dipakai bersama semua babak
     if (!models[name]) { models[name] = shadowed(buildGitu(name === 'gitu' ? {} : { look: CAST[name] }), false); scene.add(models[name]); }
     return new Actor(models[name], options);
   };
   const palm = (name, side, z = 0.05) => models[name].userData.bones[`elbow${side}`].children[0].localToWorld(V(side === 'L' ? 1.05 : -1.05, 2.3, z));
   const muka = (name, x = 0, y = -0.86, z = 0.8) => models[name].userData.bones.neck.children[0].localToWorld(V(x, 5.75 + y, z)); // titik di wajah; bawaannya mulut
-  const grab = (name, side, obj, o) => hold(models[name], side, obj, o), press = (name, side, at, o) => touch(models[name], side, at, o);
+  const grab = (name, side, obj, propId, grip, o) => pegangProp(models[name], side, obj, propId, grip, jam, o), press = (name, side, at, o) => touch(models[name], side, at, o);
   const { scenes, shots, overlay = () => {}, cues = {} } = await build({ S, E, DURATION, renderer, scene, camera, models, actor, palm, muka, grab, press, add: (o, receive) => { shadowed(o, receive); o.traverse((m) => { if (m.userData.floating) floating(m); }); scene.add(o); return o; } });
   const cap = await buildCap(scene, camera);
   const SUBS = lines.filter((l) => l[3]).map((l) => [l[0], l[3].split('|')]);
 
   function renderAt(t) {
+    jam = t;
     let i = 0;
     while (scenes[i + 1] && t >= scenes[i + 1].from) i++;
     const now = scenes[i];

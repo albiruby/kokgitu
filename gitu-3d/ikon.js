@@ -1,0 +1,39 @@
+// Baris kartu ikon: satu komponen untuk semua episode, digambar tepat dalam piksel 1080×1920 di atas adegan.
+import { W, g, FONT, RED } from './alat.js';
+import * as T from './token.js';
+
+/** Isi kode QR sah (21×21) yang hanya berisi tulisan "KOK GITU?", bukan kode pembayaran. */
+const QR = ['111111101001101111111', '100000101001101000001', '101110100101101011101', '101110101100001011101', '101110100011001011101', '100000100011101000001', '111111101010101111111', '000000001011100000000', '101101110101101001011', '001111000111110001000', '110101111011011100111', '110111010011010011001', '101011100110111000101', '000000001101010101101', '111111101011101111100', '100000101100000000110', '101110100010101011100', '101110101011001010010', '101110101100101000100', '100000100000010110001', '111111101110010110000'];
+export function pola(c, x, y, s, ink = T.STROKE_COLOR) {
+  const u = s / QR.length; c.fillStyle = ink;
+  QR.forEach((r, j) => [...r].forEach((b, i) => { if (b === '1') c.fillRect(x + i * u, y + j * u, u + 0.5, u + 0.5); }));
+}
+
+/** Aset ikon terdaftar; asal dan lisensinya di aset/SUMBER.md. Tiap berkas berisi gambar 140×140 dengan garis 4px. */
+const IKON = { qr: 'qr.svg', ojek: 'ojek.svg', grup: 'grup.svg' }, GAMBAR = {};
+await Promise.all(Object.entries(IKON).map(async ([k, f]) => {
+  const im = new Image(); im.src = new URL(`./aset/ikon/${f}`, import.meta.url).href; await im.decode();
+  const buat = (abu) => { const cv = document.createElement('canvas'); cv.width = cv.height = T.ICON_MAX * 4; const c = cv.getContext('2d', { willReadFrequently: true }); c.drawImage(im, 0, 0, cv.width, cv.height); if (abu) { const d = c.getImageData(0, 0, cv.width, cv.height), p = d.data; for (let i = 0; i < p.length; i += 4) p[i] = p[i + 1] = p[i + 2] = 0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2]; c.putImageData(d, 0, 0); } return cv; };
+  GAMBAR[k] = { warna: buat(false), abu: buat(true) };
+}));
+
+/**
+ * Setara <IconCardRow />. items: 3 buah { ikon, nama, muncul: 0..1, macet: 0..1 }; y = titik tengah baris dalam piksel.
+ * Ukuran, jarak, garis, slot, dan tanda silang selalu dari token.js.
+ */
+export function barisKartu(items, { y = 735, geser = 0 } = {}) {
+  if (items.length !== 3) throw new Error('barisKartu selalu tiga kolom');
+  const lebar = Math.floor(Math.min(W * T.CARD_ROW_MAX, W - 2 * T.SAFE_PADDING_X)), w = (lebar - 2 * T.CARD_GAP) / 3, h = 2 * T.CARD_PADDING + T.CARD_VISUAL_SLOT_H + T.CARD_LABEL_SLOT_H;
+  items.forEach(({ ikon, nama, muncul = 1, macet = 0 }, i) => {
+    const im = GAMBAR[ikon]; if (!im) throw new Error(`Ikon "${ikon}" belum didaftarkan di ikon.js`);
+    if (muncul <= 0.01) return;
+    g.save(); g.translate((W - lebar) / 2 + w / 2 + i * (w + T.CARD_GAP), y + geser); g.scale(muncul, muncul); g.lineCap = g.lineJoin = 'round';
+    const b = T.STROKE_WIDTH / 2; g.beginPath(); g.roundRect(-w / 2 + b, -h / 2 + b, w - 2 * b, h - 2 * b, T.CARD_RADIUS - b); g.fillStyle = '#FFFFFF'; g.fill(); g.lineWidth = T.STROKE_WIDTH; g.strokeStyle = T.STROKE_COLOR; g.stroke();
+    const cy = -h / 2 + T.CARD_PADDING + T.CARD_VISUAL_SLOT_H / 2, s = T.ICON_MAX, m = Math.min(1, Math.max(0, macet));
+    if (m < 1) { g.globalAlpha = 1 - m; g.drawImage(im.warna, -s / 2, cy - s / 2, s, s); }
+    if (m > 0) { g.globalAlpha = m * T.DISABLED_OPACITY; g.drawImage(im.abu, -s / 2, cy - s / 2, s, s); g.globalAlpha = 1; const r = (T.CARD_VISUAL_SLOT_H * T.X_SIZE - T.X_STROKE) / 2 * macet; for (const [tebal, warna] of [[T.X_STROKE + 2 * T.X_HALO, '#FFFFFF'], [T.X_STROKE, RED]]) { g.lineWidth = tebal; g.strokeStyle = warna; g.beginPath(); g.moveTo(-r, cy - r); g.lineTo(r, cy + r); g.moveTo(r, cy - r); g.lineTo(-r, cy + r); g.stroke(); } }
+    g.globalAlpha = 1; g.font = `900 ${T.CARD_LABEL_SIZE}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = T.STROKE_COLOR; const teks = nama.toUpperCase();
+    if (g.measureText(teks).width > w - 2 * T.CARD_PADDING) throw new Error(`Label kartu "${teks}" terlalu panjang`);
+    g.fillText(teks, 0, h / 2 - T.CARD_PADDING - T.CARD_LABEL_SLOT_H / 2 + 2); g.restore();
+  });
+}

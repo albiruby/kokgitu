@@ -88,17 +88,17 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
     };
     const SKY = new THREE.Color('#BDE7F0'), WALL = new THREE.Color('#F6D9B0'), LAB = new THREE.Color('#CFE3DD'), hide = () => { for (const o of [spoon, cup, cuci]) o.visible = false; };
     const isi = (list, t) => { let k = 1; for (const at of list) if (t > at && t < at + 1.4) k = 1 - smooth(at + 0.1, at + 0.55, t); spoon.userData.isi.scale.setScalar(Math.max(0.01, k)); };
-    const pegangSendok = (who, sway = 0) => grab(who, 'R', spoon, { bentuk: 'jepit:0.09', at: [0, 0.02, 0], rot: [0, 0.1 + sway, 0.02] });
+    const pegangSendok = (who, sway = 0) => grab(who, 'R', spoon, 'sendok', 'side_hold', { rot: [0, 0.1 + sway, 0.02] });
     return {
       cues: { TO_STUDIO, TO_KEPALA, TO_MEJA, TO_PAPAN, TO_END, A, SR, SG, SPIT },
       scenes: [
         { from: 0, set: warung, bg: SKY, cast: intro, update(t) { hide(); isi(A, t); },
-          after(t) { pegangSendok('bapak'); grab('bapak', 'L', cup, { bentuk: 'genggam:0.8:0.6', at: [0, 0.3, 0] }); naik(hot, t, cup.position.x, cup.position.y + 0.7, cup.position.z, 0.9, 0.07, 0.6);
+          after(t) { pegangSendok('bapak'); grab('bapak', 'L', cup, 'cangkir', 'wrap_grip'); naik(hot, t, cup.position.x, cup.position.y + 0.7, cup.position.z, 0.9, 0.07, 0.6);
             const k = 1 - smooth(S.kerja + 0.25, S.kerja + 0.6, t); for (const [s, x] of [['L', 1], ['R', -1]]) press('gitu', s, muka('gitu', x * 1.16, -0.1, 0.05), { bentuk: 'cekung', telapak: [-x, 0, x * 0.4], jari: [0, 1, -0.2], k }); } },
         { from: TO_STUDIO, set: meja, bg: LAB, cast: uji, update(t) { hide(); meja.userData.ember.visible = false; semprot.forEach((d) => { d.visible = false; }); isi([SR], t); const sniff = smooth(S.cium - 0.2, S.cium + 0.1, t) * (1 - smooth(E.cium + 0.4, E.cium + 0.65, t));
             place(sheet, show(S.tugas, S.cium - 0.2, t)); sheet.position.set(-2.1, 9.55, 1.0); sheet.rotation.set(0, 0.12, 0.03 * Math.sin(t * 2)); sheet.userData.draw({ n: Math.floor(clamp((t - S.tugas - 0.5) / 1.1) * 20) }); meja.userData.cups[2].visible = !(sniff > 0.02 || t > E.cium + 0.3); },
           after(t) { const lift = t > S.cium - 0.2 && t < E.cium + 0.55; if (lift) { cup.visible = true; const m = muka('bapak', 0, -1.28, 1.35); cup.position.set(m.x, m.y - 0.45, m.z); cup.rotation.set(0.1, 0, 0); for (const [s, x] of [['L', 1], ['R', -1]]) press('bapak', s, cup.position.clone().add(V(x * 0.47, 0.32, 0)), { bentuk: 'cekung', telapak: [-x, 0, 0], jari: [0, 0.35, 1], k: smooth(S.cium - 0.2, S.cium - 0.02, t) }); naik(steam, t, m.x, m.y + 0.15, m.z - 0.05, 1.1, 0.1, 1); }
-            else { if (t > E.cium + 0.5) { pegangSendok('bapak'); grab('bapak', 'L', cup, { bentuk: 'genggam:0.8:0.6', at: [0, 0.3, 0] }); naik(steam, t, cup.position.x, cup.position.y + 0.6, cup.position.z, 0.9, 0.07, 0.7); } else naik(steam, t, 0.9, 3.2, 2.0, 1.3, 0.1, 1); } } },
+            else { if (t > E.cium + 0.5) { pegangSendok('bapak'); grab('bapak', 'L', cup, 'cangkir', 'wrap_grip'); naik(steam, t, cup.position.x, cup.position.y + 0.6, cup.position.z, 0.9, 0.07, 0.7); } else naik(steam, t, 0.9, 3.2, 2.0, 1.3, 0.1, 1); } } },
         { from: TO_KEPALA, set: studio, bg: WALL, cast: { gitu: jelas }, update(t) { hide(); cal.visible = tests.visible = false; const up = 7 * smooth(S.tahu - 0.2, S.tahu + 0.2, t), X = -0.55, Y = 8.5 + up + 0.05 * Math.sin(t * 1.8), s = 1.02 * pop(TO_KEPALA + 0.05, t);
             kepala.visible = true; kepala.position.set(X, Y, -0.2); kepala.scale.setScalar(s); kepala.rotation.y = -0.32 + 0.05 * Math.sin(t * 0.9); // sedikit menoleh supaya terlihat belahan dan wajahnya
             const GO = S.sengaja + 0.9, near = smooth(S.sengaja, S.sengaja + 0.6, t) * (1 - smooth(S.nyebar + 0.5, S.nyebar + 0.9, t)); besar.visible = near > 0.01; besar.rotation.set(0.2, Math.PI, 0.06); besar.position.set(mix(9, BIBIR[0] + 2.55, near), BIBIR[1] - 0.05, 0.12); besar.userData.isi.scale.setScalar(Math.max(0.01, 1 - smooth(GO, GO + 1.0, t)));
@@ -111,7 +111,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
             if (t < S.buang + 0.25) pegangSendok('bapak'); const hit = clamp((t - SPIT - T) * 5); meja.userData.ember.rotation.z = hit > 0 && t < SPIT + 1.1 ? 0.03 * Math.sin(t * 40) * (1 - smooth(SPIT + 0.5, SPIT + 1.1, t)) : 0; } },
         { from: TO_PAPAN, set: studio, wipe: false, bg: WALL, cast: { gitu: jelas }, update(t) { hide(); for (const o of [kepala, besar, lidahL, hidungL, ...kopi, ...bau]) o.visible = false;
             place(cal, show(TO_PAPAN, S.ujian - 0.1, t)); cal.position.set(0, 8.5 + 0.06 * Math.sin(t * 2), 0); const u = clamp((t - S.kursus - 0.25) / 1.2) * 5; cal.userData.draw({ n: 1 + Math.floor(u + 0.001) }); cal.rotation.x = 0.12 * Math.sin(Math.PI * (u % 1)); place(tests, show(S.ujian - 0.05, TO_END + 1, t)); tests.position.set(0, 8.5 + 0.06 * Math.sin(t * 2), 0); tests.userData.draw({ n: Math.max(0, Math.min(9, Math.floor((t - S.ujian - 0.35) / 0.17) + 1)) }); } },
-        { from: TO_END, set: warung, bg: SKY, cast: outro, update(t) { hide(); hot.forEach((m) => { m.visible = false; }); isi([SG], t); }, after(t) { pegangSendok('gitu', 0.1); grab('gitu', 'L', cuci, { bentuk: 'genggam:0.7:0.6', at: [0, 0.42, 0] }); } },
+        { from: TO_END, set: warung, bg: SKY, cast: outro, update(t) { hide(); hot.forEach((m) => { m.visible = false; }); isi([SG], t); }, after(t) { pegangSendok('gitu', 0.1); grab('gitu', 'L', cuci, 'mangkuk_cuci', 'wrap_grip'); } },
       ],
       shots: [['potong', 0], [0, 0.2, 4.9, 8.4], [0.85, 0.2, 5.0, 8.2], [1.5, 0.1, 6.2, 17.2], [E.siapa, 0.15, 6.1, 16.6], [E.hah, 0.1, 6.0, 16.2], [S.kaget + 0.35, -2.7, 5.5, 8.6], [TO_STUDIO, -2.7, 5.6, 7.8],
         ['potong', TO_STUDIO], [TO_STUDIO, 0, 6.6, 18.8], [S.tugas, 0, 6.6, 17.8], [E.tugas, 0, 6.5, 17.4], [S.cium, 1.0, 5.4, 12.2], [E.seruput, 0.9, 5.2, 11.2], [TO_KEPALA, 0.95, 5.2, 10.6],

@@ -4,7 +4,7 @@ import { mesh, toon } from './gitu.js';
 import { box, board, text } from './toko.js';
 import { smin, smax, coneD, ellipsoidD, polygonize } from './sdf.js';
 import { INK, RED, ORANGE, TEAL } from './alat.js';
-import { V, ball, rod, lathe, label, rand } from './episode.js';
+import { V, ball, rod, lathe, label, rand, floating, buildPanggung, LINE } from './episode.js';
 
 /** Ruangan dengan lantai papan, dinding, lis, dan jendela bertirai bila diminta. */
 export function kamar({ wall = '#F7E3C0', floor = '#C98F5A', lis = '#FFFFFF', jendela = null, z = -4.4, malam = false } = {}) {
@@ -39,3 +39,12 @@ export function rebah(model, x, y, z, k = 1) { model.rotation.set(0, 0, Math.PI 
 export function kaca(r = 1.3) { const o = new THREE.Group(); mesh(new THREE.TorusGeometry(r, 0.14, 16, 60), toon('#4A4750'), o); mesh(new THREE.CircleGeometry(r, 48), new THREE.MeshBasicMaterial({ color: '#DFF4FA', transparent: true, opacity: 0.35, depthWrite: false }), o, V(0, 0, -0.05)); const a = -Math.PI / 4; rod(o, '#B9783F', [Math.cos(a) * r * 1.08, Math.sin(a) * r * 1.08, 0], [Math.cos(a) * r * 2.1, Math.sin(a) * r * 2.1, 0], 0.16, 0.2); return o; }
 /** Orang kecil untuk maket dan hitungan: badan kerucut, kepala bulat. Tinggi 1. */
 export function orang(color = TEAL, rambut = '#3A2620') { const o = new THREE.Group(); lathe(o, color, [[0, 0], [0.24, 0], [0.2, 0.5], [0.1, 0.58], [0, 0.58]]); ball(o, '#F7BE92', 0, 0.76, 0, 0.22); mesh(new THREE.SphereGeometry(0.235, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.45), toon(rambut), o, V(0, 0.78, 0)); return o; }
+/** Kabin pesawat: dinding melengkung, dua jendela dengan awan lewat, dan meja lipat. */
+export function buildKabin() {
+  const s = buildPanggung('#7C8AA6'); mesh(new THREE.CylinderGeometry(9, 9, 60, 48, 1, true, Math.PI * 0.75, Math.PI * 0.5).rotateZ(Math.PI / 2), new THREE.MeshBasicMaterial({ visible: false }), s);
+  const wall = new THREE.Shape(); wall.moveTo(-14, -1); wall.lineTo(14, -1); wall.lineTo(14, 20); wall.lineTo(-14, 20); const rr = (p, x, y, w, h, r) => { p.moveTo(x - w + r, y - h); p.lineTo(x + w - r, y - h); p.quadraticCurveTo(x + w, y - h, x + w, y - h + r); p.lineTo(x + w, y + h - r); p.quadraticCurveTo(x + w, y + h, x + w - r, y + h); p.lineTo(x - w + r, y + h); p.quadraticCurveTo(x - w, y + h, x - w, y + h - r); p.lineTo(x - w, y - h + r); p.quadraticCurveTo(x - w, y - h, x - w + r, y - h); };
+  const XS = [-5.4, 0, 5.4]; for (const x of XS) { const hole = new THREE.Path(); rr(hole, x, 8.8, 1.7, 2.3, 1.25); wall.holes.push(hole); } mesh(new THREE.ExtrudeGeometry(wall, { depth: 0.5, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.12, curveSegments: 24 }), toon('#F1F4F7', LINE), s, V(0, 0, -5));
+  for (const x of XS) { const ring = new THREE.Shape(); rr(ring, x, 8.8, 2.0, 2.6, 1.5); const h = new THREE.Path(); rr(h, x, 8.8, 1.72, 2.32, 1.25); ring.holes.push(h); mesh(new THREE.ExtrudeGeometry(ring, { depth: 0.12, bevelEnabled: false, curveSegments: 24 }), toon('#C9D3DE', LINE), s, V(0, 0, -4.4)); }
+  mesh(new THREE.PlaneGeometry(60, 40), new THREE.MeshBasicMaterial({ color: '#8CCBEC' }), s, V(0, 8, -9)); const clouds = Array.from({ length: 7 }, (_, i) => { const c = new THREE.Group(); for (const [x, r] of [[0, 0.9], [0.9, 0.65], [-0.9, 0.6]]) ball(c, '#FFFFFF', x, 0, 0, r, r * 0.65, 0.3, 0); c.position.set(0, 7.2 + 3.2 * rand(i), -7.5); s.add(c); return floating(c); });
+  box(s, '#DDE3EA', 0, 5.05, -3.4, 28, 0.35, 2.0, 0.1); s.userData = { clouds }; return s;
+}

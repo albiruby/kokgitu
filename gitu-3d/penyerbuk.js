@@ -66,8 +66,8 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
     const warung = add(buildWarung()), kebun = add(buildKebun()), meja = add(buildMeja()), bee = add(serangga('lebah')), agas = add(serangga('agas')), nyamuk = add(serangga('nyamuk'));
     const choc = add(new THREE.Group()); box(choc, '#7A4A30', 0, 0, 0, 0.62, 0.95, 0.14, 0.05); box(choc, RED, 0, -0.25, 0, 0.66, 0.5, 0.17, 0.04);
     const pollen = Array.from({ length: 14 }, (_, i) => ball(kebun, '#FFD94A', 0, 0, 0, 0.09, undefined, undefined, 0)); floating(kebun);
-    const hold = { hands: { left: [1.05, 2.45, 0.1], right: [-0.6, 3.4, 1.35] }, poles: { left: [1, 0, -0.6], right: [-1, -0.6, 0] }, head: [0.05, -0.05, 0.05] };
-    const swat = (y) => ({ ...hold, hands: { ...hold.hands, left: [1.2 + 0.4 * y, 4.7 + 0.5 * y, 0.9] }, poles: { left: [0.8, -1, 0], right: [-1, -0.6, 0] }, head: [-0.08, 0.15 * y, 0.08 * y] });
+    const hold = { hands: { left: [1.05, 2.45, 0.1], right: [-1.4, 3.7, 1.05] }, poles: { left: [1, 0, -0.6], right: [-1, -0.5, 0] }, head: [0.08, -0.12, 0] };
+    const swat = (y) => ({ ...hold, hands: { ...hold.hands, left: [1.2 + 0.4 * y, 4.7 + 0.5 * y, 0.9] }, poles: { left: [0.8, -1, 0], right: [-1, -0.5, 0] }, head: [-0.08, 0.15 * y, 0.08 * y] });
     const intro = {
       tara: actor('tara', { at: [2.6, 1.0, -0.3], phase: 0.8, looks: [[S.cokelat - 0.2, [0, -0.15, 0]]], blinks: every(1.1, 2.4, 6) }),
       gitu: actor('gitu', { at: [-1.7, 1.5, 0.3], start: hold, turns: [[S.kaget - 0.05, 0, 13]], moves: [...every(0.6, 0.38, 5).map((t, i) => [t, swat(i % 2 ? -1 : 1), 18, 0.7]), [S.coba, hold, 11, 0.75], [S.kaget, 'kaget', 15, 0.6, 0.1]], exprs: [[0, 'panic'], [S.coba - 0.1, 'confused'], [S.cokelat + 0.9, 'surprised']], blinks: every(S.coba + 0.5, 2.2, 4) }),
@@ -83,7 +83,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
     return {
       cues: { TO_STUDIO, TO_MEJA, TO_END, SLAP },
       scenes: [
-        { from: 0, set: warung, bg: SKY, cast: intro, update(t) { hide(); bee.visible = choc.visible = true; bee.scale.setScalar(0.9); const far = smooth(S.coba + 0.6, S.cokelat, t); bee.position.set(-1.7 + 2.3 * Math.cos(t * 3.1) + 1.5 * far, 7.6 + 0.7 * Math.sin(t * 5.3) + 2.2 * far, 2.0 + 0.6 * Math.sin(t * 3.1)); bee.rotation.y = Math.sin(t * 3.1) > 0 ? Math.PI - 0.4 : 0.4; bee.userData.flap(t); }, after() { grab('gitu', 'R', choc, { bentuk: 'sangga:0.17:0.66', balik: true, at: [-0.33, -0.12, 0], rot: [0, -0.3, 0.1] }); } },
+        { from: 0, set: warung, bg: SKY, cast: intro, update(t) { hide(); bee.visible = choc.visible = true; bee.scale.setScalar(0.9); const far = smooth(S.coba + 0.6, S.cokelat, t); bee.position.set(-1.7 + 2.3 * Math.cos(t * 3.1) + 1.5 * far, 7.6 + 0.7 * Math.sin(t * 5.3) + 2.2 * far, 2.0 + 0.6 * Math.sin(t * 3.1)); bee.rotation.y = Math.sin(t * 3.1) > 0 ? Math.PI - 0.4 : 0.4; bee.userData.flap(t); }, after() { grab('gitu', 'R', choc, 'cokelat', 'side_hold', { rot: [-0.08, 0.1, 0.06] }); } },
         { from: TO_STUDIO, set: kebun, bg: SKY, cast: { gitu: kebunG }, update(t) { hide(); bee.visible = true; bee.scale.setScalar(1.15);
           const u = Math.max(0, (t - S.banyak - 0.2) / 1.5), n = Math.floor(u) % 4, seq = [0, 1, 2, 1, 0], k = smooth(0.35, 1, u % 1), a = seq[n], b = seq[n + 1];
           bee.position.set(mix(hop[a], hop[b], k), mix(hopY[a], hopY[b], k) + 0.75 + 0.9 * Math.sin(Math.PI * k) + 0.06 * Math.sin(t * 20), -0.3); bee.rotation.y = b > a ? 0.35 : Math.PI - 0.35; bee.userData.flap(t);
