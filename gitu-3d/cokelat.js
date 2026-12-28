@@ -54,7 +54,7 @@ const priceTag = (parent) => board(parent, 3.3, 1.35, 900, (c, w, h, { str = '1 
 }, { frame: '#FFFFFF' });
 
 const SHIRTS = ['#20A6AB', '#F7C65B', '#E8533F', '#7CBF5B', '#C96FB5', '#4DA3D9', '#F2A283', '#8F7AC9', '#5E9C41', '#F6B25E'];
-function pawn(color) { // orang-orangan pembeli
+export function pawn(color) { // orang-orangan pembeli
   const s = new THREE.Group();
   lathe(color, [[0, 0], [0.4, 0], [0.42, 0.08], [0.3, 0.55], [0.17, 0.95], [0, 0.98]], s);
   ellipsoid(s, toon('#FEC79B', LINE), V(0, 1.22), 0.34, 0.34, 0.34);
