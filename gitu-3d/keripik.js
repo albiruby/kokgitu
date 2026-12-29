@@ -12,7 +12,7 @@ const LINES = [
   ['asyik', 'gitu', 0.6, 'Asyik, *keripik jumbo!*', { baca: 'Girang', blok: 1 }],
   ['isi', 'gitu', 1.1, 'Lho... *isinya cuma segini?*', { baca: 'Kecewa, bingung' }],
   ['angin', 'tara', 0.5, 'Kamu beli *angin.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['bukan', 'gitu', 0.9, 'Itu bukan *angin biasa.*', { baca: 'Sok misterius', blok: 2 }],
   ['nitro', 'gitu', 0.4, 'Isinya umumnya *gas nitrogen.*', { baca: 'Istilah penting, jelas' }],
   ['tengik', 'gitu', 0.6, 'Soalnya, *oksigen* bikin minyak|di keripik cepat *tengik.*', { baca: 'Menjelaskan. "Tengik" agak jijik' }],
@@ -23,8 +23,15 @@ const LINES = [
   ['tekanan', 'gitu', 0.5, 'Soalnya, tekanan udara di kabin|*lebih rendah* daripada di darat.', { baca: 'Menjelaskan, pelan' }],
   ['makan', 'gitu', 1.0, 'Berarti makan keripiknya *di pesawat,*|biar makin banyak!', { baca: 'Yakin, merasa pintar', blok: 4 }],
   ['nambah', 'tara', 0.5, 'Yang nambah *anginnya.*', { baca: 'Datar' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  asyik: [0.00, 2.29], isi: [3.06, 5.42], angin: [39.28, 40.60], kaget: [5.83, 6.07], kokgitu: [42.5, 43.86],
+  bukan: [7.55, 8.75], nitro: [9.23, 11.17], tengik: [11.47, 14.32], usir: [15.00, 17.89], bantal: [18.24, 21.04],
+  tahu: [21.41, 22.88], pesawat: [24.27, 26.70], tekanan: [27.00, 30.48], makan: [30.74, 34.34], nambah: [41.10, 42.30],
+  tawa: [34.72, 35.63], hal: [44.26, 45.82],
+};
 const PW = 1.5, PH = 2.1; // setengah lebar dan setengah tinggi bungkus
 /** Kerutan dan tebal bungkus di titik (u, v) -1..1; tepi atas dan bawah pipih seperti disegel. */
 function tebal(u, v) { const e = Math.max(0, 1 - Math.abs(v) ** 5), s = Math.sqrt(Math.max(0, 1 - Math.abs(u) ** 3.2)); return 0.75 * Math.pow(e, 0.6) * s * (1 + 0.035 * Math.sin(u * 21) * Math.abs(v) ** 3); }
@@ -52,6 +59,7 @@ const meteran = () => floating(board(new THREE.Group(), 3.7, 2.1, 1100, (c, w, h
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
   lines: LINES,
+  vo: 'audio/keripik.wav', cut: CUT,
   beeps: (S, E) => [[S.isi - 0.75, 1800, 0.35, 4200], ...every(S.isi - 0.3, 0.12, 3).map((t) => [t, 3000, 0.05, 2200]), [S.tengik + 2.2, 300, 0.2], [S.usir + 0.35, 700, 1.0, 1600], [E.bantal - 0.55, 120, 0.16], [E.bantal - 0.52, 2400, 0.22, 1500], [E.bantal - 0.55 + 0.34, 180, 0.1], ...every(S.pesawat + 1.2, 0.3, 4).map((t, i) => [t, 340 + i * 60, 0.09]), [E.makan + 0.05, 2900, 0.12, 2000]],
   build({ S, E, DURATION, actor, add, muka, grab, press }) {
     const TO_STUDIO = S.bukan - 0.4, TO_JATUH = S.bantal - 0.35, TO_KABIN = S.pesawat - 0.35, TO_END = S.makan - 0.85, TEAR = S.isi - 0.75, HIT = E.bantal - 0.55;

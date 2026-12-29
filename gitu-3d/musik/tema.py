@@ -1,4 +1,4 @@
-"""Lagu tema KOK GITU? Melodi dan aransemen asli; bunyi alat musiknya FluidR3 GM (lisensi MIT).
+"""Lagu tema UNPACK. Melodi dan aransemen asli; bunyi alat musiknya FluidR3 GM (lisensi MIT).
 
 Pakai: python3 tema.py <folder keluaran> [nama ...]
 Butuh: fluidsynth, fluid-soundfont-gm, ffmpeg, dan paket python `mido`.

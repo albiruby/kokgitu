@@ -11,7 +11,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['nana', 'gitu', 0.35, 'Na na na...|Aduh, *nggak mau berhenti!*', { baca: 'Bersenandung, lalu panik. Nadanya bebas, jangan pakai lagu yang sudah ada', blok: 1 }],
   ['jam', 'tara', 0.5, 'Udah *tiga jam.*', { baca: 'Datar, capek' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['nama', 'gitu', 0.9, 'Namanya *earworm,*|alias cacing telinga.', { say: 'Namanya irworm, alias cacing telinga.', baca: '"Earworm" dibaca "ir-worm"', blok: 2 }],
   ['bukan', 'gitu', 0.6, 'Tenang, *bukan cacing* beneran!', { baca: 'Menenangkan, geli' }],
   ['mudah', 'gitu', 0.6, 'Biasanya lagunya gampang diingat|dan *baru kita dengar.*', { baca: 'Mulai jelas' }],
@@ -22,8 +22,15 @@ const LINES = [
   ['sibuk', 'gitu', 0.7, 'Mulutnya sibuk, jadi otak|susah *nyanyi diam-diam.*', { baca: 'Menjelaskan, sambil geli' }],
   ['hilang', 'gitu', 1.9, 'Wah, *hilang!*', { baca: 'Lega banget', blok: 4 }],
   ['nular', 'tara', 0.7, '*Na na na...*', { baca: 'Datar, tanpa sadar bersenandung' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  nana: [0.00, 3.07], jam: [34.13, 35.24], kaget: [3.20, 3.41], kokgitu: [36.82, 38.18], nama: [5.38, 8.65],
+  bukan: [8.81, 10.87], mudah: [10.94, 14.08], ulang: [14.26, 16.78], survei: [17.24, 21.51], tahu: [21.69, 23.23],
+  karet: [23.86, 25.80], sibuk: [26.42, 28.59], hilang: [29.79, 30.92], nular: [35.47, 36.62], tawa: [31.24, 31.40],
+  hal: [38.58, 40.14],
+};
 const WARNA = [RED, '#F7C65B', '#4DA3D9', '#C96FB5', GREEN, ORANGE];
 /** Not balok: satu atau dua kepala dengan tiang. */
 function not(c, dua) { const o = new THREE.Group(), k = (x) => { const b = ball(o, c, x, 0, 0, 0.24, 0.18, 0.12); b.rotation.z = 0.35; rod(o, c, [x + 0.2, 0.05, 0], [x + 0.2, 0.95, 0], 0.045); }; k(dua ? -0.35 : 0); if (dua) { k(0.35); const b = box(o, c, 0.2, 0.95, 0, 0.8, 0.17, 0.1, 0.02); b.rotation.z = 0; } else { const s = new THREE.CatmullRomCurve3([V(0.2, 0.95, 0), V(0.36, 0.72, 0), V(0.46, 0.5, 0)]); mesh(new THREE.TubeGeometry(s, 12, 0.055, 8), toon(c), o); } return o; }
@@ -44,7 +51,7 @@ function cacing() { const o = new THREE.Group(), ruas = Array.from({ length: 9 }
 function piringan() { const o = new THREE.Group(); box(o, '#A9703C', 0, 0, -0.25, 5.2, 3.7, 0.4, 0.15); const p = new THREE.Group(); p.position.set(-0.6, 0, 0.05); o.add(p); mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.1, 64).rotateX(Math.PI / 2), toon('#2D292E'), p); for (const r of [0.85, 1.1, 1.35]) mesh(new THREE.TorusGeometry(r, 0.012, 6, 64), toon('#6B6570', 0), p, V(0, 0, 0.06)); mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.12, 40).rotateX(Math.PI / 2), toon(ORANGE), p); ball(p, '#FFFFFF', 0.3, 0, 0.07, 0.09, undefined, 0.03, 0); ball(p, '#C9D3D2', 0, 0, 0.1, 0.07); const gores = box(p, '#FF6B5A', 1.1, 0, 0.07, 0.75, 0.05, 0.02, 0.01, 0); const l = new THREE.Group(); l.position.set(2.05, 1.35, 0.25); o.add(l); mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.3, 28).rotateX(Math.PI / 2), toon('#8A8496'), l); rod(l, '#E4ECEC', [0, 0, 0.12], [-0.25, -1.7, 0.12], 0.07); box(l, RED, -0.3, -1.85, 0.08, 0.26, 0.42, 0.16, 0.04); o.userData = { p, l }; return floating(o); }
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/lagu.wav', cut: CUT,
   beeps: (S, E) => [...[0, 0.22, 0.44, 0.88, 1.1].map((d, i) => [0.1 + d, [523, 587, 659, 587, 523][i], 0.16]), [S.nama + 1.6, 700, 0.2, 1000], [S.bukan + 0.9, 220, 0.25, 160], ...every(S.ulang + 0.4, 0.62, 4).flatMap((t) => [[t, 523, 0.13], [t + 0.16, 587, 0.13], [t + 0.32, 659, 0.13], [t + 0.5, 1600, 0.05, 500]]), ...every(S.survei + 0.4, 0.15, 9).map((t, i) => [t, 440 + 60 * i, 0.07]), [S.sibuk + 1.7, 240, 0.5, 520], [E.sibuk + 0.05, 1500, 0.09, 300], ...[0, 0.24, 0.48].map((d, i) => [S.nular + d, [523, 587, 659][i], 0.18])],
   build({ S, E, DURATION, actor, add, muka, models }) {
     const TO_STUDIO = S.nama - 0.4, TO_MUDAH = S.mudah - 0.35, TO_SURVEI = S.survei - 0.35, TO_KARET = S.karet - 0.35, TO_END = S.hilang - 0.95, LETUS = E.sibuk + 0.05;

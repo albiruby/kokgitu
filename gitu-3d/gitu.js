@@ -109,36 +109,22 @@ function lathe(parent, mat, profile, depth) {
 
 // ---------- rambut: satu gumpalan menyatu ----------
 // [pangkal, kontrol, ujung, tebal] relatif terhadap pusat kepala
-const LOCKS = [
-  // sapuan atas, condong ke kiri Gitu seperti di model sheet
-  [[-0.55, 0.95, 0.25], [-0.4, 1.62, 0.3], [0.28, 1.8, 0.15], 0.42],
-  [[0, 1.0, 0.2], [0.3, 1.66, 0.25], [1.02, 1.68, 0.1], 0.45],
-  [[0.45, 0.85, 0.15], [0.95, 1.36, 0.2], [1.56, 1.08, 0.05], 0.42],
-  [[0.8, 0.5, 0.05], [1.3, 0.8, 0.1], [1.7, 0.42, 0], 0.36],
-  [[0.9, 0.15, 0], [1.35, 0.3, 0], [1.62, -0.08, -0.05], 0.3],
-  [[0.9, -0.05, -0.3], [1.25, -0.05, -0.3], [1.4, -0.42, -0.35], 0.25],
-  // jambul dan sisi kanan
-  [[-0.7, 0.8, 0], [-1.0, 1.2, 0.05], [-1.18, 1.58, 0], 0.3],
-  [[-0.85, 0.6, 0.1], [-1.3, 0.8, 0.1], [-1.64, 0.5, 0.05], 0.36],
-  [[-0.95, 0.25, 0], [-1.35, 0.35, 0], [-1.66, -0.02, 0], 0.32],
-  [[-0.9, 0, -0.25], [-1.25, 0, -0.3], [-1.42, -0.4, -0.35], 0.25],
-  // belakang dan tengkuk
-  [[0, 0.8, -0.7], [-0.1, 1.35, -0.95], [-0.5, 1.5, -1.15], 0.38],
-  [[0.4, 0.5, -0.8], [0.6, 0.85, -1.2], [1.0, 0.68, -1.4], 0.36],
-  [[-0.4, 0.3, -0.85], [-0.6, 0.55, -1.3], [-1.02, 0.28, -1.38], 0.36],
-  [[0.1, 0, -0.9], [0.15, 0.12, -1.35], [0.45, -0.28, -1.42], 0.34],
-  [[0.4, -0.5, -0.8], [0.48, -0.75, -1.0], [0.6, -1.04, -0.86], 0.22],
-  [[-0.4, -0.5, -0.8], [-0.48, -0.75, -1.0], [-0.6, -1.04, -0.86], 0.22],
-  [[0, -0.55, -0.85], [0, -0.82, -1.05], [-0.1, -1.14, -0.92], 0.24],
-  // poni
-  [[-0.65, 0.85, 0.6], [-0.88, 0.7, 1.0], [-0.8, 0.33, 0.9], 0.25],
-  [[-0.4, 0.95, 0.7], [-0.46, 0.8, 1.2], [-0.3, 0.52, 1.1], 0.27],
-  [[-0.05, 1.0, 0.7], [-0.05, 0.85, 1.28], [0.1, 0.38, 1.14], 0.28],
-  [[0.35, 0.98, 0.65], [0.5, 0.85, 1.15], [0.5, 0.54, 1.04], 0.26],
-  [[0.65, 0.85, 0.5], [0.95, 0.65, 0.85], [0.93, 0.28, 0.8], 0.25],
-  [[1.0, 0.3, 0.3], [1.2, -0.05, 0.42], [1.04, -0.42, 0.42], 0.17],
-  [[-1.0, 0.3, 0.3], [-1.2, -0.05, 0.42], [-1.04, -0.42, 0.42], 0.17],
-];
+// Max: ikal pendek. Jumput melengkung disebar di atas, samping, dan belakang; depan wajah dibiarkan bersih.
+const CURLS = (() => {
+  const out = [], N = 58;
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i + 0.5) / N * 1.4, ring = Math.sqrt(1 - y * y), a = i * 2.39996;
+    const n = V(Math.sin(a) * ring, y, Math.cos(a) * ring);
+    if (n.z > 0.3 && n.y < 0.6) continue; // wajah
+    const at = V(n.x * 1.2, n.y * 1.27 + 0.1, n.z * 1.13 - 0.08);
+    const t = new THREE.Vector3().crossVectors(n, V(0, 1, 0.01)).normalize().applyAxisAngle(n, i * 1.3);
+    const p = (out_, along) => at.clone().addScaledVector(n, out_).addScaledVector(t, along).toArray();
+    out.push([p(-0.1, -0.08), p(0.34, 0.1), p(0.08, 0.36), 0.25]);
+  }
+  return out;
+})();
+// helai panjang di poni Nova
+const STREAK = [[0.12, 1.2, 0.55], [0.85, 1.05, 1.25], [1.14, -0.12, 0.8], 0.22];
 
 const lockParts = (locks) => locks.map(([a, c, b, r]) => {
   const curve = new THREE.QuadraticBezierCurve3(V(...a), V(...c), V(...b));
@@ -183,15 +169,48 @@ const BANGS = [
   [[0.75, 0.8, 0.5], [0.98, 0.7, 0.85], [0.84, 0.32, 0.82], 0.26],
 ];
 const SIDES = (y) => [-1, 1].map((s) => [[s * 1.0, 0.3, 0.3], [s * 1.28, -0.2, 0.45], [s * 1.08, y, 0.5], 0.2]);
+const bun = (cx, cy, cz, r) => (x, y, z) => ellipsoidD(x - cx, y - cy, z - cz, r, r * 0.92, r);
+// ekor kuda: menggembung di tengah, menipis ke ujung, ditambah tiga ujung helai
+const ponytail = (() => {
+  const curve = new THREE.CubicBezierCurve3(V(0, 0.75, -1.12), V(0, 1.55, -2.2), V(0.6, -0.05, -2.45), V(1.35, -1.4, -1.35));
+  const N = 18, pts = [], rad = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N;
+    pts.push(curve.getPoint(t).toArray());
+    rad.push(t < 0.45 ? 0.24 + 0.27 * Math.sin(t / 0.45 * Math.PI / 2) : 0.12 + 0.39 * Math.cos((t - 0.45) / 0.55 * Math.PI / 2));
+  }
+  const tips = [[[1.0, -0.8, -1.65], [1.75, -1.75, -1.15], 0.24], [[1.0, -0.8, -1.65], [1.0, -1.95, -1.4], 0.2]];
+  return (x, y, z) => {
+    let d = Infinity;
+    for (let i = 0; i < N; i++) d = Math.min(d, coneD(x, y, z, pts[i], pts[i + 1], rad[i], rad[i + 1]));
+    for (const [a, b, r] of tips) d = smin(d, coneD(x, y, z, a, b, r, 0.02), 0.06);
+    return d;
+  };
+})();
 const HAIR = {
-  gitu: { f: hairShape(LOCKS), h: 0.034 },
-  // Tara: poni, cambang panjang, kuncir kuda. Bob: volumenya menutup telinga
-  tara: { f: hairShape([...BANGS, ...SIDES(-0.95), [[0, 0.75, -0.95], [0.1, 1.45, -1.9], [0.25, -0.75, -1.95], 0.5]]), h: 0.038, tie: true },
-  bob: { f: hairShape([...BANGS, ...SIDES(-1.0)], { low: -1.12, ears: false, volume: (x, y, z) => smin(ellipsoidD(x, y + 0.35, z + 0.25, 1.38, 1.15, 1.08), ellipsoidD(Math.abs(x) - 1.08, y + 0.5, z + 0.06, 0.42, 0.62, 0.44), 0.25) }), h: 0.042 },
-  pendek: { f: hairShape([
-    [[-0.3, 1.0, 0.5], [-0.1, 1.5, 0.85], [0.55, 1.42, 0.9], 0.36], [[0.2, 1.0, 0.4], [0.6, 1.5, 0.6], [1.0, 1.15, 0.6], 0.34],
-    [[-0.7, 0.8, 0.4], [-0.8, 1.2, 0.8], [-0.25, 1.35, 1.0], 0.3]], { low: -0.5 }), h: 0.042 },
-  cepak: { f: hairShape([], { low: -0.5 }), h: 0.042 }, // di bawah topi
+  // Max: jambul tinggi menyapu ke atas, sisi dipangkas pendek
+  jambul: { f: hairShape([
+    [[-0.55, 0.85, 0.75], [-0.75, 1.9, 1.15], [0.35, 2.05, 0.3], 0.42], [[0.0, 0.95, 0.8], [-0.1, 2.15, 1.25], [0.8, 1.95, 0.2], 0.44],
+    [[0.5, 0.85, 0.7], [0.65, 1.8, 1.1], [1.25, 1.5, 0.1], 0.38], [[-0.3, 1.05, 0.0], [-0.2, 1.85, -0.2], [0.55, 1.65, -0.8], 0.4],
+    [[-0.85, 0.75, 0.45], [-1.15, 1.35, 0.5], [-0.75, 1.65, -0.35], 0.3]], { low: -0.42 }), h: 0.036 },
+  // Nova: ponytail diikat di tengah belakang, ekornya berisi lalu menyapu ke samping leher
+  ekor: { f: ((dasar, ekor) => (x, y, z) => smin(dasar(x, y, z), ekor(x, y, z), 0.07))(hairShape([...BANGS, ...SIDES(-0.6)], { low: -1.05 }), ponytail), h: 0.036, ikat: [0, 0.82, -1.22] },
+  // Mas: jabrik, jumput pendek tegak di atas
+  jabrik: { f: hairShape(Array.from({ length: 22 }, (_, i) => {
+    const y = 1 - (i + 0.5) / 22 * 0.75, ring = Math.sqrt(1 - y * y), a = i * 2.39996, n = [Math.sin(a) * ring, y, Math.cos(a) * ring];
+    const at = (k, up) => [n[0] * 1.2 * k, n[1] * 1.27 * k + 0.1 + up, n[2] * 1.13 * k - 0.08];
+    return [at(0.9, 0), at(1.16, 0.08), at(1.24, 0.34), 0.27];
+  }), { low: -0.45 }), h: 0.036 },
+  // Ibu: keriting mengembang
+  keriting: { f: hairShape(CURLS, { low: -1.0, ears: false, volume: bun(0, -0.25, -0.45, 1.22) }), h: 0.036 },
+  // Kakak: lurus panjang sampai bahu
+  panjang: { f: hairShape([...BANGS, [[-1.0, 0.3, 0.35], [-1.5, -0.8, 0.45], [-1.18, -2.0, 0.3], 0.34], [[1.0, 0.3, 0.35], [1.5, -0.8, 0.45], [1.18, -2.0, 0.3], 0.34]],
+    { low: -2.0, ears: false, volume: (x, y, z) => ellipsoidD(x, y + 0.85, z + 0.55, 1.3, 1.35, 0.72) }), h: 0.044 },
+  // Penguji: pendek belah samping
+  pixie: { f: hairShape([
+    [[-0.55, 1.05, 0.55], [0.3, 1.45, 1.25], [1.15, 0.35, 0.85], 0.34], [[-0.6, 1.0, 0.45], [-1.15, 0.9, 0.85], [-1.1, 0.15, 0.7], 0.27],
+    [[0.2, 1.1, 0.1], [1.2, 1.25, 0.2], [1.38, 0.1, 0.0], 0.34], [[-0.3, 1.1, -0.2], [-1.25, 1.1, -0.3], [-1.35, 0.0, -0.3], 0.32]], { low: -0.55 }), h: 0.038 },
+  cepak: { f: hairShape([], { low: -0.45 }), h: 0.042 },
 };
 // topi: mahkota dan lidahnya dua bentuk terpisah, supaya garis di sambungannya bersih
 const crownD = (x, y, z) => smax(ellipsoidD(x, y - 0.12, z + 0.05, 1.32, 1.38, 1.26), 0.42 - 0.12 * z - y, 0.05);
@@ -210,16 +229,85 @@ const visorShape = () => {
 
 function hair(head, look) {
   const style = HAIR[look.hairStyle];
-  mesh(shape('rambut-' + look.hairStyle, () => thinOutline(polygonize(style.f, [-1.95, -1.4, -2.75], [1.95, 2.05, 1.5], style.h),
+  mesh(shape('rambut-' + look.hairStyle, () => thinOutline(polygonize(style.f, [-1.95, -2.55, -2.75], [1.95, 2.75, 1.6], style.h),
     (x, y, z) => ramp(0.09, 0.03, Math.min(Math.abs(faceHole(x, y, z)), Math.abs(earHole(x, y, z)))))), toon(look.hair, 0.006), head);
-  if (style.tie) {
-    const ring = mesh(new THREE.TorusGeometry(0.3, 0.13, 12, 32), toon(C.orange, 0.004), head, V(0.03, 1.0, -1.3));
-    ring.rotation.x = 0.75;
+  if (style.ikat) { // karet ponytail, menghadap arah jatuhnya rambut
+    const ring = mesh(new THREE.TorusGeometry(0.27, 0.11, 12, 32), toon('#E8533F', 0.004), head, V(...style.ikat));
+    ring.quaternion.setFromUnitVectors(V(0, 0, 1), V(0, 0.73, -0.68).normalize());
   }
   if (look.cap) {
     mesh(shape('topi', () => polygonize(crownD, [-1.5, 0.1, -1.5], [1.5, 1.7, 1.4], 0.04)), toon(look.cap), head);
     mesh(shape('lidah-topi', visorShape), toon(look.cap), head, V(0, 0.45, 0.95));
     ellipsoid(head, toon(look.cap, 0.004), V(0, 1.5, -0.05), 0.13, 0.07, 0.13);
+  }
+}
+
+// kacamata pelindung Max, didorong ke dahi: dua lensa dan tali yang melingkari kepala
+function goggles(head, color) {
+  const frame = toon(color, 0.004), lens = toon('#8FE3E0', 0);
+  for (const s of [-1, 1]) {
+    const g = new THREE.Group(); g.position.set(s * 0.36, 0.98, 1.22); g.rotation.set(-0.45, s * 0.25, 0); head.add(g);
+    mesh(new THREE.TorusGeometry(0.25, 0.075, 14, 40), frame, g);
+    ellipsoid(g, lens, V(0, 0, 0), 0.23, 0.23, 0.06);
+  }
+  limb(head, frame, V(-0.13, 0.98, 1.29), V(0.13, 0.98, 1.29), 0.05, 0.05);
+  const pts = [[0.6, 0.98, 1.12], [1.18, 0.82, 0.62], [1.34, 0.66, -0.3], [0.98, 0.6, -1.14], [0, 0.56, -1.44], [-0.98, 0.6, -1.14], [-1.34, 0.66, -0.3], [-1.18, 0.82, 0.62], [-0.6, 0.98, 1.12]].map((p) => V(...p));
+  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.075, 10), frame, head);
+}
+
+const path = (parent, mat, pts, r, closed = false) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => V(...p)), closed), 80, r, 10, closed), mat, parent);
+function kumis(head, color) {
+  const mat = toon(color, 0.003);
+  for (const s of [-1, 1]) limb(head, mat, V(s * 0.03, -0.6, 1.0), V(s * 0.42, -0.72, 0.9), 0.1, 0.035);
+}
+function anting(head, color) {
+  for (const s of [-1, 1]) mesh(new THREE.TorusGeometry(0.15, 0.04, 8, 24), toon(color, 0.0025), head, V(s * 1.27, -0.83, 0.16)).rotation.y = s * 0.5;
+}
+// peci: tabung pendek beratap datar
+function peci(head, color) {
+  const pts = [[0.001, 0], [1.17, 0], [1.15, 0.12], [1.05, 0.72], [0.98, 0.8], [0.001, 0.8]].map(([x, y]) => new THREE.Vector2(x, y));
+  const m = mesh(new THREE.LatheGeometry(pts, 48), toon(color), head, V(0, 0.82, -0.08));
+  m.scale.z = 0.94; m.rotation.x = -0.08;
+}
+// pita di sisi kepala
+function pita(head, color) {
+  const g = new THREE.Group(); g.position.set(-1.02, 1.02, 0.62); g.rotation.set(-0.35, -0.6, 0.5); head.add(g);
+  const mat = toon(color, 0.004);
+  for (const s of [-1, 1]) limb(g, mat, V(0, 0, 0), V(s * 0.44, 0.04, 0), 0.07, 0.24);
+  ellipsoid(g, mat, V(0, 0, 0.05), 0.13, 0.14, 0.12);
+}
+// handuk kecil di leher
+function handuk(body, color) {
+  const mat = toon(color, 0.004);
+  neckRing(body, mat, 4.5, 0.42, 0.1, 0.5);
+  for (const s of [-1, 1]) path(body, mat, [[s * 0.3, 4.48, 0.26], [s * 0.34, 4.1, 0.52], [s * 0.36, 3.66, 0.56]], 0.11);
+}
+// tas selempang Max: tali menyilang badan, kantong di pinggang
+function selempang(body, color) {
+  path(body, toon(color, 0.003), [[0.55, 4.36, 0.28], [0.22, 3.92, 0.55], [-0.25, 3.45, 0.57], [-0.74, 2.98, 0.4], [-0.82, 2.9, 0], [-0.7, 3.0, -0.45], [-0.1, 3.6, -0.57], [0.5, 4.3, -0.34], [0.62, 4.46, 0]], 0.05, true);
+  ellipsoid(body, toon(color, 0.005), V(-0.74, 2.82, 0.42), 0.34, 0.3, 0.2);
+  ellipsoid(body, toon('#E8533F', 0.003), V(-0.74, 2.94, 0.58), 0.22, 0.07, 0.05);
+}
+// tali kartu nama Penguji
+function lanyard(body, color) {
+  path(body, toon(color, 0.0025), [[-0.3, 4.5, 0.22], [-0.2, 4.1, 0.46], [0, 3.62, 0.55], [0.2, 4.1, 0.46], [0.3, 4.5, 0.22]], 0.032);
+  ellipsoid(body, toon('#FFF6E8', 0.004), V(0, 3.36, 0.55), 0.19, 0.25, 0.04);
+  ellipsoid(body, toon('#4DA3D9', 0.002), V(0, 3.42, 0.59), 0.09, 0.09, 0.02);
+}
+
+// pita melingkari leher dengan celah di depan
+function neckRing(body, mat, y, radius, thick, gap) {
+  const g = new THREE.Group(); g.position.set(0, y, -0.02); g.rotation.x = Math.PI / 2; g.scale.set(1, 0.88, 1); body.add(g);
+  const ring = mesh(new THREE.TorusGeometry(radius, thick, 12, 48, Math.PI * (2 - gap)), mat, g);
+  ring.rotation.z = Math.PI / 2 + Math.PI * gap / 2;
+}
+// headphone Nova, menggantung di leher
+function headphone(body, color) {
+  neckRing(body, toon(color, 0.004), 4.53, 0.47, 0.065, 0.6);
+  for (const s of [-1, 1]) {
+    const g = new THREE.Group(); g.position.set(s * 0.4, 4.34, 0.36); g.rotation.set(-0.15, s * 0.35, s * -0.25); body.add(g);
+    ellipsoid(g, toon(color, 0.004), V(0, 0, 0), 0.16, 0.21, 0.12);
+    ellipsoid(g, toon(C.dark, 0.002), V(0, 0, 0.09), 0.09, 0.13, 0.06);
   }
 }
 
@@ -418,6 +506,17 @@ function shirtD(x, y, z) {
   return smin(torsoD(x, y, z), sleeveD(ax, ay, z), 0.16);
 }
 
+// jaket terbuka: badan sedikit lebih besar dari kaus, lengan tiga perempat, belahan depan menampakkan kaus
+function jacketSleeveD(x, y, z) { // x positif, pose diam
+  const arm = smin(coneD(x, y, z, [0.6, 4.1, 0], [0.945, 3.105, 0], 0.29, 0.235), coneD(x, y, z, [0.945, 3.105, 0], [1.0, 2.75, 0.006], 0.235, 0.215), 0.04);
+  return smax(arm, 2.84 - y, 0.025);
+}
+function jacketD(x, y, z) {
+  const [ax, ay] = armSpace(Math.abs(x), y);
+  const d = smin(smax(torsoD(x, y, z) - 0.035, 2.66 - y, 0.03), jacketSleeveD(ax, ay, z), 0.14);
+  return smax(d, -Math.max(Math.abs(x) - (0.13 + (y - 2.7) * 0.09), -z), 0.015);
+}
+
 function shortsD(x, y, z) {
   const waist = smax(smax((Math.hypot(x, z / 0.68) - 0.71) * 0.75, y - 2.85, 0.05), 2.2 - y, 0.1);
   const [lx, ly] = legSpace(Math.abs(x), y);
@@ -530,6 +629,13 @@ const GEO = {
     const [ax, ay] = armSpace(Math.abs(x), y);
     return between(BONES.body, x > 0 ? BONES.shoulderL : BONES.shoulderR, ramp(-0.08, 0.22, torsoD(x, y, z) - sleeveD(ax, ay, z)));
   }), (x, y) => ramp(-0.05, -0.012, hemD(...armSpace(Math.abs(x), y)))),
+  // kaus tanpa lengan di bawah jaket, supaya lengan kaus tidak menembus lengan jaket
+  tee: () => addSkin(polygonize(torsoD, [-1.0, 2.62, -0.65], [1.0, 4.65, 0.65], 0.032), () => [[BONES.body, 1]]),
+  jacket: () => addSkin(polygonize(jacketD, [-1.75, 2.58, -0.68], [1.75, 4.68, 0.68], 0.028), (x, y, z) => {
+    const [ax, ay] = armSpace(Math.abs(x), y), side = x > 0 ? 'L' : 'R';
+    const a = ramp(-0.08, 0.22, torsoD(x, y, z) - jacketSleeveD(ax, ay, z)), e = ramp(3.265, 2.945, ay), t = ramp(3.0, 2.78, ay);
+    return [[BONES.body, 1 - a], [BONES['shoulder' + side], a * (1 - e)], [BONES['elbow' + side], a * e * (1 - t)], [BONES['twist' + side], a * e * t]];
+  }),
   shorts: () => addSkin(polygonize(shortsD, [-1.15, 1.45, -0.6], [1.15, 2.95, 0.6], 0.034), (x, y) => {
     const leg = ramp(2.62, 2.2, y), left = ramp(-0.05, 0.05, x);
     return [[BONES.body, 1 - leg], [BONES.hipL, leg * left], [BONES.hipR, leg * (1 - left)]];
@@ -573,6 +679,11 @@ function buildHead(name, look) {
   head.userData.setExpression = face(head, name, look);
   hair(head, look);
   if (look.kacamata) kacamata(head, look.kacamata);
+  if (look.goggles) goggles(head, look.goggles);
+  if (look.kumis) kumis(head, look.kumis);
+  if (look.anting) anting(head, look.anting);
+  if (look.peci) peci(head, look.peci);
+  if (look.pita) pita(head, look.pita);
   return head;
 }
 
@@ -655,16 +766,22 @@ function reach(root, middle, S, M, E, target, pole) {
   middle.quaternion.setFromUnitVectors(lower.normalize(), local);
 }
 
+// dasar semua pemeran; MAX dipakai kalau tidak ada `look` (nama kode 'gitu' dipertahankan)
 const LOOK = {
-  hairStyle: 'gitu', hair: C.hair, skin: C.skin, shirt: C.teal, collar: '#178C91', shorts: C.dark, strap: C.orange, watch: true, lash: false,
+  tinggi: 1, lebar: 1, hairStyle: 'jambul', hair: C.hair, skin: C.skin, shirt: C.teal, collar: '#178C91', shorts: C.dark, strap: C.orange, watch: false, lash: false,
+};
+const MAX = {
+  tinggi: 1.05, lebar: 0.94, selempang: '#2D292E', hair: '#3A2621', shirt: '#FFF0D6', collar: '#DDC7A0', jacket: '#E8533F', goggles: '#2D292E', strap: '#E8533F', watch: true,
 };
 export function buildGitu({ expr = 'happy', bust = false, look: custom } = {}) {
-  const look = { ...LOOK, ...custom };
-  const gitu = new THREE.Group();
-  const body = joint(gitu, V(0, 2.5)), B_ = body.inner;
+  const look = { ...LOOK, ...(custom || MAX) };
+  const gitu = new THREE.Group(), rig = new THREE.Group();
+  gitu.add(rig);
+  const body = joint(rig, V(0, 2.5)), B_ = body.inner;
   const neck = joint(B_, V(0, 4.45));
   const head = buildHead(expr, look);
   neck.inner.add(head);
+  head.scale.set(1 / look.lebar, 1 / look.tinggi, 1 / look.lebar); // kepala tetap bulat
   limb(B_, toon(look.skin), V(0, 4.2), V(0, 4.6), 0.25, 0.25);
   const collar = mesh(new THREE.TorusGeometry(0.33, 0.05, 12, 40), toon(look.collar, 0.002), B_, V(0, 4.5));
   collar.rotation.x = Math.PI / 2;
@@ -673,7 +790,7 @@ export function buildGitu({ expr = 'happy', bust = false, look: custom } = {}) {
   const arms = {}, legs = {}, hands = {}, bones = { body: body.j, neck: neck.j };
   for (const [key, s, side] of [['left', 1, 'L'], ['right', -1, 'R']]) { // kiri/kanan dari sisi Gitu
     const shoulder = joint(B_, SHOULDER(s)), elbow = joint(shoulder.inner, ELBOW(s)), twist = joint(elbow.inner, TWIST(s)), wrist = joint(elbow.inner, WRIST(s));
-    const hip = joint(gitu, HIP(s)), knee = joint(hip.inner, KNEE(s)), ankle = joint(knee.inner, ANKLE(s));
+    const hip = joint(rig, HIP(s)), knee = joint(hip.inner, KNEE(s)), ankle = joint(knee.inner, ANKLE(s));
     arms[key] = { shoulder: shoulder.j, elbow: elbow.j, twist: twist.j, wrist: wrist.j, inner: wrist.inner };
     legs[key] = { hip: hip.j, knee: knee.j, ankle: ankle.j };
     Object.assign(bones, { ['shoulder' + side]: shoulder.j, ['elbow' + side]: elbow.j, ['twist' + side]: twist.j, ['wrist' + side]: wrist.j, ['hip' + side]: hip.j, ['knee' + side]: knee.j, ['ankle' + side]: ankle.j });
@@ -705,7 +822,7 @@ export function buildGitu({ expr = 'happy', bust = false, look: custom } = {}) {
       part.bind(skeleton, new THREE.Matrix4());
       all.add(part);
     }
-    gitu.add(all);
+    rig.add(all);
     return all;
   };
   const makeHand = (key, s, kind) => { // bentuk lain dibuat saat pertama kali dipakai
@@ -720,7 +837,16 @@ export function buildGitu({ expr = 'happy', bust = false, look: custom } = {}) {
     hands[key][kind] = { parts: [arm, lines], socket: V(s * hand.socket[0], hand.socket[1], hand.socket[2]) };
   };
   const showHand = (key, kind) => { if (!hands[key][kind]) makeHand(key, key === 'left' ? 1 : -1, kind); for (const k in hands[key]) hands[key][k].parts.forEach((o) => { o.visible = k === kind; }); return hands[key][kind]; };
-  skin('kaus', GEO.shirt, toon(look.shirt));
+  if (look.jacket) {
+    skin('dalaman', GEO.tee, toon(look.shirt));
+    skin('jaket', GEO.jacket, toon(look.jacket));
+    if (!look.headphone) neckRing(B_, toon(look.jacket, 0.003), 4.47, 0.36, 0.07, 0.45);
+  } else skin('kaus', GEO.shirt, toon(look.shirt));
+  if (look.headphone) headphone(B_, look.headphone);
+  if (look.selempang) selempang(B_, look.selempang);
+  if (look.lanyard) lanyard(B_, look.lanyard);
+  if (look.handuk) handuk(B_, look.handuk);
+  if (look.gelang && !bust) drum(arms.right.inner, toon(look.gelang, 0.003), V(-1.028, 2.64, 0.01), V(-1.037, 2.52, 0.012), 0.165);
   for (const [key, s] of [['left', 1], ['right', -1]]) {
     for (const kind of ['kepal', 'tunjuk']) makeHand(key, s, kind);
     if (!bust) { if (look.long) skin(`panjang${s}`, () => GEO.trousers(s), toon(look.long)); else skin(`kaki${s}`, () => GEO.leg(s), toon(look.skin)); }
@@ -784,6 +910,7 @@ export function buildGitu({ expr = 'happy', bust = false, look: custom } = {}) {
     gitu.updateMatrixWorld(true);
     return arm.inner.matrixWorld.clone().multiply(new THREE.Matrix4().makeTranslation(socket));
   };
+  rig.scale.set(look.lebar, look.tinggi, look.lebar); // sesudah kulit terpasang pada tulang
   gitu.userData.pose();
   return gitu;
 }
@@ -817,10 +944,10 @@ export const POSES = {
 
 // pemeran lain: rangka yang sama dengan Gitu, beda rambut dan pakaian
 export const CAST = {
-  tara: { hairStyle: 'tara', hair: '#4A2C22', lash: true, watch: false, shirt: '#F7C65B', collar: '#D9A53A', shorts: '#4A6FA5', strap: '#C96FB5' },
-  bapak: { hairStyle: 'cepak', cap: '#E8533F', skin: '#E3A06C', kerut: '#A9683C', watch: false, shirt: '#FDF6ED', collar: '#DDD0BD', shorts: '#8F5A2E', strap: '#4DA3D9' },
-  ibu: { hairStyle: 'bob', hair: '#3A2620', lash: true, skin: '#F2B686', watch: false, shirt: '#C96FB5', collar: '#A5508F', shorts: '#5B3A66', strap: '#7CBF5B' },
-  kakak: { hairStyle: 'bob', hair: '#231F24', lash: true, watch: false, shirt: '#4DA3D9', collar: '#3A86B8', shorts: '#FDF6ED', strap: '#E8533F' },
-  penguji: { hairStyle: 'bob', hair: '#231F24', lash: true, kacamata: '#231F24', watch: false, shirt: '#FFFFFF', collar: '#C9D3D2', shorts: '#4A6FA5', long: '#4A6FA5', strap: '#E8533F' },
-  mas: { hairStyle: 'pendek', skin: '#C98A58', shirt: '#7CBF5B', collar: '#5E9C41', shorts: '#4A4750', strap: '#E8533F', watch: false },
+  tara: { tinggi: 0.92, lebar: 0.98, hairStyle: 'ekor', hair: '#231F24', lash: true, shirt: '#2D292E', collar: '#1A1519', jacket: '#F2E1C2', headphone: '#E8533F', gelang: '#E8533F', shorts: '#4A6FA5', strap: '#E8533F' },
+  bapak: { tinggi: 0.97, lebar: 1.24, hairStyle: 'cepak', hair: '#4A4750', peci: '#2D292E', kumis: '#4A4750', skin: '#E3A06C', kerut: '#A9683C', shirt: '#FDF6ED', collar: '#DDD0BD', shorts: '#8F5A2E', strap: '#4DA3D9' },
+  ibu: { tinggi: 0.93, lebar: 1.13, hairStyle: 'keriting', hair: '#3A2620', anting: '#F7C65B', lash: true, skin: '#F2B686', shirt: '#C96FB5', collar: '#A5508F', shorts: '#5B3A66', strap: '#7CBF5B' },
+  kakak: { tinggi: 1.09, lebar: 0.9, hairStyle: 'panjang', hair: '#5A3226', pita: '#F7C65B', lash: true, shirt: '#4DA3D9', collar: '#3A86B8', shorts: '#FDF6ED', strap: '#E8533F' },
+  penguji: { tinggi: 1.0, lebar: 0.92, hairStyle: 'pixie', hair: '#231F24', lanyard: '#E8533F', lash: true, kacamata: '#231F24', shirt: '#FFFFFF', collar: '#C9D3D2', shorts: '#4A6FA5', long: '#4A6FA5', strap: '#E8533F' },
+  mas: { tinggi: 1.11, lebar: 1.14, hairStyle: 'jabrik', handuk: '#FFF6E8', skin: '#C98A58', shirt: '#7CBF5B', collar: '#5E9C41', shorts: '#4A4750', strap: '#E8533F' },
 };

@@ -11,7 +11,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['rapi', 'gitu', 1.7, 'Kok kabinnya *rapi lagi?*|Padahal tadi berantakan!', { tag: 'surprised', baca: 'Kaget', blok: 1 }],
   ['ngebut', 'tara', 0.5, 'Ada yang *ngebut.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['tim', 'gitu', 0.9, 'Itu kerjaan *tim|kebersihan kabin!*', { baca: 'Mulai menjelaskan, kagum', blok: 2 }],
   ['jam', 'gitu', 0.6, 'Begitu penumpang turun,|*jam mulai jalan.*', { baca: 'Tegang' }],
   ['tugas', 'gitu', 0.6, 'Sampah diangkat, sabuk dirapikan,|*toilet dibersihin.*', { baca: 'Berurutan, cepat' }],
@@ -21,8 +21,14 @@ const LINES = [
   ['meja', 'gitu', 0.7, 'Makanya, meja lipatnya|*belum tentu dilap.*', { baca: 'Jijik' }],
   ['bawa', 'gitu', 1.2, 'Sampahku aku|*bawa sendiri!*', { baca: 'Bangga', blok: 4 }],
   ['akhirnya', 'tara', 0.6, '*Akhirnya.*', { baca: 'Datar, lega' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  rapi: [0.52, 3.41], ngebut: [35.40, 36.18], kaget: [4.07, 4.42], kokgitu: [37.8, 39.16], tim: [5.96, 8.30],
+  jam: [9.28, 11.66], tugas: [12.11, 15.55], menit: [16.36, 20.23], tahu: [21.10, 22.28], delapan: [23.09, 24.90],
+  meja: [25.75, 28.22], bawa: [29.06, 30.84], akhirnya: [36.94, 37.60], tawa: [31.27, 31.51], hal: [39.56, 41.12],
+};
 /** Kantong sampah plastik: diikat di atas, menggembung di bawah. Titik nol di ujung ikatan. */
 function kantong(warna = '#4A4750', s = 1) {
   const o = new THREE.Group(), g = new THREE.SphereGeometry(1, 40, 28), p = g.attributes.position;
@@ -60,7 +66,7 @@ const stopwatch = () => { const o = new THREE.Group(); mesh(new THREE.CylinderGe
 function mejaLipat() { const o = new THREE.Group(); box(o, '#3F6FA8', 0, 1.6, -0.7, 3.4, 3.4, 0.5, 0.25); box(o, '#5686BF', 0, 2.55, -0.42, 2.6, 0.9, 0.1, 0.05); box(o, '#2F5686', 0, 0.55, -0.4, 2.7, 0.8, 0.16, 0.06); for (const x of [-1.25, 1.25]) rod(o, '#8A93A3', [x, 1.75, -0.4], [x, 1.42, 1.15], 0.06); const m = new THREE.Group(); m.position.set(0, 1.4, 0.55); m.rotation.x = 0.42; o.add(m); box(m, '#E8ECEF', 0, 0, 0, 3.0, 0.14, 1.75, 0.06); const cincin = mesh(new THREE.TorusGeometry(0.33, 0.035, 8, 40).rotateX(Math.PI / 2).scale(1, 0.3, 1), toon('#B98A5A', 0), m, V(-0.7, 0.08, 0.1)); mesh(new THREE.CircleGeometry(0.16, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#C9A37A' }), m, V(0.2, 0.08, 0.4)); mesh(new THREE.CircleGeometry(0.09, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#C9A37A' }), m, V(0.45, 0.08, 0.2)); for (let i = 0; i < 9; i++) ball(m, '#E0A24E', 0.55 + 0.6 * rand(i), 0.1, -0.5 + 0.9 * rand(i, 2), 0.035 + 0.03 * rand(i, 3), undefined, undefined, 0.002); o.userData = { cincin }; return floating(o); }
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/bersih.wav', cut: CUT,
   beeps: (S, E) => [[0.12, 260, 1.3, 1100], ...every(0.3, 0.13, 8).map((t, i) => [t, 700 + 60 * i, 0.05]), [1.5, 1500, 0.2, 1900], [S.jam + 1.3, 1200, 0.1], ...every(S.jam + 1.5, 0.25, 5).map((t) => [t, 900, 0.03]), [S.tugas + 0.1, 700, 0.09], [S.tugas + 1.1, 850, 0.09], [S.tugas + 2.0, 1000, 0.12], ...every(S.menit + 1.0, 0.12, 12).map((t) => [t, 900, 0.03]), ...every(S.delapan + 0.4, 0.09, 9).map((t, i) => [t, 900 + 50 * i, 0.04]), [E.delapan - 0.3, 1500, 0.25, 700], [S.meja + 1.2, 320, 0.3, 200]],
   build({ S, E, DURATION, actor, add, grab, models, scene }) {
     const TO_STUDIO = S.tim - 0.4, TO_JAM = S.jam - 0.35, TO_TUGAS = S.tugas - 0.35, TO_MENIT = S.menit - 0.35, TO_DELAPAN = S.delapan - 0.35, TO_MEJA = S.meja - 0.35, TO_END = S.bawa - 0.95, SELESAI = 1.45;

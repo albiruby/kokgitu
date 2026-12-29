@@ -1,9 +1,9 @@
 ---
 name: visual-kokgitu
-description: Aturan gambar, gerak, dan fisika untuk semua adegan KOK GITU? Baca sebelum membuat atau mengubah adegan, properti, hewan, atau isi layar di gitu-3d.
+description: Aturan gambar, gerak, dan fisika untuk semua adegan UNPACK Baca sebelum membuat atau mengubah adegan, properti, hewan, atau isi layar di gitu-3d.
 ---
 
-# Aturan visual KOK GITU?
+# Aturan visual UNPACK
 
 Tujuan: gerak dan sentuhan serealistis mungkin, gaya tetap kartun 3D milik kita.
 

@@ -10,11 +10,11 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 
 const LINES = [
   ['uapt', 'tara', 0.35, '', { tag: 'yawn', lama: 1.9, baca: 'Menguap panjang' }],
-  ['ngantuk', 'gitu', 0.25, 'Kamu *ngantuk,* ya?', { baca: 'Perhatian', blok: 1 }],
+  ['ngantuk', 'gitu', 1.97, 'Kamu *ngantuk,* ya?', { baca: 'Perhatian', blok: 1 }],
   ['uapg', 'gitu', 0.3, '', { tag: 'yawn', lama: 1.9, baca: 'Menguap lebih heboh' }],
   ['ikut', 'gitu', 0.3, 'Lho, kok aku *ikutan nguap?*', { baca: 'Bingung' }],
   ['tular', 'tara', 0.5, 'Kamu *ketularan.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['nular', 'gitu', 0.9, 'Nguap memang *bisa nular.*', { baca: 'Mulai menjelaskan', blok: 2 }],
   ['orang', 'gitu', 0.5, 'Di satu penelitian, *328 orang*|nonton video orang nguap.', { say: 'Di satu penelitian, tiga ratus dua puluh delapan orang nonton video orang nguap.', baca: 'Angka dibaca jelas' }],
   ['dua', 'gitu', 0.7, 'Sekitar *dua pertiganya*|ikut nguap!', { tag: 'surprised', baca: 'Takjub' }],
@@ -24,8 +24,15 @@ const LINES = [
   ['anjing', 'gitu', 0.5, 'Anjing juga bisa *ketularan*|nguap dari *manusia!*', { baca: 'Gemas' }],
   ['kamu', 'gitu', 2.6, 'Kamu yang nonton,|*ikut nguap* nggak?', { baca: 'Ke penonton, jail', blok: 4 }],
   ['pura', 'tara', 0.6, 'Tadi aku cuma *pura-pura.*', { baca: 'Sangat datar' }],
-  ['tawa', 'gitu', 0.9, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.9, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  uapt: [35.17, 35.35], ngantuk: [0.00, 0.88], uapg: [1.49, 3.48], ikut: [3.93, 5.69], tular: [35.62, 38.49],
+  kaget: [6.06, 6.29], kokgitu: [40.75, 42.11], nular: [7.84, 9.08], orang: [9.81, 13.70], dua: [14.13, 16.73],
+  pasti: [17.53, 19.31], empati: [19.85, 22.89], tahu: [23.57, 24.79], anjing: [25.50, 27.55], kamu: [28.00, 30.86],
+  pura: [39.25, 40.55], tawa: [31.35, 31.90], hal: [42.51, 44.07],
+};
 const lubang = (p, w, h, r) => { p.moveTo(-w + r, -h); p.lineTo(w - r, -h); p.quadraticCurveTo(w, -h, w, -h + r); p.lineTo(w, h - r); p.quadraticCurveTo(w, h, w - r, h); p.lineTo(-w + r, h); p.quadraticCurveTo(-w, h, -w, h - r); p.lineTo(-w, -h + r); p.quadraticCurveTo(-w, -h, -w + r, -h); };
 /** Ruang nonton: layarnya lubang di dinding dengan orang sungguhan di belakangnya. */
 function buildNonton() {
@@ -41,7 +48,7 @@ const lelah = (y = 0) => ({ hands: { left: [1.35 + y * 0.2, 2.7 + y * 2.7, 0.3],
 const NGUAP = { hands: { left: [1.05, 2.45, 0.1], right: [-0.62, 4.05, 1.2] }, poles: { left: [1, 0, -0.6], right: [-1, -0.7, 0] }, head: [-0.26, 0, -0.04], lean: -0.05 };
 const desah = (at) => [[at + 0.25, 500, 0.9, 900], [at + 1.1, 900, 0.7, 350]];
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/menguap.wav', cut: CUT,
   beeps: (S, E) => [...desah(S.uapt), ...desah(S.uapg), ...desah(E.orang - 1.5), ...desah(S.dua + 0.6), ...desah(S.anjing + 0.4), ...desah(E.anjing + 0.35), [S.dua + 0.5, 1320, 0.08], [S.dua + 1.0, 1560, 0.08], [S.pasti + 1.2, 360, 0.12], [S.pura + 0.5, 300, 0.1]],
   build({ S, E, DURATION, models, actor, add, muka, press }) {
     const TO_STUDIO = S.nular - 0.4, TO_DERET = S.dua - 0.25, TO_TIMBANG = S.pasti - 0.35, TO_ANJING = S.anjing - 0.35, TO_END = S.kamu - 0.8, TV = E.orang - 1.7, YA = S.dua + 0.55, YB = S.dua + 1.0, UT = S.anjing + 0.35, UA = E.anjing + 0.25;

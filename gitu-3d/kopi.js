@@ -12,7 +12,7 @@ const LINES = [
   ['siapa', 'gitu', 1.35, 'Ih, siapa sih yang minum kopi|*berisik banget?*', { baca: 'Terganggu', blok: 1 }],
   ['kerja', 'tara', 0.5, 'Itu *lagi kerja.*', { baca: 'Datar' }],
   ['hah', 'gitu', 0.4, 'Hah? *Nyeruput kopi*|itu kerjaan?', { tag: 'surprised', baca: 'Nggak percaya' }],
-  ['kaget', 'gitu', 0.3, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.3, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['nama', 'gitu', 0.9, 'Salah satunya namanya|*Q Grader.*', { baca: '"Kyu greder"', blok: 2 }],
   ['tugas', 'gitu', 0.4, 'Tugasnya, menilai *kualitas kopi.*', { baca: 'Jelas' }],
   ['cium', 'gitu', 0.5, 'Pertama, *dicium.*', { baca: 'Tenang' }],
@@ -28,8 +28,16 @@ const LINES = [
   ['bisa', 'gitu', 1.1, 'Sini, *aku juga bisa!*', { baca: 'Sok jago', blok: 4 }],
   ['tanah', 'gitu', 1.7, 'Hmm... rasanya kayak *tanah.*', { tag: 'confused', baca: 'Bingung' }],
   ['cuci', 'tara', 0.6, 'Itu air bekas *cuci sendok.*', { baca: 'Datar' }],
-  ['tawa', 'gitu', 0.9, '', { tag: 'laugh', baca: 'Tawa pasrah' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.9, '', { tag: 'laugh', baca: 'Tawa pasrah' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  siapa: [0.00, 2.55], kerja: [51.81, 52.98], hah: [3.05, 5.55], kaget: [5.96, 6.16], kokgitu: [55.33, 56.69],
+  nama: [7.52, 9.66], tugas: [10.09, 11.87], cium: [12.54, 13.90], seruput: [14.76, 15.95], sengaja: [16.52, 17.99],
+  nyebar: [18.43, 21.21], rasa: [21.79, 24.70], tahu: [25.28, 25.90], buang: [26.77, 29.06], kafein: [29.96, 31.41],
+  kursus: [32.18, 33.43], ujian: [34.14, 36.62], bisa: [37.30, 38.47], tanah: [46.39, 47.58], cuci: [53.67, 55.13],
+  tawa: [48.35, 48.70], hal: [57.09, 58.65],
+};
 const KOPI = '#5B3420';
 function sendok(s = 1) { // gagang dari 0 ke +x, cekungan di ujung; 1 = ukuran asli
   const o = new THREE.Group(), pts = []; for (let i = 0; i <= 8; i++) { const a = i / 8 * Math.PI / 2; pts.push([0.2 * Math.sin(a), -0.13 * Math.cos(a)]); }
@@ -59,6 +67,7 @@ const srup = (at) => [at, 900, 0.62, 3400], sluk = [0.25, 3.5, 4.7]; // detik se
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
   lines: LINES,
+  vo: 'audio/kopi.wav', cut: CUT,
   beeps: (S, E) => [...[sluk[0], S.kerja - 0.1, E.seruput + 0.15, S.sengaja + 0.9, E.bisa + 0.65].map(srup), [E.buang - 0.6, 2600, 0.35, 900], ...every(S.kursus + 0.3, 0.2, 6).map((t) => [t, 700, 0.04]), ...every(S.ujian + 0.35, 0.17, 9).map((t) => [t, 210, 0.07]), [S.cuci + 0.4, 330, 0.08]],
   build({ S, E, DURATION, actor, add, muka, grab, press }) {
     const TO_STUDIO = S.nama - 0.4, TO_KEPALA = S.sengaja - 0.35, TO_MEJA = S.buang - 0.35, TO_PAPAN = S.kursus - 0.3, TO_END = S.bisa - 0.8;

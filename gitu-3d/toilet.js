@@ -11,7 +11,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['dadah', 'gitu', 0.9, 'Dadah! Eh, airnya|*pergi ke mana?*', { baca: 'Ceria, lalu mendadak penasaran', blok: 1 }],
   ['bawah', 'tara', 0.5, 'Ke *bawah kamu.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['septik', 'gitu', 0.9, 'Di banyak rumah, airnya|masuk ke *tangki septik.*', { baca: 'Mulai menjelaskan', blok: 2 }],
   ['endap', 'gitu', 0.6, 'Yang berat *tenggelam,*|yang ringan *mengapung.*', { baca: 'Jelas, pelan' }],
   ['urai', 'gitu', 0.6, 'Bakteri ngurai kotorannya,|airnya *meresap ke tanah.*', { baca: 'Kagum' }],
@@ -21,8 +21,14 @@ const LINES = [
   ['olah', 'gitu', 0.6, 'Disaring, diendapkan,|*dimakan bakteri,* baru dilepas.', { baca: 'Berurutan, tiap tahap jelas' }],
   ['makan', 'gitu', 1.2, 'Bakterinya *makan|tiap hari?*', { baca: 'Penasaran polos', blok: 4 }],
   ['kamu', 'tara', 0.7, 'Iya. *Dari kamu.*', { baca: 'Datar' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  dadah: [0.00, 2.80], bawah: [34.88, 35.73], kaget: [3.46, 3.65], kokgitu: [38.22, 39.58], septik: [5.67, 7.91],
+  endap: [8.27, 10.34], urai: [11.19, 14.02], sedot: [14.86, 17.47], tahu: [18.32, 19.32], kota: [20.80, 23.34],
+  olah: [24.19, 28.61], makan: [29.44, 31.03], kamu: [36.27, 38.02], tawa: [31.39, 32.08], hal: [39.98, 41.54],
+};
 const AIR = '#8CCBEC', LUMPUR = '#8A6A45';
 /** Kloset duduk: mangkuk menyatu dengan kaki, tangki di belakang. Tinggi dudukan 1,9. */
 function kloset() {
@@ -49,7 +55,7 @@ function kantorOlah() { const o = new THREE.Group(); box(o, '#D9E4E8', 0, 0.9, -
 function empatBak() { const o = new THREE.Group(), warna = ['#A88D5C', '#A9A67C', '#8FBF9A', '#7CD0F2'], bak = ['SARING', 'ENDAP', 'BAKTERI', 'LEPAS'].map((n, i) => { const g = new THREE.Group(); g.position.x = -3.15 + i * 2.1; o.add(g); box(g, '#A9A3B5', 0, 0.75, -0.5, 1.75, 1.5, 0.1, 0.03); for (const q of [-1, 1]) box(g, '#A9A3B5', q * 0.85, 0.75, 0, 0.1, 1.5, 1.05, 0.03); box(g, '#A9A3B5', 0, 0.05, 0, 1.75, 0.12, 1.05, 0.03); box(g, warna[i], 0, 0.65, -0.05, 1.58, 1.1, 0.8, 0.03, 0); const l = label(g, n, 1.7, [ORANGE, '#8F5A2E', GREEN, '#4DA3D9'][i], '#FFFFFF', 0.5); l.position.set(0, -0.42, 0.45); if (i > 0) rod(g, '#E4ECEC', [-1.25, 0.95, 0], [-0.85, 0.95, 0], 0.11); return g; }); for (let i = 0; i < 6; i++) rod(bak[0], '#4A4750', [-0.55 + i * 0.22, 0.12, 0.42], [-0.55 + i * 0.22, 1.35, 0.42], 0.035, 0.035, 0.002); const lumpur = Array.from({ length: 6 }, (_, i) => ball(bak[1], LUMPUR, -0.55 + i * 0.22, 0.3, 0.42, 0.11)), bk = ['#7CBF5B', '#F7C65B', '#C96FB5'].map((c, i) => { const b = bakteri(c); bak[2].add(b); b.scale.setScalar(0.95); b.userData.i = i; return b; }), ikan = new THREE.Group(); bak[3].add(ikan); ball(ikan, ORANGE, 0, 0, 0, 0.3, 0.18, 0.12); const e = new THREE.Shape(); e.moveTo(0, 0); e.lineTo(0.26, 0.17); e.lineTo(0.26, -0.17); e.closePath(); mesh(new THREE.ExtrudeGeometry(e, { depth: 0.05, bevelEnabled: false }), toon(ORANGE), ikan, V(0.22, 0, -0.02)); ball(ikan, INK, -0.15, 0.04, 0.11, 0.035, undefined, 0.02, 0); o.userData = { bak, lumpur, bk, ikan }; return floating(o); }
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/toilet.wav', cut: CUT,
   beeps: (S, E) => [[0.2, 1200, 0.05], [0.32, 700, 1.3, 180], [S.septik + 1.2, 500, 0.6, 200], ...every(S.endap + 0.5, 0.2, 6).map((t, i) => [t, i % 2 ? 700 : 240, 0.07]), ...every(S.urai + 0.4, 0.22, 7).map((t) => [t, 330, 0.05, 220]), ...every(S.urai + 2.0, 0.25, 4).map((t) => [t, 1200, 0.05, 800]), [S.sedot + 0.6, 160, 1.2, 420], [S.kota + 0.6, 600, 1.0, 240], ...every(S.olah + 0.15, 0.62, 4).map((t, i) => [t, 520 + 160 * i, 0.12]), [E.kamu + 0.15, 330, 0.12, 220]],
   build({ S, E, DURATION, actor, add, press }) {
     const TO_STUDIO = S.septik - 0.4, TO_SEDOT = S.sedot - 0.35, TO_KOTA = S.kota - 0.35, TO_END = S.makan - 0.95;

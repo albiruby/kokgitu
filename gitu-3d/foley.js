@@ -10,7 +10,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['keren', 'gitu', 1.0, 'Wih, suara langkahnya|*keren banget!*', { tag: 'excited', baca: 'Kagum', blok: 1 }],
   ['bukan', 'tara', 0.5, 'Itu bukan *suara kakinya.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['foley', 'gitu', 0.9, 'Ada kerjaan namanya|*Foley artist.*', { say: 'Ada kerjaan namanya Foley artist.', baca: 'Jelas; "Foley" dibaca "foli"', blok: 2 }],
   ['nonton', 'gitu', 0.4, 'Mereka nonton filmnya,|terus *bikin ulang* suaranya.', { baca: 'Menjelaskan' }],
   ['kuda', 'gitu', 0.6, 'Suara kuda?|Bisa pakai *batok kelapa!*', { tag: 'excited', baca: 'Seru' }],
@@ -20,8 +20,14 @@ const LINES = [
   ['asli', 'gitu', 0.5, 'Jadi, suara yang kamu kira asli|*bisa aja* dibikin belakangan.', { baca: 'Pelan, membuat penasaran' }],
   ['langkah', 'gitu', 2.6, 'Lho? Kok langkahku|*bunyi kuda?*', { tag: 'surprised', baca: 'Bingung', blok: 4 }],
   ['biar', 'tara', 0.5, '*Biar keren.*', { baca: 'Datar, puas' }],
-  ['tawa', 'gitu', 0.5, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.5, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  keren: [0.00, 2.00], bukan: [30.33, 32.63], kaget: [2.29, 2.60], kokgitu: [34.27, 35.63], foley: [4.23, 6.49],
+  nonton: [6.87, 9.52], kuda: [9.52, 12.02], salju: [12.51, 15.30], tahu: [15.94, 16.51], jack: [17.01, 20.10],
+  asli: [20.91, 24.69], langkah: [25.09, 27.23], biar: [33.21, 34.07], tawa: [27.56, 27.74], hal: [36.03, 37.59],
+};
 
 /** Papan di balik layar film; hanya kartu nama Jack Foley yang ditulis di sini, sisanya adegan 3D dari film.js. */
 function kartu(c, w, h) {
@@ -51,7 +57,7 @@ function batok() { const s = new THREE.Group(), pts = []; for (let i = 0; i <= 1
 const CLOP = 0.42; // jarak antarketukan batok
 const clops = (from, n) => Array.from({ length: n * 2 }, (_, i) => [from + Math.floor(i / 2) * CLOP + (i % 2) * 0.13, i % 2 ? 620 : 820, 0.045]);
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/foley.wav', cut: CUT,
   beeps: (S, E) => [...every(0.12, 0.45, 9).map((t) => [t, 190, 0.07]), ...clops(S.kuda + 1.15, 6), ...every(S.salju + 1.2, 0.5, 5).flatMap((t) => [[t, 2600, 0.02], [t + 0.035, 3100, 0.02], [t + 0.07, 2300, 0.025]]), ...clops(E.asli + 0.95, 6), ...clops(S.biar + 0.1, 3)],
   build({ S, E, DURATION, renderer, actor, add, palm, press }) {
     const TO_STUDIO = S.foley - 0.4, TO_END = E.asli + 0.65, KUDA = S.kuda + 1.15, SALJU = S.salju + 1.2, JALAN = TO_END + 0.2;

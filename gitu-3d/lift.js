@@ -10,7 +10,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['duluan', 'gitu', 1.1, 'Aku mencet duluan,|kok *lewat aja?!*', { baca: 'Kesal, nggak terima', blok: 1 }],
   ['naik', 'tara', 0.5, 'Dia *lagi naik.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['urut', 'gitu', 0.9, 'Lift itu nggak ngelayanin|siapa yang *mencet duluan.*', { baca: 'Mulai menjelaskan', blok: 2 }],
   ['arah', 'gitu', 0.6, 'Biasanya dia beresin|*satu arah dulu.*', { baca: 'Jelas, pelan' }],
   ['angkut', 'gitu', 0.6, 'Sambil naik, dia ambil|yang *sama-sama mau naik.*', { baca: 'Menjelaskan' }],
@@ -21,8 +21,15 @@ const LINES = [
   ['satu', 'gitu', 0.6, 'Yang tujuannya mirip|dikumpulin di *satu lift.*', { baca: 'Kagum' }],
   ['sepuluh', 'gitu', 1.2, 'Kalau aku pencet|*sepuluh kali?*', { baca: 'Penasaran, sambil mencet terus', blok: 4 }],
   ['sama', 'tara', 0.7, '*Sama aja.*', { baca: 'Datar' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  duluan: [0.00, 2.67], naik: [34.51, 35.53], kaget: [3.16, 3.37], kokgitu: [38.16, 39.52], urut: [4.40, 8.11],
+  arah: [8.50, 10.46], angkut: [11.02, 13.23], balik: [13.45, 16.13], bolak: [16.64, 19.74], tahu: [20.40, 21.40],
+  pilih: [22.10, 26.25], satu: [26.91, 29.13], sepuluh: [29.75, 30.92], sama: [35.62, 37.95], tawa: [31.60, 31.92],
+  hal: [39.92, 41.48],
+};
 const TOMBOL = [-0.95, 4.35, -3.55];
 /** Lobi lift: pintu geser dua daun, layar lantai, tombol panggil. */
 function buildLobi() {
@@ -43,7 +50,7 @@ function maket() {
 const layarPilih = () => floating(board(new THREE.Group(), 3.0, 4.0, 760, (c, w, h, { k = 0 }) => { c.fillStyle = '#16302E'; c.fillRect(0, 0, w, h); text(c, 'MAU KE LANTAI?', w / 2, 90, 74, '#7FE0C8'); [7, 8, 9, 4, 5, 6, 1, 2, 3].forEach((n, i) => { const x = 60 + (i % 3) * 220, y = 180 + Math.floor(i / 3) * 190; c.fillStyle = k && n === 8 ? ORANGE : '#2B4B48'; c.beginPath(); c.roundRect(x, y, 200, 165, 26); c.fill(); text(c, String(n), x + 100, y + 88, 110, '#FFFFFF'); }); if (k) { c.fillStyle = GREEN; c.beginPath(); c.roundRect(60, 790, w - 120, 170, 30); c.fill(); text(c, 'NAIK LIFT B', w / 2, 878, 92, '#FFFFFF'); } else text(c, 'pilih dulu', w / 2, 878, 70, '#7FE0C8'); }, { frame: '#4A4750' }));
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/lift.wav', cut: CUT,
   beeps: (S, E) => [[0.45, 900, 0.07], ...every(0.75, 0.3, 4).map((t, i) => [t, 420 + 40 * i, 0.06]), [S.angkut + 1.0, 1200, 0.12], [E.angkut + 0.1, 1200, 0.12], [S.balik + 1.6, 1000, 0.12], ...every(S.bolak + 0.4, 0.42, 6).map((t, i) => [t, i % 2 ? 300 : 520, 0.1]), [S.pilih + 1.6, 900, 0.07], [S.pilih + 1.75, 1400, 0.12], [E.satu - 0.2, 1200, 0.14], ...every(S.sepuluh - 0.35, 0.21, 10).map((t) => [t, 900, 0.05])],
   build({ S, E, DURATION, actor, add, models, press }) {
     const TO_STUDIO = S.urut - 0.4, TO_PILIH = S.pilih - 0.35, TO_END = S.sepuluh - 0.95, KLIK = 0.45, KLIKS = every(S.sepuluh - 0.35, 0.21, 10);

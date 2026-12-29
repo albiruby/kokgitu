@@ -109,7 +109,7 @@ export async function direct({ lines, vo = null, cut = {}, beeps = () => [], bui
       if (t >= S[key] && t < end && key !== 'hal' && key !== 'kokgitu') card(rows, 330, 0.85 + 0.15 * pop(S[key], t, 0.2), 50);
     });
     const studio = scenes[1].from;
-    if (t >= S.kokgitu - 0.03 && t < studio + 0.02) stamp('KOK GITU?', W / 2, 1400, 170, pop(S.kokgitu - 0.03, t, 0.32), ORANGE);
+    if (t >= S.kokgitu - 0.03 && t < studio + 0.02) stamp('BONGKAR DULU!', W / 2, 1400, 170, pop(S.kokgitu - 0.03, t, 0.32), ORANGE);
     capLines(t, S.hal, W / 2, 440, 345);
     for (const s of scenes.slice(1)) if (s.wipe !== false) wipe(s.from, t);
   }

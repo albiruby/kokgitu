@@ -15,8 +15,8 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['eh', 'gitu', 0.75, 'Eh? Kamu *berhenti scroll?*', { tag: 'surprised', baca: 'Ke penonton, curiga sambil ngintip', blok: 1 }],
   ['pencet', 'tara', 0.5, 'Kepencet, *kali.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
-  ['kenal', 'gitu', 0.9, 'Kenalin, *aku Gitu!*', { tag: 'excited', baca: 'Ceria, bangga', blok: 2 }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kenal', 'gitu', 0.9, 'Kenalin, *aku Max!*', { tag: 'excited', baca: 'Ceria, bangga', blok: 2 }],
   ['tanya', 'gitu', 0.95, 'Aku gampang *penasaran.*', { baca: 'Santai, ngaku' }],
   ['panik', 'gitu', 1.0, 'Gampang *panik* juga!', { baca: 'Panik beneran' }],
   ['biasa', 'gitu', 0.6, 'Soalnya, hal biasa itu *aneh!*', { baca: 'Semangat, kayak buka rahasia' }],
@@ -24,14 +24,21 @@ const LINES = [
   ['nular', 'gitu', 0.4, 'Kok nguap *bisa nular?*', { baca: 'Heran, cepat' }],
   ['terbang', 'gitu', 0.4, 'Andai *gravitasi hilang?*', { baca: 'Berkhayal' }],
   ['cium', 'gitu', 0.4, 'Ada yang kerjanya|*nyium ketiak?!*', { tag: 'surprised', baca: 'Nggak percaya' }],
-  ['tara', 'gitu', 0.75, 'Ini *Tara,* temanku.', { baca: 'Bangga ngenalin', blok: 4 }],
+  ['tara', 'gitu', 0.75, 'Ini *Nova,* temanku.', { baca: 'Bangga ngenalin', blok: 4 }],
   ['heran', 'gitu', 0.85, 'Dia *nggak pernah heran.*', { baca: 'Setengah berbisik' }],
-  ['emang', 'tara', 0.5, 'Ya *emang gitu.*', { baca: 'Frasa khas Tara, sangat datar' }],
-  ['geng', 'gitu', 0.75, 'Suka mikir *"kok gitu?"* juga?|Berarti kita *satu geng!*', { baca: 'Hangat, ngajak' }],
+  ['emang', 'tara', 0.5, '*Biasa aja.*', { baca: 'Frasa khas Tara, sangat datar' }],
+  ['geng', 'gitu', 0.75, 'Suka pengen *bongkar hal sepele* juga?|Berarti kita *satu geng!*', { baca: 'Hangat, ngajak' }],
   ['ikut', 'gitu', 0.5, 'Ikutin, ya!|Kita *cari tahu bareng.*', { tag: 'excited', baca: 'Semangat' }],
   ['henti', 'tara', 0.5, 'Dia nggak bakal *berhenti nanya.*', { baca: 'Datar, pasrah' }],
-  ['tawa', 'gitu', 0.6, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.6, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  eh: [0.00, 1.54], pencet: [35.81, 36.93], kaget: [1.80, 2.06], kokgitu: [41.38, 42.74], kenal: [47.02, 48.62],
+  tanya: [8.00, 9.20], panik: [9.62, 10.52], biasa: [11.04, 12.84], angin: [13.58, 14.99], nular: [15.62, 17.09],
+  terbang: [17.50, 18.64], cium: [19.22, 21.11], tara: [49.02, 50.78], heran: [23.89, 25.01], emang: [43.14, 44.14],
+  geng: [51.18, 54.45], ikut: [29.54, 31.26], henti: [39.85, 41.18], tawa: [31.58, 32.05], hal: [44.54, 46.1],
+};
 
 const R = 0.8; // jari-jari lensa
 /** Kaca pembesar bergagang tegak; lensa berpusat di titik nol. Isi lensa dibesarkan di `lensa()`. */
@@ -59,6 +66,7 @@ const KENA = Math.sqrt(2 * 11 / 42);
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
   lines: LINES,
+  vo: 'audio/teaser.wav', cut: CUT,
   beeps: (S, E) => [[0.12, 700, 0.12, 1100], [S.eh + 1.1, 1320, 0.07], ...[0, 1, 2, 3].flatMap((i) => [[S.kenal + 0.12 + i * 0.16 + KENA, 150 - i * 6, 0.1], [S.kenal + 0.12 + i * 0.16 + KENA, 420 + 90 * i, 0.07]]),
     ...[0, 1, 2, 3, 4].map((i) => [S.tanya + 0.15 + i * 0.2, 780 + 130 * i, 0.07]), [E.tanya + 0.62, 170, 0.12], [E.tanya + 0.63, 900, 0.12, 500], ...[0, 1, 2, 3].map((i) => [E.tanya + 0.95 + 0.06 * i, 220 - 12 * i, 0.06]),
     ...['angin', 'nular', 'terbang', 'cium'].map((k) => [S[k] - 0.16, 500, 0.13, 1500]), [S.terbang + 0.2, 300, 1.1, 900], [S.nular + 0.3, 500, 0.9, 900],
@@ -67,7 +75,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
     const TO_GITU = S.kenal - 0.4, POTONG = ['angin', 'nular', 'terbang', 'cium'].map((k) => S[k] - 0.1), TO_TARA = S.tara - 0.45, TO_GENG = S.geng - 0.3, BLOK = S.kenal + 0.12, LEPAS = E.tanya + 0.3, BONK = E.tanya + 0.62, TARA = S.tara + 0.35;
     const warung = add(buildWarung()), studio = add(buildPanggung('#F79A4B')), kaca = add(kacaTangan()), undak = new THREE.Group(), tanda = [ORANGE, TEAL, '#FFFFFF', '#F7C65B', '#FFFFFF'].map((c) => add(tandaTanya(c)));
     box(undak, '#FFF1DC', 0, 1.25, -3.6, 15, 2.5, 3.2, 0.12); box(undak, TEAL, 0, 2.58, -3.6, 15.2, 0.18, 3.4, 0.08); studio.add(undak); 
-    const W4 = [ORANGE, TEAL, RED, '#F0A81E'], T4 = ['#C96FB5', '#4A6FA5', '#F0A81E', '#3E9B4F'], besar = [...'GITU'].map((h, i) => add(balok(h, W4[i], 1.72))), kecil = [...'GITU'].map((h, i) => add(balok(h, W4[i], 0.86))), nama = [...'TARA'].map((h, i) => add(balok(h, T4[i], 0.86)));
+    const W4 = [ORANGE, TEAL, RED, '#F0A81E'], T4 = ['#C96FB5', '#4A6FA5', '#F0A81E', '#3E9B4F'], besar = [...'MAX'].map((h, i) => add(balok(h, W4[i], 1.72))), kecil = [...'MAX'].map((h, i) => add(balok(h, W4[i], 0.86))), nama = [...'NOVA'].map((h, i) => add(balok(h, T4[i], 0.86)));
     const benda = [kaca, ...tanda, ...besar, ...kecil, ...nama], hide = () => { benda.forEach((o) => { o.visible = false; }); undak.visible = false; };
     const TITIK = [[-2.9, 6.6, 0.3], [2.9, 7.0, 0.3], [-1.85, 8.9, 0], [0.05, 10.1, 0.4], [2.0, 9.2, 0]]; // tempat tanda tanya melayang; yang keempat tepat di atas kepala
     const S_KAGET = S.kaget, lensa = (jam) => { // isi lensa = gambar di belakangnya, diperbesar
@@ -103,7 +111,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
       scenes: [
         { from: 0, set: warung, bg: SKY, cast: intro, update: hide, after() { grab('gitu', 'R', kaca, 'kaca_pembesar', 'wrap_grip'); } },
         { from: TO_GITU, set: studio, bg: ORG, cast: { gitu: kenal }, update(t) {
-          hide(); deret(besar, BLOK, -2.88, 3.0, 1.92, t, 0.16);
+          hide(); deret(besar, BLOK, -1.92, 3.0, 1.92, t, 0.16);
           tanda.forEach((o, i) => { const [x, y, z] = TITIK[i], s = pop(S.tanya + 0.15 + i * 0.2, t), u = t - LEPAS - (i === 3 ? 0 : 0.08 + 0.05 * i); if (t < S.tanya) return; place(o, 0.78 * s); let py = y + 0.16 * Math.sin(t * 2.3 + i * 1.7), px = x, rz = 0.14 * Math.sin(t * 1.9 + i * 2.1);
             const y0 = y + 0.16 * Math.sin((t - Math.max(0, u)) * 2.3 + i * 1.7), LANTAI = 0.8;
             if (u > 0 && i !== 3) { py = LANTAI + jatuh(y0 - LANTAI, u, 0.3); px = x + Math.sign(x) * 0.55 * Math.min(1, u); rz = -Math.sign(x) * 1.45 * smooth(0.45, 1.05, u); py = mix(py, 0.2, smooth(0.6, 1.05, u)); }
@@ -111,7 +119,7 @@ export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
             o.position.set(px, py, z + (u > 0 ? 0.6 * Math.min(1, u) : 0)); o.rotation.set(0, 0, rz); });
         }, mulut: (n, t) => (t > BONK && t < S.panik ? 'panic' : t >= S.panik && t < E.panik + 0.2 ? ['panic', 'o'][Math.floor(t * 8) % 2] : undefined), after(t) { lambai('gitu', 'L', S.kenal - 0.05, E.kenal + 0.25, t); const u = t - BONK; if (u > 0) { const k = 0.1 * Math.exp(-7 * u) * Math.cos(20 * u); models.gitu.scale.set(1 + 0.5 * k, 1 - k, 1 + 0.5 * k); } } },
         ...film.map((f, i) => ({ from: POTONG[i], wipe: false, cast: {}, film: f })),
-        { from: TO_TARA, set: studio, bg: ORG, cast: berdua, update(t) { hide(); deret(kecil, -9, -3.36, 2.4, 0.91, t, 0); deret(nama, TARA, 0.63, 2.4, 0.91, t, 0.13); } },
+        { from: TO_TARA, set: studio, bg: ORG, cast: berdua, update(t) { hide(); deret(kecil, -9, -2.9, 2.4, 0.91, t, 0); deret(nama, TARA, 0.63, 2.4, 0.91, t, 0.13); } },
         { from: TO_GENG, set: studio, bg: ORG, cast: geng, update() { hide(); undak.visible = true; }, after(t) { for (const n of ['bapak', 'ibu', 'mas', 'kakak']) { models[n].position.y += 2.67; models[n].updateMatrixWorld(true); } lambai('gitu', 'L', S.ikut + 0.3, S.henti + 0.7, t); lambai('bapak', 'R', S.ikut, S.henti, t); lambai('ibu', 'R', S.ikut + 0.13, S.henti, t); lambai('mas', 'L', S.ikut + 0.26, S.henti, t); lambai('kakak', 'L', S.ikut + 0.39, S.henti, t); } },
       ],
       shots: [['potong', 0], [0, -1.05, 5.5, 4.6], [0.55, -1.0, 5.5, 5.0], [S.eh + 0.45, -0.55, 5.9, 8.8], [E.eh, -0.35, 5.9, 9.4], [S.pencet + 0.1, 0.5, 5.8, 12], [E.pencet, 0.5, 5.8, 11.6], [S.kaget + 0.35, -0.55, 5.9, 8.8], [TO_GITU, -0.55, 6.0, 8.0],

@@ -12,7 +12,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['andai', 'gitu', 1.7, 'Andai Bumi juga berhenti|sebentar aja. *Sedetik!*', { baca: 'Sempoyongan, habis muter-muter', blok: 1 }],
   ['terbang', 'tara', 0.5, 'Kamu bakal *terlempar.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['diam', 'gitu', 0.9, 'Sekarang pun, sebenarnya|kita *nggak diam.*', { baca: 'Mulai menjelaskan', blok: 2 }],
   ['cepat', 'gitu', 0.5, 'Di Indonesia, tanah ikut berputar|hampir *1.700 km per jam!*', { say: 'Di Indonesia, tanah ikut berputar hampir seribu tujuh ratus kilometer per jam!', tag: 'surprised', baca: 'Angka dibaca jelas' }],
   ['bareng', 'gitu', 1.0, 'Nggak kerasa, karena kita|ikut bergerak *bareng Bumi.*', { baca: 'Menenangkan' }],
@@ -25,8 +25,15 @@ const LINES = [
   ['mili', 'gitu', 0.5, 'Tiap seratus tahun, sehari jadi|lebih lama sekitar *2 milidetik.*', { say: 'Tiap seratus tahun, sehari jadi lebih lama sekitar dua milidetik.', baca: 'Angka dibaca jelas' }],
   ['tidur', 'gitu', 1.0, 'Berarti aku bisa *tidur*|lebih lama dua milidetik!', { baca: 'Girang', blok: 4 }],
   ['tunggu', 'tara', 0.6, 'Tunggu *seratus tahun* dulu.', { baca: 'Sangat datar' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  andai: [0.00, 3.24], terbang: [49.20, 50.54], kaget: [3.85, 4.08], kokgitu: [52.6, 53.96], diam: [6.03, 8.80],
+  cepat: [9.82, 15.19], bareng: [15.95, 18.72], bus: [19.29, 20.87], rem: [21.62, 23.47], laju: [23.73, 27.68],
+  udara: [28.31, 29.99], tahu: [31.34, 32.40], lambat: [33.37, 35.17], mili: [36.41, 40.69], tidur: [41.86, 44.89],
+  tunggu: [51.31, 52.40], tawa: [44.97, 45.59], hal: [54.36, 55.92],
+};
 const RB = 2.05, GX = 0, GY = 7.75;
 function rumah(c) { const o = new THREE.Group(); box(o, '#FFF6E2', 0, 0.2, 0, 0.5, 0.42, 0.46, 0.03, 0.003); const r = mesh(new THREE.ConeGeometry(0.46, 0.34, 4).rotateY(Math.PI / 4), toon(c, 0.003), o, V(0, 0.57)); r.scale.z = 0.95; box(o, '#8F5A2E', 0, 0.12, 0.24, 0.13, 0.25, 0.03, 0.01, 0.0015); box(o, '#BDE7F0', 0.16, 0.24, 0.24, 0.1, 0.1, 0.03, 0.01, 0.0015); return o; }
 function pohon() { const o = new THREE.Group(); rod(o, '#8F5A2E', [0, -0.05, 0], [0, 0.36, 0], 0.05, 0.04, 0.003); for (const [x, y, r] of [[0, 0.58, 0.25], [-0.16, 0.44, 0.17], [0.16, 0.44, 0.17]]) ball(o, '#4E9A57', x, y, 0, r, undefined, undefined, 0.003); return o; }
@@ -60,7 +67,7 @@ function buildBus() { // bagian dalam bus dilihat dari samping, melaju ke kanan
 const jam = () => floating(board(new THREE.Group(), 7.6, 4.3, 1520, (c, w, h, { k = 0 }) => { c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, w, h); text(c, 'PANJANG SATU HARI', w / 2, 110, 84, INK); [['Sekarang', 1, '', TEAL, 330], ['100 tahun lagi', 1, '+ 0,002 detik', ORANGE, 590]].forEach(([n, v, x, col, y], i) => { text(c, n, 80, y - 70, 66, INK, 'left'); const L = (i ? k : 1) * 860; c.fillStyle = '#E4E9E8'; c.beginPath(); c.roundRect(80, y - 20, 1360, 96, 24); c.fill(); if (L > 40) { c.fillStyle = col; c.beginPath(); c.roundRect(80, y - 20, L, 96, 24); c.fill(); text(c, '1 hari', 80 + L / 2, y + 30, 64, '#FFFFFF'); } if (i && k > 0.98) { c.fillStyle = RED; c.fillRect(946, y - 34, 10, 124); text(c, x, 975, y + 30, 58, RED, 'left'); } }); }));
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/bumi.wav', cut: CUT,
   beeps: (S, E) => [...every(0.05, 0.28, 5).map((t, i) => [t, 420 + 40 * i, 0.2, 700 + 40 * i]), [S.cepat + 0.4, 180, 1.3, 520], ...every(S.bus - 0.2, 0.33, 5).map((t) => [t, 95, 0.1]), [E.rem + 0.15, 2100, 0.75, 1500], [E.rem + 0.75, 120, 0.2], [S.laju + 0.2, 1500, 0.3, 500], [S.laju + 0.35, 600, 1.8, 180], ...every(S.udara + 0.1, 0.5, 4).map((t) => [t, 380, 0.45, 760]), [S.mili + 1.6, 1320, 0.09], [S.mili + 1.75, 1760, 0.14]],
   build({ S, E, DURATION, actor, add, models, grab, scene }) {
     const TO_STUDIO = S.diam - 0.4, TO_BUS = S.bareng - 0.35, REM = E.rem + 0.15, TO_BUMI = S.laju - 0.5, STOP = S.laju + 0.15, TO_JAM = S.lambat - 0.3, TO_END = S.tidur - 0.85, HENTI = REM + 0.7;

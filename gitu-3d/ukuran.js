@@ -11,7 +11,7 @@ const LINES = [
   ['besar', 'gitu', 0.35, 'Besar, cuma *45 ribu?!*', { say: 'Besar, cuma empat puluh lima ribu?!', tag: 'excited', baca: 'Kaget senang' }],
   ['deh', 'gitu', 0.3, 'Yang *besar*, deh!', { baca: 'Yakin banget' }],
   ['tadi', 'tara', 0.5, 'Tadi katanya|mau yang *kecil.*', { baca: 'Datar, cuek' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['coba', 'gitu', 0.9, 'Coba, yang *sedang*|kita singkirin dulu.', { baca: 'Mulai menjelaskan', blok: 2 }],
   ['mahal', 'gitu', 0.5, 'Nah, yang besar|jadi kerasa *mahal.*', { baca: 'Pelan, tekan "mahal"' }],
   ['balik', 'gitu', 0.5, 'Begitu yang sedang|*masuk lagi*,', { baca: 'Menggantung' }],
@@ -22,10 +22,18 @@ const LINES = [
   ['laku', 'gitu', 0.35, 'Nggak laku pun *nggak apa-apa!*', { tag: 'surprised', baca: 'Kaget' }],
   ['selalu', 'gitu', 0.6, 'Efeknya *nggak selalu* muncul, sih.', { baca: 'Jujur, santai' }],
   ['tanya', 'gitu', 0.5, 'Makanya, tanya dulu:|perutku *butuh seberapa?*', { baca: 'Bersahabat, jangan menggurui' }],
-  ['bantu', 'gitu', 1.3, 'Tara... *bantuin habisin.*', { tag: 'tired', baca: 'Kekenyangan, lemas', blok: 4 }],
+  ['bantu', 'gitu', 1.3, 'Nova... *bantuin habisin.*', { tag: 'tired', baca: 'Kekenyangan, lemas', blok: 4 }],
   ['pas', 'tara', 0.4, 'Nggak. *Punyaku pas.*', { baca: 'Datar, puas' }],
-  ['tawa', 'gitu', 0.4, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.4, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  kecil: [0.00, 2.64], sedang: [3.38, 5.56], besar: [5.95, 8.53], deh: [9.14, 9.70], tadi: [40.41, 42.12],
+  kaget: [9.88, 10.14], kokgitu: [44.58, 45.94], coba: [11.49, 13.57], mahal: [14.18, 16.30], balik: [16.74, 18.45],
+  untung: [18.75, 20.69], umpan: [21.30, 22.98], tahu: [23.57, 24.48], tugas: [24.85, 26.65], laku: [26.87, 28.49],
+  selalu: [29.13, 31.31], tanya: [31.69, 34.21], bantu: [50.0, 52.21], pas: [42.68, 44.38], tawa: [36.35, 36.41],
+  hal: [46.34, 47.9],
+};
 
 function ember(size) { // ember popcorn bergaris; dasar di y = 0
   const s = new THREE.Group(), h = 1.5 * size, a = 0.5 * size, b = 0.72 * size;
@@ -57,7 +65,7 @@ function buildBioskop() {
 const glowBulb = new THREE.MeshBasicMaterial({ color: new THREE.Color('#FFE9A8').multiplyScalar(1.6) });
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/ukuran.wav', cut: CUT,
   beeps: (S) => [[S.deh + 0.3, 900, 0.06], [S.coba + 1.2, 500, 0.1], [S.balik + 0.8, 700, 0.08], [S.untung + 0.7, 1320, 0.09], [S.untung + 0.8, 1760, 0.16], [S.umpan + 0.6, 420, 0.1]],
   build({ S, E, DURATION, actor, add, palm, press }) {
     const TO_STUDIO = S.coba - 0.4, TO_END = S.bantu - 0.95, OUT = S.coba + 1.1, IN = S.balik + 0.6;

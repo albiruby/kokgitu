@@ -11,7 +11,7 @@ const LINES = [
   ['hus', 'gitu', 0.7, 'Hus! Hus! *Lebah*, pergi sana!', { baca: 'Panik, mengusir', blok: 1 }],
   ['coba', 'gitu', 0.5, 'Coba *semua serangga*|hilang aja!', { baca: 'Kesal' }],
   ['cokelat', 'tara', 0.5, '*Cokelatmu* bisa ikut hilang.', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['banyak', 'gitu', 0.9, 'Banyak tanaman butuh hewan|buat *bawa serbuk sari.*', { baca: 'Mulai menjelaskan', blok: 2 }],
   ['nama', 'gitu', 0.4, 'Mereka namanya *penyerbuk.*', { baca: 'Jelas, istilah penting' }],
   ['persen', 'gitu', 0.5, 'Sekitar *75 persen jenis*|tanaman pangan terbantu mereka.', { say: 'Sekitar tujuh puluh lima persen jenis tanaman pangan terbantu mereka.', baca: 'Tekan kata "jenis"' }],
@@ -21,8 +21,15 @@ const LINES = [
   ['agas', 'gitu', 0.5, 'Penyerbuk andalan cokelat itu *agas*,|serangga *kecil banget!*', { baca: 'Takjub' }],
   ['maaf', 'gitu', 1.3, 'Maaf ya, kecil.|*Makasih cokelatnya.*', { baca: 'Lembut, tulus', blok: 4 }],
   ['nyamuk', 'tara', 0.6, 'Itu *nyamuk.*', { baca: 'Datar' }],
-  ['tawa', 'gitu', 0.5, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.5, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  hus: [0.00, 2.11], coba: [2.47, 4.01], cokelat: [34.62, 36.12], kaget: [4.40, 4.65], kokgitu: [37.41, 38.77],
+  banyak: [6.93, 9.53], nama: [9.88, 11.30], persen: [11.70, 15.92], andai: [16.34, 19.17], sepi: [20.22, 23.07],
+  tahu: [23.51, 24.07], agas: [24.65, 27.70], maaf: [28.15, 30.58], nyamuk: [36.53, 37.21], tawa: [30.85, 31.54],
+  hal: [39.17, 40.73],
+};
 
 function serangga(kind) { // lebah, agas, atau nyamuk; kepala ke +x
   const s = new THREE.Group(), bee = kind === 'lebah', body = bee ? '#F7C65B' : '#6B5A52';
@@ -59,7 +66,7 @@ function buildMeja() { // piring raksasa berisi nasi, buah, kopi, cokelat
 }
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/penyerbuk.wav', cut: CUT,
   beeps: (S, E) => [...every(0.1, 0.16, 12).map((t, i) => [t, i % 2 ? 210 : 235, 0.15]), [S.nama + 0.5, 1320, 0.12], ...[0.5, 0.9, 1.4].map((d) => [S.sepi + d, 420 - d * 80, 0.1]), [S.agas + 1.2, 1500, 0.08], ...every(S.maaf - 0.7, 0.14, 5).map((t) => [t, 640, 0.13]), [S.nyamuk + 0.75, 260, 0.05]],
   build({ S, E, DURATION, models, actor, add, grab, press }) {
     const TO_STUDIO = S.banyak - 0.4, TO_MEJA = S.andai - 0.45, TO_END = S.maaf - 0.95, SLAP = E.nyamuk + 0.1;

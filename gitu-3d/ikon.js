@@ -2,15 +2,15 @@
 import { W, g, FONT, RED } from './alat.js';
 import * as T from './token.js';
 
-/** Isi kode QR sah (21×21) yang hanya berisi tulisan "KOK GITU?", bukan kode pembayaran. */
-const QR = ['111111101001101111111', '100000101001101000001', '101110100101101011101', '101110101100001011101', '101110100011001011101', '100000100011101000001', '111111101010101111111', '000000001011100000000', '101101110101101001011', '001111000111110001000', '110101111011011100111', '110111010011010011001', '101011100110111000101', '000000001101010101101', '111111101011101111100', '100000101100000000110', '101110100010101011100', '101110101011001010010', '101110101100101000100', '100000100000010110001', '111111101110010110000'];
+/** Isi kode QR sah (21×21) yang hanya berisi tulisan "UNPACK", bukan kode pembayaran. */
+const QR = ['111111101111101111111', '100000101110101000001', '101110100000101011101', '101110101001001011101', '101110100000001011101', '100000100000001000001', '111111101010101111111', '000000001000000000000', '101101110110001001011', '110001001110100101000', '010110111000111111111', '000011001000110001000', '111000101001010011110', '000000001100010001011', '111111101000011010000', '100000101001111011101', '101110100001001011011', '101110101100010010010', '101110101011010001100', '100000100001101110001', '111111101001100010000'];
 export function pola(c, x, y, s, ink = T.STROKE_COLOR) {
   const u = s / QR.length; c.fillStyle = ink;
   QR.forEach((r, j) => [...r].forEach((b, i) => { if (b === '1') c.fillRect(x + i * u, y + j * u, u + 0.5, u + 0.5); }));
 }
 
 /** Aset ikon terdaftar; asal dan lisensinya di aset/SUMBER.md. Tiap berkas berisi gambar 140×140 dengan garis 4px. */
-const IKON = { qr: 'qr.svg', ojek: 'ojek.svg', grup: 'grup.svg', sampah: 'sampah.svg', sabuk: 'sabuk.svg', toilet: 'toilet.svg', orang: 'orang.svg' }, GAMBAR = {};
+const IKON = { qr: 'qr.svg', ojek: 'ojek.svg', grup: 'grup.svg', sampah: 'sampah.svg', sabuk: 'sabuk.svg', toilet: 'toilet.svg', orang: 'orang.svg', ikuti: 'ikuti.svg', suka: 'suka.svg', bagikan: 'bagikan.svg' }, GAMBAR = {};
 await Promise.all(Object.entries(IKON).map(async ([k, f]) => {
   const im = new Image(); im.src = new URL(`./aset/ikon/${f}`, import.meta.url).href; await im.decode();
   const buat = (abu) => { const cv = document.createElement('canvas'); cv.width = cv.height = T.ICON_MAX * 4; const c = cv.getContext('2d', { willReadFrequently: true }); c.drawImage(im, 0, 0, cv.width, cv.height); if (abu) { const d = c.getImageData(0, 0, cv.width, cv.height), p = d.data; for (let i = 0; i < p.length; i += 4) p[i] = p[i + 1] = p[i + 2] = 0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2]; c.putImageData(d, 0, 0); } return cv; };

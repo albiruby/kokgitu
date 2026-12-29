@@ -1,5 +1,6 @@
 // Episode "Kok manusia suka ikut-ikutan?". Semua gerak dihitung dari waktu (renderAt), bukan dari jam komputer.
 import * as THREE from 'three';
+import { merek } from './merek.js';
 import { buildGitu, CAST, toon } from './gitu.js';
 import { buildWarung } from './warung.js';
 import { buildRuang } from './ruang.js';
@@ -13,14 +14,14 @@ const PHRASES = [
   ['wih', 'gitu', 0.0, 0.28, 0.35], ['panjang', 'gitu', 0.59, 1.82, 0.08], ['pasti', 'gitu', 2.21, 3.19, 0.2],
   ['eh', 'gitu', 3.6, 3.83, 0.75], ['antre', 'gitu', 3.98, 5.11, 0.1],
   ['taktahu', 'tara', 0.0, 0.75, 0.4], ['ikutan', 'tara', 1.0, 2.39, 0.15],
-  ['kaget', 'gitu', 5.6, 5.9, 0.4], ['kokgitu', 'gitu', 6.36, 6.99, 0.12],
+  ['kaget', 'gitu', 5.6, 5.9, 0.4], ['kokgitu', 'gitu', 73.51, 74.87, 0.12],
   ['dulu', 'gitu', 7.47, 9.54, 0.85], ['gampang', 'gitu', 9.88, 10.97, 0.3], ['garis', 'gitu', 11.1, 12.61, 0.15],
   ['tapi', 'gitu', 12.98, 13.6, 0.9], ['aktor', 'gitu', 13.77, 15.67, 0.05], ['kompak', 'gitu', 15.94, 17.26, 0.25], ['satu', 'gitu', 17.67, 19.06, 0.45],
   ['hasil', 'gitu', 19.93, 20.52, 0.7], ['sepertiga', 'gitu', 20.85, 23.11, 0.3], ['sendiri', 'gitu', 23.66, 25.08, 0.55], ['keliru', 'gitu', 25.23, 26.42, 0.1],
   ['tahu', 'gitu', 27.13, 28.94, 0.75], ['beda', 'gitu', 29.25, 30.93, 0.35],
   ['nah', 'gitu', 60.1, 62.03, 0.85], ['lima', 'gitu', 62.2, 64.81, 0.2], // pengulangan yang lebih jelas
   ['lho', 'gitu', 37.58, 37.82, 1.0], ['sandal', 'gitu', 38.09, 40.34, 0.3],
-  ['hal', 'gitu', 40.46, 42.92, 2.1],
+  ['hal', 'gitu', 75.27, 76.83, 2.1],
 ];
 const RATE = 48000;
 const S = {}, E = {}; // awal dan akhir tiap kalimat di video
@@ -233,6 +234,7 @@ function card(lines, y, scale, size = 60) {
 function stamp(str, x, y, size, scale, color, angle = -0.06) {
   if (scale <= 0) return;
   g.save();
+  g.font = `900 ${size}px ${FONT}`; const muat = 2 * (Math.min(x, W - x) - 48) / (g.measureText(str).width + size * 0.24); if (muat < 1) size *= muat; // selalu menyisakan tepi 48px
   g.translate(x, y); g.rotate(angle); g.scale(scale, scale);
   g.font = `900 ${size}px ${FONT}`;
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
@@ -313,15 +315,15 @@ function overlay(t) {
     const next = SUBS.find((s) => S[s[0]] > S[a]), end = Math.min(E[b] + 0.3, next ? S[next[0]] : Infinity);
     if (t >= S[a] && t < end) card(lines, busy || t > S.sandal ? 250 : 340, 0.85 + 0.15 * pop(S[a], t, 0.2));
   }
-  if (t >= S.kokgitu - 0.03 && t < TO_ROOM + 0.02) stamp('KOK GITU?', W / 2, 1400, 170, pop(S.kokgitu - 0.03, t, 0.32), '#FC6A01');
+  if (t >= S.kokgitu - 0.03 && t < TO_ROOM + 0.02) stamp('BONGKAR DULU!', W / 2, 1400, 170, pop(S.kokgitu - 0.03, t, 0.32), '#FC6A01');
   if (t >= S.hal) {
-    stamp('KOK GITU?', W / 2, 330, 160, pop(S.hal, t, 0.3), '#FC6A01', -0.04);
-    card(['Hal biasa, *ternyata luar biasa.*'], 500, pop(S.hal + 0.2, t), 50);
+    merek(g, W / 2, 330, 720, pop(S.hal, t, 0.3));
+    card(['Oke, *kebongkar!*'], 500, pop(S.hal + 0.2, t), 50);
   }
   wipe(TO_ROOM, t); wipe(TO_WARUNG, t);
 }
 
-function wipe(at, t) { // transisi Mode Kok Gitu: lingkaran oranye menutup lalu membuka
+function wipe(at, t) { // transisi Mode Bongkar: lingkaran oranye menutup lalu membuka
   const d = 0.3, far = Math.hypot(W, H) / 2;
   if (t < at - d || t > at + d) return;
   g.fillStyle = '#FC6A01'; g.beginPath();

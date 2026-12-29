@@ -10,7 +10,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['ngapain', 'gitu', 2.0, 'Aku ke sini|*mau ngapain, ya?*', { baca: 'Bingung, garuk kepala', blok: 1 }],
   ['nanya', 'tara', 0.5, 'Kamu nanya *aku?*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['adegan', 'gitu', 0.9, 'Pindah ruangan itu|kayak *ganti bab* di buku.', { baca: 'Mulai menjelaskan', blok: 2 }],
   ['bab', 'gitu', 0.5, 'Otak *nutup* bab lama,|terus *buka* bab baru.', { baca: 'Jelas, pelan' }],
   ['niat', 'gitu', 0.7, 'Niat yang tadi|bisa *ketinggalan.*', { baca: 'Pasrah' }],
@@ -20,8 +20,14 @@ const LINES = [
   ['penuh', 'gitu', 0.7, 'Lebih kerasa kalau otaknya|*lagi penuh.*', { baca: 'Menjelaskan' }],
   ['minum', 'gitu', 1.2, 'Oh iya!|Aku mau *ambil minum!*', { baca: 'Akhirnya ingat, girang', blok: 4 }],
   ['mandi', 'tara', 0.9, 'Itu *kamar mandi.*', { baca: 'Datar' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  ngapain: [0.00, 1.34], nanya: [28.92, 30.34], kaget: [1.34, 1.44], kokgitu: [32.69, 34.05], adegan: [3.73, 5.77],
+  bab: [5.98, 8.50], niat: [9.09, 10.86], teliti: [11.54, 14.56], tahu: [14.96, 16.69], ulang: [17.39, 21.28],
+  penuh: [21.82, 23.51], minum: [24.12, 26.41], mandi: [30.38, 32.40], tawa: [26.65, 26.98], hal: [34.45, 36.01],
+};
 function buildRumah() { const s = kamar({ wall: '#CFE3DA', floor: '#C98F5A' }), masuk = pintu({ color: '#B9783F', dalam: '#F7D59A' }), wc = pintu({ color: '#8CC8EA', tanda: 'TOILET', dalam: '#E6F4F8' }); masuk.position.set(-2.7, 0, -4.15); wc.position.set(3.0, 0, -4.15); s.add(masuk, wc); const pot = new THREE.Group(); pot.position.set(0.15, 0, -3.5); s.add(pot); lathe(pot, ORANGE, [[0, 0], [0.42, 0], [0.55, 0.85], [0.45, 0.85], [0, 0.75]]); for (let i = 0; i < 7; i++) { const a = -1.1 + i * 0.37, c = new THREE.CatmullRomCurve3([V(0, 0.7), V(Math.sin(a) * 0.5, 1.7, 0.1), V(Math.sin(a) * 1.05, 2.2 + 0.9 * Math.cos(a), 0.2)]); mesh(new THREE.TubeGeometry(c, 16, 0.09, 8), toon(i % 2 ? '#4E9A57' : '#6DBB63', 0.003), pot); } const j = jamDinding(0.75); j.position.set(0.15, 8.4, -4.1); s.add(j); j.userData.jam(3.2); s.userData = { masuk, wc }; return s; }
 /** Dua ruangan dipotong, dipisah dinding berpintu, dengan niat (gelas air) di atas kepala. */
 function buildDua() {
@@ -34,7 +40,7 @@ function gelembung(isi, r = 0.95) { const o = new THREE.Group(); mesh(new THREE.
 function buku() { const o = new THREE.Group(); for (const q of [-1, 1]) { box(o, TEAL, q * 1.95, 0, -0.32, 3.9, 4.9, 0.16, 0.08); box(o, '#FFF6E2', q * 1.85, 0, -0.1, 3.6, 4.55, 0.34, 0.05); } rod(o, '#17858A', [0, -2.45, -0.3], [0, 2.45, -0.3], 0.16); const isi = (parent, str, ink, x) => { const l = board(parent, 3.0, 3.7, 760, (c, w, h) => { c.fillStyle = '#FFF6E2'; c.fillRect(0, 0, w, h); text(c, 'BAB', w / 2, 190, 110, '#8A8496'); text(c, str, w / 2, 400, 150, ink); for (let i = 0; i < 4; i++) { c.fillStyle = '#D9CDB4'; c.fillRect(90, 590 + i * 80, i === 3 ? 330 : 580, 22); } }, { frame: '#FFF6E2', depth: 0.02, edge: 0.02 }); l.position.set(x, 0, 0.1); return l; }; isi(o, 'KAMAR', RED, -1.85); isi(o, 'DAPUR', TEAL, 1.85); const lembar = new THREE.Group(); o.add(lembar); lembar.position.z = 0.16; box(lembar, '#FFFDF6', 1.8, 0, 0, 3.55, 4.5, 0.05, 0.02, 0.003); const nama = isi(lembar, 'KAMAR', RED, 1.8); nama.position.z = 0.03; const balik = isi(lembar, '', RED, 1.8); balik.position.z = -0.03; balik.rotation.y = Math.PI; o.userData = { lembar }; return floating(o); }
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/pintu.wav', cut: CUT,
   beeps: (S, E) => [[0.05, 300, 0.35, 480], ...every(0.35, 0.3, 4).map((t) => [t, 110, 0.05]), [S.bab + 0.45, 700, 0.4, 260], [S.niat + 1.0, 900, 0.18, 300], [S.teliti + 2.6, 420, 0.12], [S.ulang + 2.2, 1320, 0.1], ...every(S.penuh + 0.3, 0.22, 5).map((t, i) => [t, 600 + 90 * i, 0.07]), [S.minum - 0.05, 1320, 0.09], [S.minum + 0.08, 1760, 0.14], [E.minum + 0.35, 300, 0.35, 480]],
   build({ S, E, DURATION, actor, add, models, muka, press, grab }) {
     const TO_STUDIO = S.adegan - 0.4, TO_DUA = S.niat - 0.4, TO_OTAK = S.penuh - 0.35, TO_END = S.minum - 0.95, LUPA = S.niat + 1.0, BUKA = E.minum + 0.3;

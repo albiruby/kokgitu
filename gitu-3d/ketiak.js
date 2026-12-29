@@ -11,7 +11,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['orang', 'gitu', 1.5, 'Hah? Orang itu|*nyium ketiak?!*', { tag: 'surprised', baca: 'Nggak percaya', blok: 1 }],
   ['gaji', 'tara', 0.5, 'Dia *digaji.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['nama', 'gitu', 0.9, 'Namanya *penguji bau.*', { baca: 'Jelas, istilah penting', blok: 2 }],
   ['tugas', 'gitu', 0.4, 'Tugasnya, ngecek *deodoran*|beneran mempan atau nggak.', { baca: 'Menjelaskan' }],
   ['cara', 'gitu', 0.6, 'Misalnya, satu ketiak dikasih|deodoran, satunya *nggak.*', { baca: 'Menjelaskan, pelan' }],
@@ -22,8 +22,15 @@ const LINES = [
   ['bakteri', 'gitu', 0.6, 'Yang bikin bau, *bakteri* di kulit|yang mengurai keringat.', { baca: 'Membuka rahasia' }],
   ['punyaku', 'gitu', 1.4, 'Kalau gitu, coba nilai *punyaku!*', { baca: 'Bangga', blok: 4 }],
   ['minus', 'tara', 1.0, '*Minus sepuluh.*', { baca: 'Sangat datar' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  orang: [0.00, 1.73], gaji: [27.55, 28.54], kaget: [2.18, 2.49], kokgitu: [30.42, 31.78], nama: [4.40, 5.82],
+  tugas: [6.15, 8.67], cara: [8.84, 11.70], nilai: [12.05, 14.13], latih: [14.46, 15.51], tahu: [15.85, 16.82],
+  segar: [16.82, 18.78], bakteri: [18.90, 21.52], punyaku: [21.82, 23.65], minus: [29.15, 30.22], tawa: [24.06, 24.54],
+  hal: [32.18, 33.74],
+};
 function deodoran(s = 1) { const o = new THREE.Group(); lathe(o, TEAL, [[0, 0], [0.24, 0], [0.27, 0.1], [0.25, 0.62], [0.19, 0.74], [0, 0.74]]); lathe(o, '#FFFFFF', [[0, 0.7], [0.19, 0.7], [0.19, 0.8], [0, 0.8]], 0.003); ball(o, '#F4F8FA', 0, 0.84, 0, 0.16, undefined, undefined, 0.003); const l = label(o, 'DEO', 0.34, '#FFFFFF', TEAL, 0.22); l.position.set(0, 0.36, 0.28); l.scale.z = 0.2; o.scale.setScalar(s); return o; }
 function buildLab() {
   const s = buildPanggung('#C9D6DB'); box(s, '#E6F0F2', 0, 9, -5, 60, 22, 0.3, 0.01, 0); box(s, TEAL, 0, 0.5, -4.8, 60, 1.0, 0.15, 0.03); for (let i = -6; i <= 6; i++) box(s, '#D3E2E6', i * 2.2, 9.6, -4.84, 0.06, 17, 0.06, 0.01, 0);
@@ -47,7 +54,7 @@ function papanNilai() { const o = new THREE.Group(); rod(o, '#B9783F', [0, -1.35
 const ANGKAT_R = { hands: { left: [1.05, 2.45, 0.1], right: [-1.35, 5.72, -0.15] }, poles: { left: [1, 0, -0.6], right: [-1, -0.1, 0.1] }, head: [0.02, 0.12, 0.08] };
 const cium = (n) => every(0, 0.3, n);
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/ketiak.wav', cut: CUT,
   beeps: (S, E) => [...[0.35, 0.65, 0.95].map((t) => [t, 1500, 0.16, 2600]), ...cium(3).map((d) => [S.nilai + 0.35 + d, 1500, 0.16, 2600]), [S.nilai + 1.7, 900, 0.07], [S.nilai + 2.1, 700, 0.07], ...cium(3).map((d) => [S.latih + 0.4 + d, 1500, 0.16, 2600]), ...every(S.segar + 0.3, 0.35, 5).map((t, i) => [t, 900 + 90 * i, 0.06]), ...every(S.bakteri + 0.6, 0.18, 4).map((t) => [t, 260, 0.06]), [S.minus - 0.15, 420, 0.1], [S.minus + 0.1, 260, 0.25]],
   build({ S, E, DURATION, actor, add, models, muka, grab, press }) {
     const TO_STUDIO = S.nama - 0.4, TO_CARA = S.cara - 0.3, TO_LATIH = S.latih - 0.35, TO_KULIT = S.tahu + 0.9 > S.segar ? S.segar - 0.3 : S.segar - 0.3, TO_END = S.punyaku - 0.85, SN = S.nilai + 0.3;

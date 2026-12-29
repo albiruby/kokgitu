@@ -14,7 +14,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['andai', 'gitu', 0.9, 'Andai kita|*nggak perlu tidur!*', { baca: 'Semangat, membayangkan', blok: 1 }],
   ['pr', 'tara', 0.5, 'PR-mu tetap *numpuk.*', { say: 'Pe er-mu tetap numpuk.', baca: 'Datar. "PR" dibaca "pe er"' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['delapan', 'gitu', 0.9, 'Tidur 8 jam sehari itu|*sepertiga hidup* kita.', { say: 'Tidur delapan jam sehari itu sepertiga hidup kita.', baca: 'Mulai menjelaskan', blok: 2 }],
   ['umur', 'gitu', 0.6, 'Kalau umurnya 75, berarti|sekitar *25 tahun di kasur!*', { say: 'Kalau umurnya tujuh puluh lima, berarti sekitar dua puluh lima tahun di kasur!', tag: 'surprised', baca: 'Kaget' }],
   ['buka', 'gitu', 0.7, 'Tanpa tidur, warung buka terus|dan jalan *rame terus.*', { baca: 'Seru' }],
@@ -25,8 +25,15 @@ const LINES = [
   ['sampah', 'gitu', 0.6, 'Diduga, sekalian|*buang sampah* sisa kerja otak.', { baca: 'Pelan, ini masih dugaan' }],
   ['bersih', 'gitu', 1.2, 'Berarti aku tidur buat|*bersih-bersih!*', { baca: 'Bangga', blok: 4 }],
   ['kamar', 'tara', 0.6, '*Kamarmu* belum.', { baca: 'Datar' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  andai: [0.00, 2.76], pr: [46.31, 47.56], kaget: [3.74, 3.91], kokgitu: [49.15, 50.51], delapan: [5.69, 9.12],
+  umur: [10.45, 15.82], buka: [16.76, 20.78], boros: [21.47, 24.49], tahu: [25.24, 26.60], kerja: [27.27, 29.95],
+  ingat: [30.74, 32.57], sampah: [33.43, 36.24], bersih: [37.22, 40.56], kamar: [48.07, 48.95], tawa: [40.76, 40.99],
+  hal: [50.91, 52.47],
+};
 const buku = (c, w = 1.5) => { const o = new THREE.Group(); box(o, c, 0, 0.14, 0, w, 0.28, 1.05, 0.05); box(o, '#FFF6E2', 0.04, 0.14, 0.03, w - 0.04, 0.19, 1.04, 0.02, 0.002); return o; };
 /** Kamar Gitu malam hari: ranjang, meja kecil dengan tumpukan PR, dan barang berserakan (userData.berantakan). */
 function buildKamar() {
@@ -44,7 +51,7 @@ function lemari() { const o = new THREE.Group(); box(o, '#8F5A2E', 0, 0, 0, 3.3,
 function sapu() { const o = new THREE.Group(); rod(o, '#B9783F', [0, 0.9, 0], [0, 3.6, 0], 0.09); box(o, RED, 0, 0.85, 0, 0.75, 0.25, 0.35, 0.06); for (let i = 0; i < 9; i++) rod(o, i % 2 ? '#F7C65B' : '#E0A93E', [-0.32 + i * 0.08, 0.75, 0], [-0.52 + i * 0.13, 0, 0], 0.05, 0.035, 0.002); return floating(o); }
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/tidur.wav', cut: CUT,
   beeps: (S, E) => [[0.05, 300, 0.4, 700], [S.delapan + 1.2, 500, 0.5, 900], ...every(S.umur + 0.8, 0.06, 25).map((t, i) => [t, 500 + 20 * i, 0.03]), [S.buka + 0.9, 420, 0.3, 380], [S.buka + 1.9, 380, 0.3, 340], ...every(S.boros + 0.5, 0.25, 6).map((t, i) => [t, 600 + 70 * i, 0.06]), ...every(S.kerja + 0.8, 0.2, 7).map((t) => [t, 260, 0.03]), ...every(S.ingat + 0.4, 0.45, 3).map((t) => [t, 180, 0.07]), ...every(S.sampah + 0.5, 0.4, 4).map((t) => [t, 1500, 0.2, 700])],
   build({ S, E, DURATION, actor, add, press }) {
     const TO_STUDIO = S.delapan - 0.4, TO_KOTA = S.buka - 0.35, TO_BOROS = S.boros - 0.35, TO_OTAK = S.kerja - 0.35, TO_END = S.bersih - 0.95;

@@ -10,7 +10,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['kerja', 'gitu', 1.5, 'Kerjanya *main perosotan?!*', { tag: 'surprised', baca: 'Iri banget', blok: 1 }],
   ['takut', 'tara', 0.5, 'Kamu *takut tinggi.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['ada', 'gitu', 0.9, 'Beneran ada!|Namanya *slide tester.*', { say: 'Beneran ada! Namanya slaid tester.', baca: 'Mulai menjelaskan, takjub. "Slide" dibaca "slaid"', blok: 2 }],
   ['cek', 'gitu', 0.6, 'Dia ngecek ketinggian,|*kecepatan,* sama keamanannya.', { baca: 'Berurutan, jelas' }],
   ['pas', 'gitu', 0.6, 'Airnya juga *harus pas.*', { baca: 'Penting' }],
@@ -20,8 +20,14 @@ const LINES = [
   ['ribu', 'gitu', 0.5, 'Ada satu penguji yang|meluncur sekitar *5.000 kali!*', { say: 'Ada satu penguji yang meluncur sekitar lima ribu kali!', tag: 'surprised', baca: 'Takjub' }],
   ['berani', 'gitu', 1.3, 'Aku berani! ...|*Tinggi banget, ya?*', { baca: 'Sok berani, lalu ciut', blok: 4, lama: 2.9 }],
   ['nunggu', 'tara', 0.6, 'Semua *nunggu kamu.*', { baca: 'Datar' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  kerja: [0.48, 1.79], takut: [29.15, 30.44], kaget: [2.09, 2.53], kokgitu: [32.31, 33.67], ada: [4.05, 7.07],
+  cek: [7.42, 10.91], pas: [11.65, 12.86], seret: [13.26, 14.34], cepat: [14.99, 16.94], tahu: [17.54, 18.13],
+  ribu: [18.48, 21.61], berani: [22.04, 24.63], nunggu: [31.12, 32.06], tawa: [25.12, 25.59], hal: [34.07, 35.63],
+};
 /** Talang perosotan: penampang setengah lingkaran disapu sepanjang kurva, tetap tegak. titik(u) = dasar talang. */
 function talang(parent, pts, r, c, { air = '#8FD3F2', tebal = 0.09, lebar = 0.72 } = {}) {
   const kurva = new THREE.CatmullRomCurve3(pts.map((p) => V(...p)), false, 'centripetal'), N = 90, bingkai = (u) => { const p = kurva.getPointAt(u), t = kurva.getTangentAt(u), s = V(-t.z, 0, t.x).normalize(), n = s.clone().cross(t).normalize(); if (n.y < 0) n.negate(); return { p, t, s, n }; };
@@ -45,7 +51,7 @@ const speedo = () => floating(board(new THREE.Group(), 2.9, 2.2, 700, (c, w, h, 
 const hitungan = () => floating(board(new THREE.Group(), 5.0, 1.9, 1100, (c, w, h, { n = 0 }) => { c.fillStyle = '#16302E'; c.fillRect(0, 0, w, h); text(c, `${n.toLocaleString('id-ID')} x`, w / 2, h * 0.54, 260, '#FFD35C'); }, { frame: '#2D292E' }));
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/perosotan.wav', cut: CUT,
   beeps: (S, E) => [[0.05, 900, 1.05, 260], [1.12, 180, 0.25, 700], [1.18, 1400, 0.2, 500], [S.cek + 0.3, 700, 0.09], [S.cek + 1.1, 850, 0.09], [S.cek + 2.0, 1000, 0.12], [S.seret + 0.3, 300, 0.12, 200], [S.seret + 0.6, 280, 0.12, 180], [S.cepat + 0.35, 400, 0.7, 1500], [S.cepat + 1.05, 1300, 0.25, 300], ...every(S.ribu + 0.4, 0.14, 12).map((t, i) => [t, 600 + 50 * i, 0.05]), [S.berani + 1.35, 500, 0.7, 160]],
   build({ S, E, DURATION, actor, add, models }) {
     const TO_STUDIO = S.ada - 0.4, TO_AIR = S.pas - 0.35, TO_RIBU = S.ribu - 0.35, TO_END = S.berani - 1.0, SPLASH = 1.15;

@@ -12,7 +12,7 @@ const LINES = [
   ['beli', 'gitu', 0.5, 'Kerupuknya satu, Bu!|Bayar *pakai QR*, ya.', { tag: 'excited', baca: 'Ceria', blok: 1 }],
   ['muter', 'gitu', 0.8, 'Lho? Kok *muter terus?*', { baca: 'Bingung' }],
   ['mati', 'tara', 0.5, '*Internetnya* mati.', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['andai', 'gitu', 0.9, 'Andai internet *mati seharian*,', { baca: 'Membayangkan', blok: 2 }],
   ['bayar', 'gitu', 0.3, 'bayar pakai QR *bisa gagal*,', { baca: 'Menghitung satu per satu' }],
   ['ojek', 'gitu', 0.3, 'ojek online *susah dipesan*,', { baca: 'Makin khawatir' }],
@@ -24,8 +24,15 @@ const LINES = [
   ['perintah', 'gitu', 0.45, 'Awalnya dari *satu perintah*|waktu perawatan jaringan.', { baca: 'Pelan, tekan "satu perintah"' }],
   ['tunai', 'gitu', 1.3, 'Untung aku bawa *uang tunai!*', { tag: 'excited', baca: 'Bangga', blok: 4 }],
   ['mainan', 'tara', 0.5, 'Itu *uang mainan.*', { baca: 'Datar' }],
-  ['tawa', 'gitu', 0.4, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.4, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  beli: [0.11, 2.60], muter: [3.45, 5.46], mati: [42.35, 43.50], kaget: [6.23, 6.24], kokgitu: [46.01, 47.37],
+  andai: [7.78, 9.74], bayar: [10.52, 12.18], ojek: [12.83, 14.31], grup: [14.86, 16.87], laut: [16.93, 21.33],
+  persen: [22.21, 25.44], tahu: [26.46, 27.84], hilang: [28.84, 34.10], perintah: [34.74, 36.90], tunai: [37.75, 39.10],
+  mainan: [43.58, 45.81], tawa: [39.31, 39.66], hal: [47.77, 49.33],
+};
 
 const phoneBoard = () => floating(board(new THREE.Group(), 3.7, 5.9, 920, (c, w, h, { a = 0, off = 0 }) => {
   c.fillStyle = '#F4FAF9'; c.fillRect(0, 0, w, h); c.fillStyle = TEAL; c.fillRect(0, 0, w, 200); text(c, 'BAYAR', w / 2, 112, 110, '#FFFFFF');
@@ -54,7 +61,7 @@ const appBoard = () => floating(board(new THREE.Group(), 8.2, 4.3, 1640, (c, w, 
 function buildCash() { const s = new THREE.Group(); for (let i = 0; i < 3; i++) { const b = floating(board(s, 1.5, 0.75, 600, (c, w, h) => { c.fillStyle = ['#F7A8C4', '#BFE3F2', '#C9E8B8'][i]; c.fillRect(0, 0, w, h); c.lineWidth = 14; c.strokeStyle = '#FFFFFF'; c.strokeRect(24, 24, w - 48, h - 48); text(c, 'MAINAN', w / 2, h / 2 + 5, 118); }, { depth: 0.03, edge: 0.03 })); b.rotation.z = 0.35 - i * 0.35; b.position.set(-0.25 + i * 0.25, 0.1 * (i % 2), i * 0.05); } return s; }
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/internet.wav', cut: CUT,
   beeps: (S, E) => [[E.beli + 0.2, 900, 0.06], [S.muter + 1.1, 420, 0.13], [S.muter + 1.3, 320, 0.2], [S.bayar + 1.1, 420, 0.1], [S.ojek + 1.1, 380, 0.1], [S.grup + 1.2, 340, 0.1], [S.hilang + 2.2, 420, 0.1], [S.hilang + 2.6, 380, 0.1], [S.hilang + 3.0, 340, 0.1], [S.perintah + 0.8, 1000, 0.05]],
   build({ S, E, DURATION, actor, add, grab }) {
     const TO_STUDIO = S.andai - 0.4, TO_LAUT = S.laut - 0.45, TO_APP = S.hilang - 0.25, TO_END = S.tunai - 0.95, OFF = S.muter + 1.1;

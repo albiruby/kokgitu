@@ -9,7 +9,7 @@ Dipakai lagi lewat `import`, jadi perubahannya ikut ke semua episode yang memaka
 | Lokasi | Ciri tetap | Kode | Dipakai di |
 |---|---|---|---|
 | **Warung Bu Sari** | Atap garis oranye-krem, papan teal "WARUNG BU SARI", papan "BUKA tiap hari", pohon di kiri, langit `#BDE7F0` | `warung.js#buildWarung` | Bumi-berhenti, HP-getar, Gratis, Gravitasi, Internet-mati, Keripik, Penguji-bau, Nyeruput-kopi, Nguap, Paket, Penyerbuk, QRIS, Tanpa-tidur, Ikut-ikutan, Teaser |
-| **Studio** ("Mode Kok Gitu") | Lantai polos luas, latar satu warna, benda raksasa melayang | `episode.js#buildPanggung` | Hampir semua episode |
+| **Studio** ("Mode Bongkar") | Lantai polos luas, latar satu warna, benda raksasa melayang | `episode.js#buildPanggung` | Hampir semua episode |
 | **Kamar dan ruangan** | Lantai papan, dinding polos, lis putih, jendela bertirai kalau perlu | `sarana.js#kamar` | ATM, Tidur-di-hotel, Lagu-di-kepala, Lift, Lupa-pas-masuk, Supermarket, Tanpa-tidur, Air-toilet, Waktu-cepat |
 | **Kabin pesawat** | Dinding melengkung, jendela dengan awan lewat, meja lipat | `sarana.js#buildKabin` | Pembersih-pesawat, Keripik |
 
@@ -25,7 +25,7 @@ Dipakai lagi lewat `import`, jadi perubahannya ikut ke semua episode yang memaka
 | Kamar hotel 107 | Malam, ranjang putih, karpet bata | `hotel.js#buildHotel` |
 | Lobi Hotel Mimpi | Papan teal, meja kayu | `hotel.js#buildLobi` |
 | Lobi lift | Pintu geser, layar lantai | `lift.js#buildLobi` |
-| Kamar Gitu (malam) | Ranjang, meja kecil, tumpukan PR, barang berserakan | `tidur.js#buildKamar` |
+| Kamar Max (malam) | Ranjang, meja kecil, tumpukan PR, barang berserakan | `tidur.js#buildKamar` |
 | Kamar berkalender | Kalender sobek di dinding | `waktu.js#buildKamar` |
 | Kamar mandi | Ubin biru muda, garis teal, kloset | `toilet.js#buildKamarMandi` |
 | Rumah dua pintu | Pintu kayu dan pintu biru "TOILET" | `pintu.js#buildRumah` |
@@ -52,7 +52,7 @@ Dipakai lagi lewat `import`, jadi perubahannya ikut ke semua episode yang memaka
 ## Aturan
 
 1. Warung Bu Sari adalah tempat pembuka utama. Ruangan lain dipakai kalau kejadiannya memang tidak mungkin di warung.
-2. Latar lebih pucat dari pemeran, supaya kaus teal Gitu dan kaus kuning Tara tetap menonjol.
+2. Latar lebih pucat dari pemeran, supaya jaket merah Max dan jaket krem Nova tetap menonjol.
 3. Papan nama dalam bahasa Indonesia, dan nama tempatnya karangan.
 4. Lokasi yang dipakai di dua episode atau lebih dipindah ke berkas bersama, bukan disalin.
-5. **Kamar Gitu belum seragam.** Kamar di Tanpa-tidur, Lagu-di-kepala, dan Waktu-cepat warna dindingnya beda. Episode berikutnya yang butuh kamar Gitu memakai versi `tidur.js`.
+5. **Kamar Max belum seragam.** Kamar di Tanpa-tidur, Lagu-di-kepala, dan Waktu-cepat warna dindingnya beda. Episode berikutnya yang butuh kamar Max memakai versi `tidur.js`.

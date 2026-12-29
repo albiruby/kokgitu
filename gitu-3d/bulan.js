@@ -1,5 +1,6 @@
 // Episode "Andai Bulan tiba-tiba hilang?". Semua gerak dihitung dari waktu (renderAt).
 import * as THREE from 'three';
+import { merek } from './merek.js';
 import { buildGitu, CAST } from './gitu.js';
 import { buildPantai, buildStudio, buildPhone, EARTH, R } from './pantai.js';
 import { Actor, clamp, mix, pop, smooth } from './gerak.js';
@@ -11,14 +12,14 @@ export const W = 1080, H = 1920, FPS = 30;
 const PHRASES = [
   ['bagus', 'gitu', 0.58, 1.76, 0.4], ['foto', 'gitu', 2.02, 2.76, 0.2],
   ['lho', 'gitu', 3.86, 4.16, 1.0], ['mana', 'gitu', 4.5, 5.42, 0.25],
-  ['hapus', 'tara', 53.18, 54.82, 0.35], ['kaget', 'gitu', 6.0, 6.56, 0.3], ['kokgitu', 'gitu', 6.76, 7.5, 0.05],
+  ['hapus', 'tara', 53.18, 54.82, 0.35], ['kaget', 'gitu', 6.0, 6.56, 0.3], ['kokgitu', 'gitu', 56.94, 58.3, 0.05],
   ['andai', 'gitu', 8.12, 10.5, 0.85], ['malam', 'gitu', 10.68, 12.5, 0.3], ['bintang', 'gitu', 12.72, 15.22, 0.4],
   ['laut', 'gitu', 15.9, 17.5, 0.5], ['utama', 'gitu', 17.78, 20.8, 0.45],
   ['hilang', 'gitu', 21.08, 23.28, 0.45], ['matahari', 'gitu', 23.44, 24.82, 0.15], ['setengah', 'gitu', 25.34, 28.1, 0.35],
   ['miring', 'gitu', 28.54, 31.3, 0.7], ['musim', 'gitu', 31.46, 33.3, 0.15], ['tenang', 'gitu', 34.0, 36.84, 0.5],
   ['tahu', 'gitu', 37.18, 38.3, 0.75], ['jauh', 'gitu', 38.76, 40.72, 0.45], ['empat', 'gitu', 40.92, 43.08, 0.2], ['kuku', 'gitu', 43.26, 45.3, 0.35],
-  ['eh', 'gitu', 46.18, 47.26, 1.15], ['awan', 'gitu', 47.46, 49.0, 0.25], ['emang', 'tara', 55.32, 56.7, 0.5],
-  ['tawa', 'gitu', 49.04, 50.12, 0.35], ['hal', 'gitu', 50.26, 52.68, 0.15],
+  ['eh', 'gitu', 46.18, 47.26, 1.15], ['awan', 'gitu', 47.46, 49.0, 0.25], ['emang', 'tara', 58.7, 59.7, 0.5],
+  ['tawa', 'gitu', 49.04, 50.12, 0.35], ['hal', 'gitu', 60.1, 61.66, 0.15],
 ];
 const RATE = 48000;
 const S = {}, E = {}; // awal dan akhir tiap kalimat di video
@@ -173,7 +174,7 @@ const SUBS = [ // [kalimat awal, kalimat akhir, baris]
   ['hilang', 'hilang', ['Kalau dia hilang,', 'pasang surut *tetap ada*,']], ['matahari', 'matahari', ['karena *Matahari*', 'juga ikut narik.']], ['setengah', 'setengah', ['Tapi tarikan pasangnya', '*nggak sampai setengah* Bulan!']],
   ['miring', 'miring', ['Lama-lama, kemiringan Bumi', 'juga bisa *lebih goyah*,']], ['musim', 'musim', ['dan *musim* ikut berubah.']], ['tenang', 'tenang', ['Tenang, itu butuh waktu', '*jutaan tahun.*']],
   ['tahu', 'tahu', ['Tapi, *tahu nggak?*']], ['jauh', 'jauh', ['Bulan memang *lagi ngejauh*', 'dari kita,']], ['empat', 'empat', ['*hampir empat senti*', 'tiap tahun.']], ['kuku', 'kuku', ['Secepat *kuku kita tumbuh!*']],
-  ['eh', 'eh', ['Eh, *itu dia!*']], ['awan', 'awan', ['Cuma *ketutupan awan.*']], ['emang', 'emang', ['Ya *emang gitu.*']],
+  ['eh', 'eh', ['Eh, *itu dia!*']], ['awan', 'awan', ['Cuma *ketutupan awan.*']], ['emang', 'emang', ['*Biasa aja.*']],
 ];
 function words(line, x, y, size) { // bagian di antara *...* berwarna oranye
   g.font = `900 ${size}px ${FONT}`;
@@ -204,6 +205,7 @@ function card(lines, y, scale, size = 52) {
 function stamp(str, x, y, size, scale, color, angle = -0.06) {
   if (scale <= 0) return;
   g.save();
+  g.font = `900 ${size}px ${FONT}`; const muat = 2 * (Math.min(x, W - x) - 48) / (g.measureText(str).width + size * 0.24); if (muat < 1) size *= muat; // selalu menyisakan tepi 48px
   g.translate(x, y); g.rotate(angle); g.scale(scale, scale);
   g.font = `900 ${size}px ${FONT}`;
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
@@ -275,15 +277,15 @@ function overlay(t) {
     g.fillStyle = `rgba(255,255,255,${t < FLASH ? 0 : 1 - smooth(FLASH + 0.1, FLASH + 0.5, t)})`; g.fillRect(0, 0, W, H);
     stamp('CEKREK!', W / 2, 1420, 130, show(FLASH - 0.05, FLASH + 0.42, t), '#20A6AB', -0.08);
   }
-  if (t >= S.kokgitu - 0.03 && t < TO_ANDAI + 0.02) stamp('KOK GITU?', W / 2, 1400, 170, pop(S.kokgitu - 0.03, t, 0.32), '#FC6A01');
+  if (t >= S.kokgitu - 0.03 && t < TO_ANDAI + 0.02) stamp('BONGKAR DULU!', W / 2, 1400, 170, pop(S.kokgitu - 0.03, t, 0.32), '#FC6A01');
   if (t >= S.hal) {
-    stamp('KOK GITU?', W / 2, 330, 160, pop(S.hal, t, 0.3), '#FC6A01', -0.04);
-    card(['Hal biasa, *ternyata luar biasa.*'], 500, pop(S.hal + 0.2, t), 50);
+    merek(g, W / 2, 330, 720, pop(S.hal, t, 0.3));
+    card(['Oke, *kebongkar!*'], 500, pop(S.hal + 0.2, t), 50);
   }
   for (const at of [TO_ANDAI, TO_STUDIO, TO_END]) wipe(at, t);
 }
 
-function wipe(at, t) { // transisi Mode Kok Gitu: lingkaran oranye menutup lalu membuka
+function wipe(at, t) { // transisi Mode Bongkar: lingkaran oranye menutup lalu membuka
   const d = 0.3, far = Math.hypot(W, H) / 2;
   if (t < at - d || t > at + d) return;
   g.fillStyle = '#FC6A01'; g.beginPath();

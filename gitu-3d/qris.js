@@ -12,7 +12,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['masuk', 'gitu', 1.5, 'Lho, udah masuk?|*Cepat banget!*', { tag: 'surprised', baca: 'Kaget senang', blok: 1 }],
   ['kabar', 'tara', 0.5, 'Itu baru *kabarnya.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['kode', 'gitu', 0.9, 'Kode QR itu semacam|*alamat* si penjual.', { baca: 'Mulai menjelaskan', blok: 2 }],
   ['saldo', 'gitu', 0.6, 'Begitu dibayar, aplikasimu ngecek:|*saldonya cukup?*', { baca: 'Agak deg-degan' }],
   ['switch', 'gitu', 0.7, 'Pesannya lewat *lembaga switching,*|semacam kantor pos pusat.', { say: 'Pesannya lewat lembaga switcing, semacam kantor pos pusat.', baca: '"Switching" dibaca "swicing"' }],
@@ -22,8 +22,14 @@ const LINES = [
   ['uang', 'gitu', 0.6, 'Uangnya bisa masuk rekening|belakangan, *misalnya besoknya.*', { baca: 'Heran' }],
   ['kosong', 'gitu', 1.2, 'Kalau *saldoku kosong?*', { baca: 'Penasaran polos', blok: 4 }],
   ['malu', 'tara', 0.6, 'Yang masuk *malunya.*', { baca: 'Datar' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  masuk: [0.00, 2.57], kabar: [28.87, 30.06], kaget: [2.87, 3.10], kokgitu: [32.71, 34.07], kode: [4.38, 7.12],
+  saldo: [7.12, 10.57], switch: [11.11, 14.51], ting: [14.64, 17.51], tahu: [17.80, 18.38], duluan: [18.58, 20.95],
+  uang: [20.95, 24.35], kosong: [24.40, 25.49], malu: [30.27, 32.51], tawa: [25.77, 26.83], hal: [34.47, 36.03],
+};
 function standee(s = 1) { const o = new THREE.Group(); const l = board(o, 1.5, 2.0, 600, (c, w, h) => { c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, w, h); c.fillStyle = RED; c.fillRect(0, 0, w, 130); text(c, 'BAYAR DI SINI', w / 2, 68, 62, '#FFFFFF'); pola(c, 90, 180, 420); text(c, 'WARUNG BU SARI', w / 2, 690, 50); text(c, 'contoh, bukan kode asli', w / 2, 755, 34, '#8A8496'); }, { frame: '#4A4750' }); l.position.y = 1.15; box(o, '#8F5A2E', 0, 0.08, 0, 1.7, 0.18, 0.8, 0.05); o.scale.setScalar(s); return o; }
 const layarBayar = (c, w, h, { mode = 'pindai', k = 1 } = {}) => { c.fillStyle = mode === 'lunas' ? '#3FAE5A' : mode === 'kosong' ? RED : '#F4F8FA'; c.fillRect(0, 0, w, h); if (mode === 'pindai') { c.strokeStyle = TEAL; c.lineWidth = 16; c.strokeRect(w * 0.14, h * 0.24, w * 0.72, w * 0.72); pola(c, w * 0.2, h * 0.24 + w * 0.06, w * 0.6); c.fillStyle = RED; c.fillRect(w * 0.14, h * 0.24 + w * 0.72 * k, w * 0.72, 9); text(c, 'PINDAI', w / 2, h * 0.13, 64); } else if (mode === 'tunggu') { text(c, 'MENUNGGU', w / 2, h * 0.45, 58, '#8A8496'); text(c, '...', w / 2, h * 0.55, 90, '#8A8496'); } else if (mode === 'saldo') { text(c, 'SALDO', w / 2, h * 0.2, 60, '#8A8496'); text(c, 'Rp50.000', w / 2, h * 0.33, 72); text(c, 'BAYAR', w / 2, h * 0.52, 54, '#8A8496'); text(c, 'Rp5.000', w / 2, h * 0.64, 72, ORANGE); if (k > 0.5) { c.fillStyle = GREEN; c.beginPath(); c.roundRect(w * 0.15, h * 0.76, w * 0.7, h * 0.13, 26); c.fill(); text(c, 'CUKUP', w / 2, h * 0.828, 62, '#FFFFFF'); } } else if (mode === 'kosong') { text(c, 'SALDO', w / 2, h * 0.36, 72, '#FFFFFF'); text(c, 'Rp0', w / 2, h * 0.52, 120, '#FFFFFF'); } else { c.strokeStyle = '#FFFFFF'; c.lineWidth = 38; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(w * 0.27, h * 0.42); c.lineTo(w * 0.44, h * 0.51); c.lineTo(w * 0.74, h * 0.3); c.stroke(); text(c, 'BERHASIL', w / 2, h * 0.68, 66, '#FFFFFF'); text(c, 'Rp5.000', w / 2, h * 0.79, 66, '#FFFFFF'); } };
 /** Kantor pos pusat: gedung kecil dengan pintu masuk dan keluar untuk amplop. */
@@ -33,7 +39,7 @@ function kalender() { return floating(board(new THREE.Group(), 3.0, 3.3, 820, (c
 function bank() { const o = new THREE.Group(); box(o, '#8A8496', 0, 1.1, 0, 2.6, 2.2, 1.4, 0.15); mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.16, 40).rotateX(Math.PI / 2), toon('#C9D3D2'), o, V(0, 1.15, 0.75)); for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3; rod(o, '#4A4750', [-0.55 * Math.cos(a), 1.15 - 0.55 * Math.sin(a), 0.9], [0.55 * Math.cos(a), 1.15 + 0.55 * Math.sin(a), 0.9], 0.055); } ball(o, '#F7C65B', 0, 1.15, 0.92, 0.16); const l = label(o, 'REKENING', 2.2, '#FFFFFF', INK, 0.55); l.position.set(0, 2.55, 0.3); return floating(o); }
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/qris.wav', cut: CUT,
   beeps: (S, E) => [[0.75, 1500, 0.07], [0.95, 1320, 0.1], [1.07, 1760, 0.22], [S.saldo + 1.7, 1200, 0.1], [S.switch + 0.2, 500, 0.35, 900], [S.ting + 0.2, 500, 0.35, 900], [E.ting - 0.35, 1320, 0.1], [E.ting - 0.23, 1760, 0.25], [S.uang + 1.5, 260, 0.08], ...every(E.uang - 0.3, 0.09, 4).map((t, i) => [t, 1500 + 160 * i, 0.06]), [S.kosong - 0.45, 1500, 0.07], [E.kosong + 0.15, 300, 0.3, 200]],
   build({ S, E, DURATION, actor, add, grab }) {
     const TO_STUDIO = S.kode - 0.4, TO_JALUR = S.saldo - 0.35, TO_UANG = S.duluan - 0.35, TO_END = S.kosong - 1.0, TING = E.ting - 0.35, BESOK = S.uang + 1.5;

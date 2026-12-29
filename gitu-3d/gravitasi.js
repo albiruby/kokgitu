@@ -11,7 +11,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['bisa', 'gitu', 0.8, 'Andai gravitasi hilang,|aku bisa *terbang!*', { baca: 'Girang, sambil lompat-lompat', blok: 1 }],
   ['terus', 'tara', 0.5, 'Terus *jatuh.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['lepas', 'gitu', 0.9, 'Begitu gravitasinya hilang,|nggak ada yang *nahan kita.*', { baca: 'Mulai menjelaskan', blok: 2 }],
   ['pelan', 'gitu', 0.6, 'Putaran Bumi bikin kita|*pelan-pelan lepas* dari tanah.', { baca: 'Pelan, melayang' }],
   ['meter', 'gitu', 0.7, 'Dalam 10 detik, naiknya|sekitar *satu setengah meter.*', { say: 'Dalam sepuluh detik, naiknya sekitar satu setengah meter.', baca: 'Angka dibaca jelas' }],
@@ -22,8 +22,15 @@ const LINES = [
   ['balik', 'gitu', 0.6, 'Gravitasinya balik,|semuanya *jatuh bareng!*', { tag: 'surprised', baca: 'Heboh' }],
   ['tiang', 'gitu', 2.0, 'Kalau gitu, aku|*pegangan tiang ini!*', { baca: 'Yakin, sok aman', blok: 4 }],
   ['jemur', 'tara', 0.6, 'Itu *tiang jemuran.*', { baca: 'Datar' }],
-  ['tawa', 'gitu', 0.9, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.9, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  bisa: [0.73, 4.36], terus: [43.27, 44.37], kaget: [4.84, 4.99], kokgitu: [46.56, 47.92], lepas: [7.37, 9.95],
+  pelan: [11.18, 13.84], meter: [14.83, 17.59], lompat: [18.28, 22.09], air: [23.25, 25.60], tahu: [26.63, 28.17],
+  sebelas: [28.75, 30.68], balik: [31.36, 35.20], tiang: [36.05, 38.12], jemur: [44.91, 46.36], tawa: [38.12, 38.55],
+  hal: [48.32, 49.88],
+};
 const M = 7.5 / 1.6; // satuan per meter
 function kursi() { const o = new THREE.Group(); box(o, '#E8533F', 0, 1.25, 0, 1.5, 0.18, 1.4, 0.08); box(o, '#E8533F', 0, 2.1, -0.62, 1.5, 1.5, 0.16, 0.12); for (const x of [-0.6, 0.6]) for (const z of [-0.55, 0.55]) rod(o, '#C43F2E', [x, 0, z * 1.1], [x * 0.95, 1.2, z], 0.08); return o; }
 function bola() { const o = new THREE.Group(); ball(o, '#F7C65B', 0, 0, 0, 0.62); for (const r of [[0, 0, 0], [Math.PI / 2, 0, 0], [0, Math.PI / 2, 0]]) { const m = mesh(new THREE.TorusGeometry(0.625, 0.025, 6, 48), toon('#A8683C', 0), o); m.rotation.set(...r); } return o; }
@@ -36,7 +43,7 @@ const kecilkan = (o) => { const g = new THREE.Group(); o.scale.multiplyScalar(0.
 const detik = () => floating(board(new THREE.Group(), 3.4, 2.1, 900, (c, w, h, { n = 0 }) => { c.fillStyle = '#16302E'; c.fillRect(0, 0, w, h); text(c, 'DETIK', w / 2, h * 0.2, 78, '#7FE0C8'); text(c, String(n), w / 2, h * 0.62, 300, n > 10 ? '#FF6B5A' : '#FFFFFF'); }, { frame: '#2D292E' }));
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/gravitasi.wav', cut: CUT,
   beeps: (S, E) => [...every(0.1, 0.62, 3).flatMap((t) => [[t, 300, 0.14, 520], [t + 0.5, 120, 0.06]]), [S.lepas + 0.5, 240, 1.4, 620], ...every(S.meter + 0.1, 0.24, 11).map((t) => [t, 1000, 0.03]), [S.lompat + 0.95, 300, 1.3, 1200], [S.air + 0.6, 420, 0.5, 700], [S.sebelas + 1.3, 1000, 0.12], [E.balik - 0.75, 900, 0.55, 200], [E.balik - 0.2, 85, 0.25], [E.balik - 0.05, 110, 0.15], [E.balik + 0.12, 95, 0.12], [S.tiang + 1.6, 260, 0.35, 180], [E.jemur + 0.2, 90, 0.2]],
   build({ S, E, DURATION, actor, add, models, press }) {
     const TO_LAPANG = S.lepas - 0.4, TO_LOMPAT = S.lompat - 0.35, TO_AIR = S.air - 0.35, TO_JATUH = S.sebelas - 0.35, TO_END = S.tiang - 0.95, NOL = S.lepas + 0.55, LONCAT = S.lompat + 0.95, BALIK = E.balik - 0.75;

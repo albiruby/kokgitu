@@ -9,9 +9,9 @@ Kanvas 1080 × 1920 px. Semua yang penting ada di **kotak tengah 1080 × 1440** 
 | Bagian | Letak (y) | Aturan |
 |---|---|---|
 | Tulisan utama | 320 sampai 760 | Montserrat 900, 130 sampai 170 px, paling banyak 2 baris |
-| Wajah Gitu | 760 sampai 1500 | Setengah badan atau lebih dekat, ekspresi jelas |
-| Benda topik | Di samping Gitu | Satu benda saja, dibesarkan |
-| Logo stempel | Sudut kanan bawah, di atas 1680 | Kecil, sekitar 180 px, selalu di tempat yang sama |
+| Wajah Max | 760 sampai 1500 | Setengah badan atau lebih dekat, ekspresi jelas |
+| Benda topik | Di samping Max | Satu benda saja, dibesarkan |
+| Logo stempel UNPACK | Sudut kanan bawah, di atas 1680 | Kecil, sekitar 180 px, selalu di tempat yang sama |
 
 ## Tulisan
 
@@ -43,4 +43,4 @@ Pakai yang paling cocok dari ekspresi baku: Curious, Surprised, atau Panic. Hind
 
 ## Per platform
 
-Cover khusus biasanya bisa diunggah di Reels dan TikTok. Di YouTube Shorts sering kali hanya bisa memilih satu frame dari video. Cek pilihannya di layar unggah, dan untuk Shorts pilih frame "Kok gitu?!" karena tulisannya sudah besar.
+Cover khusus biasanya bisa diunggah di Reels dan TikTok. Di YouTube Shorts sering kali hanya bisa memilih satu frame dari video. Cek pilihannya di layar unggah, dan untuk Shorts pilih frame "Bentar, bongkar dulu!" karena tulisannya sudah besar.

@@ -1,10 +1,10 @@
-# Musik KOK GITU?
+# Musik UNPACK
 
 **Status: dipilih sebagai musik tetap, tapi belum dipasang di video mana pun.** Pemasangannya lewat [`musik.js`](../musik.js); baru dites di 15 dari 30 episode.
 
 Melodi dan aransemennya asli, dibuat lewat [`tema.py`](./tema.py), jadi tidak perlu mencantumkan kredit musik. Bunyi alat musiknya dari FluidR3 GM (lisensi MIT).
 
-Motifnya tiga nada naik, mengikuti ucapan "Kok gi-tu?". Jawabannya tiga nada rendah yang sama persis, seperti gaya bicara Tara. Motif ini ada di semua versi.
+Motifnya tiga nada naik, mengikuti ucapan "Kok gi-tu?". Jawabannya tiga nada rendah yang sama persis, seperti gaya bicara Nova. Motif ini ada di semua versi.
 
 | Berkas | Untuk | Rasa |
 |---|---|---|

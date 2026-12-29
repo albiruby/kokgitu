@@ -14,9 +14,9 @@ Belum ada kerja sama. Aturan ini dipakai begitu ada tawaran. Ini bukan nasihat h
 
 - Hook tetap tentang pertanyaannya, bukan produknya.
 - Produk muncul satu kali di bagian penjelasan atau gag, paling lama sekitar 5 detik.
-- Tara boleh tetap datar soal produknya. Itu yang membuatnya terasa jujur.
+- Nova boleh tetap datar soal produknya. Itu yang membuatnya terasa jujur.
 - Fakta dari sponsor disebut sebagai fakta dari sponsor.
-- "Kok gitu?!" dan "Hal biasa, ternyata luar biasa." tidak dijual sebagai slogan produk.
+- "Bentar, bongkar dulu!" dan "Oke, kebongkar!" tidak dijual sebagai slogan produk.
 
 ## Cara menandainya
 
@@ -41,7 +41,7 @@ Tandai setiap kali ada bayaran, barang gratis, atau imbalan lain. Lakukan **keti
 - Berapa kali revisi, dan bagian mana yang boleh direvisi.
 - Berapa lama merek boleh memakai videonya, di mana, dan apakah boleh dijadikan iklan.
 - Bayaran, tanggal bayar, dan biaya kalau dibatalkan.
-- Karakter Gitu dan Tara tetap milik channel.
+- Karakter Max dan Nova tetap milik channel.
 - Apakah ada larangan bekerja sama dengan pesaing, dan sampai kapan.
 
 ## Yang dicatat setelah tayang

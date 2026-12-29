@@ -1,5 +1,6 @@
 // Alat bersama untuk episode: urutan suara, mulut, kamera, teks, dan transisi.
 import * as THREE from 'three';
+import { merek as pita } from './merek.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
@@ -225,9 +226,12 @@ export function capLines(t, at, x, y, r) {
   g.restore();
 }
 
+/** Tulisan merek (pita UNPACK) berpusat di (x, y). */
+export const merek = (x, y, lebar, scale) => pita(g, x, y, lebar, scale);
+
 export const show = (a, b, t) => (t < a || t >= b + 0.15 ? 0 : t < b ? pop(a, t) : 1 - smooth(b, b + 0.15, t)); // muncul lalu mengecil
 
-export function wipe(at, t) { // transisi Mode Kok Gitu: lingkaran oranye menutup lalu membuka
+export function wipe(at, t) { // transisi Mode Bongkar: lingkaran oranye menutup lalu membuka
   const d = 0.3, far = Math.hypot(W, H) / 2;
   if (t < at - d || t > at + d || mode.polos) return;
   g.fillStyle = ORANGE; g.beginPath();

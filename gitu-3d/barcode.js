@@ -7,14 +7,14 @@ import { W, H, FPS, RATE, buildStage, shadowed, timeline, mixVoice, mouths, fram
 
 // [kunci, siapa, dari, sampai, jeda sebelum]; semua dari audio/barcode.wav
 const PHRASES = [
-  ['tara', 'gitu', 0, 1.2, 0.4], ['satu', 'gitu', 1.46, 2.54, 0.15], ['tiga', 'tara', 49.12, 49.86, 1.15],
+  ['tara', 'gitu', 56.15, 57.84, 0.4], ['satu', 'gitu', 1.46, 2.54, 0.15], ['tiga', 'tara', 49.12, 49.86, 1.15],
   ['lho', 'gitu', 3.26, 3.54, 0.5], ['bunyi', 'gitu', 4.1, 4.8, 0.3], ['tit', 'gitu', 5.44, 5.68, 0.1], ['kok', 'gitu', 5.76, 6.16, 0.2], ['langsung', 'gitu', 6.6, 7.68, 0.1],
-  ['kaget', 'gitu', 8.06, 8.46, 0.25], ['kokgitu', 'gitu', 8.68, 9.26, 0.05],
+  ['kaget', 'gitu', 8.06, 8.46, 0.25], ['kokgitu', 'gitu', 52.43, 53.79, 0.05],
   ['harga', 'gitu', 9.88, 12.58, 0.9], ['nomor', 'gitu', 12.96, 13.94, 0.4], ['ktp', 'gitu', 14.26, 16.14, 0.35],
   ['scan', 'gitu', 16.64, 19.84, 0.55], ['ketemu', 'gitu', 20.24, 22.14, 0.35],
   ['pertama', 'gitu', 23.1, 25.84, 0.8], ['karet', 'gitu', 26.06, 26.9, 0.15], ['tahun', 'gitu', 27.14, 28.92, 0.25],
   ['tahu', 'gitu', 29.72, 31.06, 0.75], ['depan', 'gitu', 31.68, 34.02, 0.4], ['belum', 'gitu', 35.96, 38.34, 0.5], ['terbit', 'gitu', 38.96, 41.66, 0.4],
-  ['aku', 'gitu', 42.46, 44.5, 1.0], ['nihil', 'tara', 51.06, 52.23, 1.0], ['tawa', 'gitu', 44.54, 45.06, 0.5], ['hal', 'gitu', 45.4, 48.24, 0.15],
+  ['aku', 'gitu', 42.46, 44.5, 1.0], ['nihil', 'tara', 51.06, 52.23, 1.0], ['tawa', 'gitu', 44.54, 45.06, 0.5], ['hal', 'gitu', 54.19, 55.75, 0.15],
 ];
 const time = timeline(PHRASES), { S, E } = time, SILENT = new Set(['kaget', 'tawa']);
 export const DURATION = time.DURATION;
@@ -83,7 +83,7 @@ const SHOTS = [
 
 // ---------- teks ----------
 const SUBS = [ // [kalimat awal, kalimat akhir, baris]
-  ['tara', 'satu', ['Tara, *permen karetnya* satu!']], ['tiga', 'tiga', ['*Tiga ribu.*']], ['lho', 'tit', ['Lho? Cuma bunyi *"tit"*,']], ['kok', 'langsung', ['kok langsung tahu', '*harganya?*']],
+  ['tara', 'satu', ['Nova, *permen karetnya* satu!']], ['tiga', 'tiga', ['*Tiga ribu.*']], ['lho', 'tit', ['Lho? Cuma bunyi *"tit"*,']], ['kok', 'langsung', ['kok langsung tahu', '*harganya?*']],
   ['harga', 'harga', ['Ternyata, barcode biasanya', '*nggak nyimpen harga.*']], ['nomor', 'nomor', ['Isinya cuma *nomor.*']], ['ktp', 'ktp', ['Kayak *nomor KTP*,', 'tapi buat barang.']],
   ['scan', 'scan', ['Begitu di-scan, komputer toko', 'nyari *nomor itu* di daftarnya.']], ['ketemu', 'ketemu', ['Ketemu, deh,', '*nama sama harganya!*']],
   ['pertama', 'pertama', ['Barang pertama yang barcode-nya', 'di-scan di supermarket itu,']], ['karet', 'karet', ['*permen karet!*']], ['tahun', 'tahun', ['Tahun *1974*, di Amerika.']],
@@ -104,7 +104,7 @@ function overlay(t) {
   }
   stamp('TIT!', 800, 1500, 140, show(TIT, TIT + 0.6, t), TEAL, -0.1);
   stamp('TET-TOT!', 610, 1480, 120, show(FAIL, FAIL + 0.7, t), RED, -0.08);
-  if (t >= S.kokgitu - 0.03 && t < TO_STUDIO + 0.02) stamp('KOK GITU?', W / 2, 1400, 170, pop(S.kokgitu - 0.03, t, 0.32), ORANGE);
+  if (t >= S.kokgitu - 0.03 && t < TO_STUDIO + 0.02) stamp('BONGKAR DULU!', W / 2, 1400, 170, pop(S.kokgitu - 0.03, t, 0.32), ORANGE);
   capLines(t, S.hal, W / 2, 440, 345);
   for (const at of [TO_STUDIO, TO_END]) wipe(at, t);
 }

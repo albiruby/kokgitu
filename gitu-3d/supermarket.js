@@ -10,7 +10,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['susu', 'gitu', 1.0, 'Aku cuma mau|*beli susu!*', { baca: 'Bingung lihat troli sendiri', blok: 1 }],
   ['penuh', 'tara', 0.5, 'Itu trolinya *penuh.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['belakang', 'gitu', 0.9, 'Susu sering ditaruh|di *paling belakang.*', { baca: 'Mulai menjelaskan', blok: 2 }],
   ['lewat', 'gitu', 0.6, 'Jadi kita *lewatin* rak|yang lain dulu.', { baca: 'Pelan, mulai curiga' }],
   ['jauh', 'gitu', 0.7, 'Di satu penelitian, makin jauh|jalannya, *makin banyak belanjanya.*', { baca: 'Takjub' }],
@@ -20,8 +20,14 @@ const LINES = [
   ['daftar', 'gitu', 0.8, 'Biar aman,|bawa *daftar belanja!*', { baca: 'Memberi tips, ceria' }],
   ['mana', 'gitu', 1.3, 'Eh, *susunya mana?*', { tag: 'surprised', baca: 'Panik cari-cari', blok: 4 }],
   ['lupa', 'tara', 0.6, '*Kelupaan.*', { baca: 'Datar' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  susu: [0.00, 1.47], penuh: [32.47, 33.81], kaget: [1.80, 2.07], kokgitu: [35.83, 37.19], belakang: [3.81, 6.23],
+  lewat: [6.86, 8.67], jauh: [9.13, 13.23], meter: [14.01, 17.02], tahu: [17.42, 18.58], gudang: [19.53, 23.52],
+  daftar: [24.64, 26.39], mana: [27.02, 28.23], lupa: [34.78, 35.63], tawa: [28.56, 29.68], hal: [37.59, 39.15],
+};
 const WARNA = [RED, '#F7C65B', '#4DA3D9', '#7CBF5B', '#C96FB5', ORANGE, TEAL];
 const kotakSusu = (parent, x, y, z, k = 1) => { const o = new THREE.Group(); box(o, '#FFFFFF', 0, 0.5, 0, 0.62, 1.0, 0.55, 0.04); box(o, '#4DA3D9', 0, 0.36, 0, 0.64, 0.36, 0.57, 0.04, 0.002); const a = new THREE.Shape(); a.moveTo(-0.28, 0); a.lineTo(0.28, 0); a.lineTo(0, 0.3); a.closePath(); mesh(new THREE.ExtrudeGeometry(a, { depth: 0.56, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02 }), toon('#FFFFFF'), o, V(0, 1.0, -0.28)); box(o, '#4DA3D9', 0, 1.36, 0, 0.1, 0.2, 0.6, 0.03); o.position.set(x, y, z); o.scale.setScalar(k); parent.add(o); return o; };
 /** Barang belanja: kotak, kaleng, botol, atau buah, tergantung nomor. */
@@ -50,7 +56,7 @@ function buildGudang() { const s = buildPanggung('#D9C7A8'), g = new THREE.Group
 const daftar = () => floating(board(new THREE.Group(), 3.5, 3.9, 900, (c, w, h, { k = 0 }) => { c.fillStyle = '#FFFDF6'; c.fillRect(0, 0, w, h); c.fillStyle = ORANGE; c.fillRect(0, 0, w, 190); text(c, 'BELANJA', w / 2, 100, 120, '#FFFFFF'); c.strokeStyle = INK; c.lineWidth = 14; c.strokeRect(110, 380, 130, 130); text(c, 'SUSU', 300, 450, 150, INK, 'left'); if (k > 0) { c.strokeStyle = GREEN; c.lineWidth = 34; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(125, 440); if (k > 0.3) c.lineTo(175, 495); if (k > 0.6) c.lineTo(275, 345); c.stroke(); } text(c, 'udah, itu aja', w / 2, 750, 84, '#8A8496'); }, { frame: '#8F5A2E' }));
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/supermarket.wav', cut: CUT,
   beeps: (S, E) => [...every(0.1, 0.16, 5).map((t) => [t, 1900, 0.03]), [0.85, 160, 0.1], ...every(S.lewat + 0.3, 0.42, 5).map((t, i) => [t, 620 + 90 * i, 0.07]), [S.meter + 0.9, 500, 0.1], [E.meter - 0.4, 1500, 0.06], [E.meter - 0.33, 1900, 0.14], ...every(S.gudang + 0.9, 0.55, 4).map((t) => [t, 200, 0.06]), [S.daftar + 1.1, 1320, 0.09], [S.daftar + 1.2, 1760, 0.14], ...every(S.mana - 0.7, 0.25, 4).map((t) => [t, 230, 0.05])],
   build({ S, E, DURATION, actor, add, press }) {
     const TO_STUDIO = S.belakang - 0.4, TO_JAUH = S.jauh - 0.35, TO_GUDANG = S.gudang - 0.35, TO_DAFTAR = S.daftar - 0.35, TO_END = S.mana - 1.0;

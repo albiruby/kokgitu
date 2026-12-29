@@ -10,7 +10,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['akhir', 'gitu', 1.0, 'Hah? Udah *akhir tahun* lagi?', { tag: 'surprised', baca: 'Kaget', blok: 1 }],
   ['januari', 'tara', 0.5, 'Kemarin masih *Januari.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['lima', 'gitu', 0.9, 'Waktu umur 5, setahun itu|*seperlima* hidup kita.', { say: 'Waktu umur lima, setahun itu seperlima hidup kita.', baca: 'Mulai menjelaskan', blok: 2 }],
   ['limapuluh', 'gitu', 0.6, 'Di umur 50, setahun cuma|*seperlima puluhnya.*', { say: 'Di umur lima puluh, setahun cuma seperlima puluhnya.', baca: 'Takjub' }],
   ['dugaan', 'gitu', 0.6, 'Tapi itu baru *satu dugaan.*', { baca: 'Hati-hati' }],
@@ -21,8 +21,15 @@ const LINES = [
   ['coba', 'gitu', 0.7, 'Tapi nyoba hal baru|*nggak ada ruginya.*', { baca: 'Mengajak' }],
   ['pagi', 'gitu', 1.2, 'Besok aku|*bangun pagi!*', { baca: 'Penuh tekad', blok: 4 }],
   ['banget', 'tara', 0.6, 'Itu *baru banget.*', { baca: 'Datar' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  akhir: [0.00, 1.89], januari: [38.25, 39.90], kaget: [2.20, 2.65], kokgitu: [41.53, 42.89], lima: [4.46, 8.26],
+  limapuluh: [8.92, 12.57], dugaan: [13.09, 15.51], baru: [16.23, 18.85], sama: [19.72, 22.89], tahu: [23.82, 25.01],
+  pasti: [25.44, 28.14], coba: [28.48, 31.12], pagi: [31.43, 32.92], banget: [40.46, 41.33], tawa: [33.17, 33.43],
+  hal: [43.29, 44.85],
+};
 const BULAN = ['JANUARI', 'FEBRUARI', 'MARET', 'APRIL', 'MEI', 'JUNI', 'JULI', 'AGUSTUS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DESEMBER'], WARNA = [RED, '#F7C65B', '#4DA3D9', '#C96FB5', GREEN, ORANGE, TEAL];
 const lembarBulan = (i, w = 2.9, h = 3.2) => board(new THREE.Group(), w, h, 700, (c, cw, ch) => { c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, cw, ch); c.fillStyle = WARNA[i % 7]; c.fillRect(0, 0, cw, 190); text(c, BULAN[i], cw / 2, 102, 100, '#FFFFFF'); for (let d = 0; d < 28; d++) { c.fillStyle = d % 7 === 6 ? '#F9C9C0' : '#E8ECEB'; c.beginPath(); c.roundRect(50 + (d % 7) * 87, 240 + Math.floor(d / 7) * 128, 74, 104, 12); c.fill(); } }, { frame: '#FFFFFF', depth: 0.03, edge: 0.03 });
 /** Kamar dengan kalender sobek di dinding. */
@@ -33,7 +40,7 @@ function kue(n, warna) { const o = new THREE.Group(), a = Math.PI * 2 / n, irisa
 function foto(i) { const o = new THREE.Group(); box(o, '#FFFFFF', 0, 0, 0, 1.7, 1.9, 0.1, 0.04); const lat = ['#BDE7F0', '#FFE8A8', '#D7F0C9', '#F9D3E2', '#D9D3F2', '#CFCBD6'][i]; box(o, lat, 0, 0.14, 0.05, 1.45, 1.35, 0.04, 0.02, 0.002); const z = 0.16; if (i === 0) { box(o, '#F2DCA8', 0, -0.36, z - 0.04, 1.44, 0.34, 0.06, 0.02, 0); ball(o, '#F7C65B', 0.42, 0.5, z, 0.17, undefined, 0.06); rod(o, '#8F5A2E', [-0.3, -0.3, z], [-0.2, 0.3, z], 0.05); for (let k = 0; k < 5; k++) { const l = ball(o, GREEN, -0.2 + 0.24 * Math.cos(k * 1.05 - 0.5), 0.34 + 0.16 * Math.sin(k * 1.05 - 0.5), z, 0.22, 0.07, 0.05, 0.003); l.rotation.z = k * 1.05 - 0.5; } } else if (i === 1) { for (const q of [-0.32, 0.32]) mesh(new THREE.TorusGeometry(0.24, 0.045, 10, 32), toon(INK, 0), o, V(q, -0.2, z)); rod(o, RED, [-0.32, -0.2, z], [-0.05, 0.12, z], 0.04); rod(o, RED, [-0.05, 0.12, z], [0.25, 0.12, z], 0.04); rod(o, RED, [0.25, 0.12, z], [0.32, -0.2, z], 0.04); rod(o, RED, [-0.05, 0.12, z], [0.02, -0.2, z], 0.04); rod(o, RED, [0.02, -0.2, z], [0.25, 0.12, z], 0.04); box(o, INK, -0.08, 0.22, z, 0.26, 0.07, 0.1, 0.03, 0); } else if (i === 2) { const s = new THREE.Shape(); s.moveTo(-0.7, 0); s.lineTo(0.7, 0); s.lineTo(0.15, 0.72); s.lineTo(-0.02, 0.55); s.lineTo(-0.2, 0.8); s.closePath(); mesh(new THREE.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: false }), toon('#6FA878', 0.003), o, V(0, -0.5, 0.09)); ball(o, '#FFFFFF', 0.35, 0.55, z, 0.2, 0.1, 0.05, 0.002); } else if (i === 3) { lathe(o, '#F7A8C4', [[0, 0], [0.42, 0], [0.42, 0.3], [0, 0.3]]).position.set(0, -0.4, z + 0.1); lathe(o, '#FFFFFF', [[0, 0], [0.3, 0], [0.3, 0.25], [0, 0.25]]).position.set(0, -0.1, z + 0.1); rod(o, TEAL, [0, 0.15, z + 0.1], [0, 0.42, z + 0.1], 0.04); ball(o, '#FFC857', 0, 0.5, z + 0.1, 0.06, 0.1); } else if (i === 4) { box(o, '#A9703C', 0, -0.12, z + 0.05, 0.34, 0.7, 0.12, 0.12); ball(o, '#C98F5A', 0, -0.25, z + 0.05, 0.36, 0.3, 0.1); ball(o, INK, 0, -0.2, z + 0.15, 0.1, undefined, 0.02, 0); rod(o, '#8F5A2E', [0, 0.1, z + 0.05], [0, 0.68, z + 0.05], 0.05); } else { box(o, '#8A8496', 0, -0.02, z, 0.95, 0.62, 0.08, 0.04); box(o, '#BDE7F0', 0, -0.02, z + 0.05, 0.8, 0.47, 0.03, 0.02, 0); box(o, '#6B6570', 0, -0.42, z + 0.05, 1.1, 0.08, 0.2, 0.03); } return floating(o); }
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/waktu.wav', cut: CUT,
   beeps: (S, E) => [...every(0.12, 0.085, 11).map((t, i) => [t, 900 - 30 * i, 0.05, 400]), [S.lima + 1.5, 500, 0.15, 800], [S.limapuluh + 1.5, 1300, 0.08], ...every(S.baru + 0.3, 0.3, 5).map((t, i) => [t, 600 + 80 * i, 0.08]), ...every(S.sama + 0.2, 0.2, 6).map((t) => [t, 280, 0.06]), [S.pasti + 0.9, 440, 0.25, 620], [S.pagi + 0.6, 1300, 0.08], [S.pagi + 0.75, 1300, 0.08], [S.pagi + 0.9, 1300, 0.08]],
   build({ S, E, DURATION, actor, add }) {
     const TO_STUDIO = S.lima - 0.4, TO_BARU = S.baru - 0.35, TO_PASTI = S.pasti - 0.35, TO_END = S.pagi - 0.95;

@@ -6,14 +6,24 @@ Semua suara karakter dibuat dengan Google AI Studio (TTS). Bunyi efek dibuat di 
 
 | Karakter | Suara | Umur | Nada | Ciri yang harus selalu terdengar |
 |---|---|---|---|---|
-| Gitu | **Puck** | 18 | Santai, penasaran, ekspresif | Naik turun jelas. Kaget dan senang terdengar beda. |
-| Tara | **Achernar** | 18 | Datar, cuek, sedikit malas | Tidak ikut heboh walaupun Gitu heboh. Hampir selalu satu kalimat pendek. |
+| Max | **Puck** | 18 | Santai, penasaran, energik | Naik turun jelas. Kaget dan senang terdengar beda. |
+| Nova | **Achernar** | 18 | Datar, cool, sedikit nyindir | Tidak ikut heboh walaupun Max heboh. Hampir selalu satu kalimat pendek. |
 
 Bapak, Ibu, Kakak, Mas, dan Penguji **belum pernah bicara**. Kalau nanti perlu suara, pilih satu suara untuk satu karakter, catat di tabel ini, lalu jangan diganti.
 
+## Celetukan khas (klip tetap)
+
+Tiga kalimat ini sudah direkam sekali dan dipakai ulang di semua video, supaya nadanya selalu sama. Jangan direkam ulang per episode.
+
+| Kalimat | Yang bicara | Berkas | Style saat direkam |
+|---|---|---|---|
+| "Bentar, bongkar dulu!" | Max | `gitu-3d/audio/khas/bentar.wav` | Cowok 18 tahun, persuasif, mengajak pendengar ikut penasaran, hangat dan meyakinkan, sedikit menggoda, tempo sedang |
+| "Biasa aja." | Nova | `gitu-3d/audio/khas/biasa.wav` | Cewek 18 tahun, datar, santai tapi percaya diri, cool, sedikit nyindir |
+| "Oke, kebongkar!" | Max | `gitu-3d/audio/khas/kebongkar.wav` | Cowok 18 tahun, ceria dan antusias, diucapkan menyambung tanpa jeda antar kata |
+
 ## Isi kolom Style
 
-Tempel persis seperti ini di kolom Style, bukan di teks yang dibaca.
+Untuk dialog biasa. Tempel persis seperti ini di kolom Style, bukan di teks yang dibaca.
 
 ```text
 Cowok 18 tahun, santai, penasaran, ekspresif, bahasa Indonesia sehari-hari. Beri jeda hening sekitar 1 detik di antara paragraf. Baca satu kali saja, jangan diulang.
@@ -29,14 +39,14 @@ Ditulis di awal kalimat. Pakai yang ada di tabel ini dulu sebelum menambah yang 
 
 | Tanda | Dipakai untuk |
 |---|---|
-| `<gasp>` | Tepat sebelum "Kok gitu?!" |
+| `<gasp>` | Tepat sebelum "Bentar, bongkar dulu!" |
 | `<surprised>` | Hook dan fakta yang mengejutkan |
 | `<whispers>` | "Tapi, tahu nggak?" |
 | `<excited>` | Senang, ajakan, kabar baik |
-| `<laugh>` | Tepat sebelum "Hal biasa, ternyata luar biasa." |
+| `<laugh>` | Tepat sebelum "Oke, kebongkar!" |
 | `<yawn>`, `<confused>`, `<tired>` | Hanya kalau adegannya memang begitu |
 
-Tara tidak memakai tanda gaya. Nadanya sudah diatur lewat Style.
+Nova tidak memakai tanda gaya. Nadanya sudah diatur lewat Style.
 
 ## Cara baca
 
@@ -63,7 +73,7 @@ Kalau ada kata baru yang dibaca salah, tambahkan di sini setelah ketemu ejaan ya
 ## Langkah merekam
 
 1. Buka `laporan-vo.md` di folder episode. Teks di situ sudah siap salin.
-2. Di AI Studio, pilih TTS mode dua pembicara: Gitu = Puck, Tara = Achernar.
+2. Di AI Studio, pilih TTS mode dua pembicara: Max = Puck, Nova = Achernar.
 3. Tempel Style, lalu semua blok. Jalankan satu kali untuk satu episode.
 4. Dengarkan sampai habis dengan daftar cek di bawah.
 5. Simpan sebagai `audio/semua.wav` di folder episode.
@@ -75,17 +85,13 @@ Kalau hanya satu kalimat yang jelek, ulangi bloknya saja dan simpan sebagai berk
 - [ ] Semua kalimat ada, tidak ada yang diulang.
 - [ ] Ada jeda hening di antara paragraf, supaya bisa dipotong bersih.
 - [ ] Tanda gaya tidak ikut dibacakan.
-- [ ] Suara Gitu dan Tara tidak tertukar.
-- [ ] "Kok gitu?!" jadi kalimat paling ekspresif di video.
+- [ ] Suara Max dan Nova tidak tertukar.
+- [ ] "Bentar, bongkar dulu!" jadi kalimat paling ekspresif di video.
 - [ ] Catatan khusus di akhir `laporan-vo.md` sudah dipenuhi.
 
-## Contoh acuan
+## Berkas yang dipakai video
 
-Rekaman yang sudah dipakai di video jadi, untuk dibandingkan dengan rekaman baru:
-
-- [`Barcode/audio/semua.wav`](../Barcode/audio/semua.wav)
-- [`Bulan-hilang/audio/semua.wav`](../Bulan-hilang/audio/semua.wav)
-- [`Ikut-ikutan/audio/gitu.wav`](../Ikut-ikutan/audio/gitu.wav) dan [`tara.wav`](../Ikut-ikutan/audio/tara.wav)
+Rekaman tiap episode ada di `gitu-3d/audio/<episode>.wav`. Untuk membandingkan nada rekaman baru, pakai klip di `gitu-3d/audio/khas/`.
 
 ## Label AI saat mengunggah
 

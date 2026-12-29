@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cover</title>
+<style>html,body{margin:0;height:100%;background:#1A1519;display:grid;place-items:center}canvas{max-width:100%;max-height:100vh}</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<!-- Cover per episode (aturan: dokumen/cover.md). Gambarnya adegan episode itu sendiri tanpa teks, kameranya diatur di sampul.js.
+     ?ep=kopi  buat preview/sampul-kopi.png      ?ep=kopi&pindai=1  lembar cuplikan polos untuk memilih detik -->
+<script type="module">
+import * as THREE from 'three';
+import { SAMPUL, gambarSampul } from './sampul.js';
+const params = new URLSearchParams(location.search), ep = params.get('ep');
+
+// Cover = potongan 9:16 dari adegan: kamera digeser dan didekatkan tepat sebelum matriksnya dihitung, jadi tidak ada gambar yang diperbesar.
+// potong = [u, v, tinggi] dalam piksel frame asli 1080×1920 (pusat potongan dan tingginya).
+let potong = null;
+const asli = THREE.PerspectiveCamera.prototype.updateMatrixWorld, m = new THREE.Matrix4(), tuju = new THREE.Vector3();
+THREE.PerspectiveCamera.prototype.updateMatrixWorld = function (force) {
+  if (potong && !(this.userData.sudah && this.userData.sudah.equals(this.position))) {
+    const [u, v, tinggi] = potong, tan = Math.tan(THREE.MathUtils.degToRad(this.fov / 2));
+    const jarak = this.position.z, h = 2 * jarak * tan, x = this.position.x, y = this.position.y - jarak * 0.05;
+    const h2 = h * tinggi / 1920, x2 = x + (u - 540) * h / 1920, y2 = y - (v - 960) * h / 1920, jarak2 = h2 / 2 / tan;
+    this.position.set(x2, y2 + jarak2 * 0.05, jarak2);
+    this.userData.sudah = this.position.clone();
+    this.quaternion.setFromRotationMatrix(m.lookAt(this.position, tuju.set(x2, y2, 0), this.up));
+  }
+  asli.call(this, force);
+};
+
+// Simpan gambar 3D murni saat episode menyalinnya ke kanvas 2D, sebelum subtitle dan cap digambar di atasnya.
+const polos = document.createElement('canvas'); polos.width = 1080; polos.height = 1920;
+const salin = CanvasRenderingContext2D.prototype.drawImage, pg = polos.getContext('2d');
+CanvasRenderingContext2D.prototype.drawImage = function (src, ...a) {
+  if (src instanceof HTMLCanvasElement && src.width === 1080 && this !== pg && src.getContext('webgl2')) salin.call(pg, src, 0, 0);
+  return salin.call(this, src, ...a);
+};
+
+const file = { video: './video.js' }[ep] || `./${ep}.js`;
+const { renderAt, DURATION, CUES } = await import(file);
+const post = (name, c) => fetch(`/save/${name}`, { method: 'POST', body: c.toDataURL('image/png') });
+
+if (params.has('pindai')) { // satu frame di tengah tiap kalimat, dengan kamera asli
+  const kunci = Object.keys(CUES.S).filter((k) => CUES.E[k] !== undefined);
+  let waktu = kunci.map((k) => +((CUES.S[k] + CUES.E[k]) / 2).toFixed(1));
+  waktu = [...new Set(waktu)].sort((a, b) => a - b).filter((t) => t < DURATION);
+  if (params.has('at')) waktu = params.get('at').split(',').map(Number);
+  const kolom = 8, sheet = document.createElement('canvas');
+  sheet.width = kolom * 240; sheet.height = Math.ceil(waktu.length / kolom) * 427;
+  const s = sheet.getContext('2d');
+  waktu.forEach((t, i) => {
+    renderAt(t);
+    const x = (i % kolom) * 240, y = Math.floor(i / kolom) * 427;
+    s.drawImage(polos, x, y, 240, 427);
+    s.fillStyle = '#1A1519'; s.fillRect(x, y + 401, 66, 26);
+    s.fillStyle = '#FFFFFF'; s.font = '700 18px sans-serif'; s.fillText(t.toFixed(1), x + 8, y + 420);
+  });
+  await post(`pindai-${ep}.png`, sheet);
+} else {
+  const c = SAMPUL[ep];
+  potong = c.potong || null;
+  renderAt(c.t);
+  const hasil = await gambarSampul(polos, c);
+  document.body.appendChild(hasil);
+  await post(`sampul-${ep}.png`, hasil);
+}
+document.title = 'tersimpan';
+</script>
+</body>
+</html>

@@ -1,25 +1,17 @@
 # Model sheet pemeran
 
-Acuan penampilan, ekspresi, dan pose. Sheet Gitu ada di [`Kok Gitu_ Character Model Sheet.png`](../Kok%20Gitu_%20Character%20Model%20Sheet.png).
+Dirender langsung dari model 3D (`gitu-3d/gitu.js`), jadi selalu sama dengan yang tampil di video. Semua pemeran: [`pemeran.png`](./pemeran.png).
 
-| Karakter | Sheet |
-|---|---|
-| Tara | [`tara.jpg`](./tara.jpg) |
-| Bapak | [`bapak.jpg`](./bapak.jpg) |
-| Ibu | [`ibu.jpg`](./ibu.jpg) |
-| Kakak | [`kakak.jpg`](./kakak.jpg) |
-| Mas | [`mas.jpg`](./mas.jpg) |
-| Penguji | [`penguji.jpg`](./penguji.jpg) |
-
-## Kalau sheet dan model 3D berbeda
-
-Yang benar adalah model 3D, karena itu yang tampil di video.
-
-| Bagian | Di sheet | Yang dipakai di video |
+| Karakter | Tampak depan, serong, samping, belakang | Lainnya |
 |---|---|---|
-| Sol sandal | Sewarna tali | Putih |
-| Telinga Ibu, Kakak, Penguji | Kelihatan | Tertutup rambut |
-| Warna | Bisa bergeser sedikit, misalnya kulit dan kaus Bapak | Kode warna di `CAST` dalam `gitu-3d/gitu.js` |
-| Kacamata Penguji | Tidak ada | Bulat, bingkai hitam, supaya beda dari Kakak |
+| Max | [`max.png`](./max.png) | [ekspresi](./max-ekspresi.png), [pose](./max-pose.png) |
+| Nova | [`nova.png`](./nova.png) | [ekspresi](./nova-ekspresi.png) |
+| Bapak | [`bapak.png`](./bapak.png) | |
+| Ibu | [`ibu.png`](./ibu.png) | |
+| Kakak | [`kakak.png`](./kakak.png) | |
+| Mas | [`mas.png`](./mas.png) | |
+| Penguji | [`penguji.png`](./penguji.png) | |
 
-Salah ketik di gambar yang bisa diabaikan: "Color Paletts" di sheet Bapak dan "Eurekal" di sheet Penguji.
+## Membuat ulang
+
+Jalankan `python gitu-3d/server.py`, lalu buka `index.html?view=turn&who=tara&save=nama` (`view` bisa `turn`, `expr`, `pose`, atau `cast`; tanpa `who` berarti Max). Hasilnya di `gitu-3d/preview/`.

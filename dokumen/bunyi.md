@@ -20,7 +20,7 @@ Pakai ini dulu supaya bunyi yang sama selalu berarti hal yang sama.
 | Muncul | 780 sampai 1300 Hz, 0,07 detik, naik tiap benda | Ikon atau tanda tanya muncul satu per satu |
 | Tekan tombol | 900 sampai 1500 Hz, 0,07 detik | Tombol, layar HP |
 | Ketik atau detik jam | 900 sampai 1000 Hz, 0,04 detik | Diulang teratur |
-| Gagal | 300 Hz, 0,12 detik | Salah, kosong, gag Tara |
+| Gagal | 300 Hz, 0,12 detik | Salah, kosong, gag Nova |
 | Benda jatuh | 120 sampai 170 Hz, 0,09 sampai 0,16 detik | Benturan |
 | Langkah | 160 dan 190 Hz bergantian, 0,03 sampai 0,07 detik | Jalan kaki |
 | Lewat cepat | Desis 500 ke 900 atau 1500 Hz, 0,13 sampai 0,35 detik | Benda melesat, ganti klip |
@@ -46,7 +46,7 @@ Diatur otomatis di `alat.js`: suara orang paling depan dan diratakan tiap kalima
 Pemasangannya otomatis lewat `gitu-3d/musik.js`:
 
 - Lagu dipilih dari kategori episodenya.
-- Musik berhenti tepat sebelum "Kok gitu?!", lalu masuk lagi saat pindah tempat.
-- Bar terakhir jatuh tepat di stempel logo, jadi tiga nada "kok gi-tu?" selalu menutup video.
+- Musik berhenti tepat sebelum "Bentar, bongkar dulu!", lalu masuk lagi saat pindah tempat.
+- Bar terakhir jatuh tepat di stempel logo, jadi tiga nada penutup selalu menutup video.
 - Musik mengecil sendiri selama ada yang bicara.
 - Tidak perlu kredit musik di caption.

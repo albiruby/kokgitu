@@ -10,7 +10,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['tidur', 'gitu', 0.9, 'Dia tidur,|terus *dibayar?!*', { tag: 'surprised', baca: 'Nggak percaya', blok: 1 }],
   ['iri', 'tara', 0.5, 'Jangan *iri.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['nama', 'gitu', 0.9, 'Namanya *inspektur hotel,*|atau tamu misterius.', { baca: 'Sok misterius', blok: 2 }],
   ['diam', 'gitu', 0.5, 'Dia nginap *diam-diam,*|kayak tamu biasa.', { baca: 'Pelan' }],
   ['sambut', 'gitu', 0.6, 'Yang dicatat: *disambutnya*|cepat nggak?', { baca: 'Serius' }],
@@ -20,8 +20,14 @@ const LINES = [
   ['rapi', 'gitu', 0.6, 'Buat ngecek: *dirapiin,*|atau dibiarin?', { baca: 'Penasaran' }],
   ['bisa', 'gitu', 2.5, 'Aku juga bisa|*tidur seharian!*', { baca: 'Yakin banget', blok: 4 }],
   ['mana', 'tara', 0.6, '*Laporannya* mana?', { baca: 'Datar' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  tidur: [0.00, 3.54], iri: [37.22, 38.21], kaget: [3.80, 4.07], kokgitu: [39.86, 41.22], nama: [5.99, 10.25],
+  diam: [10.95, 12.98], sambut: [13.79, 16.36], bersih: [17.26, 20.86], tahu: [21.87, 22.95], acak: [23.88, 26.22],
+  rapi: [26.92, 29.45], bisa: [30.15, 32.29], mana: [38.97, 39.66], tawa: [33.06, 33.27], hal: [41.62, 43.18],
+};
 function buildHotel() { const s = kamar({ wall: '#D8E4E0', floor: '#A8744A', jendela: [-3.1, 8.6], malam: true }); box(s, '#C96F4A', 0, 0.03, 1.4, 13, 0.08, 7, 0.03, 0); const l = board(s, 2.6, 1.7, 700, (c, w, h) => { c.fillStyle = '#F7C65B'; c.fillRect(0, 0, w, h); text(c, 'KAMAR 107', w / 2, h / 2, 92); }, { frame: '#8F5A2E' }); l.position.set(2.6, 9.2, -4.1); const kasur = ranjang({ kain: '#FFFFFF' }), sel = selimut('#4DA3D9', -1.0, 3.3, 1.85); kasur.position.z = sel.position.z = 1.7; s.add(kasur, sel); s.userData = { kasur, sel }; return s; }
 function buildLobi() { const s = kamar({ wall: '#F2D6B0', floor: '#8F6A4A', lis: '#8F5A2E' }); const b = board(s, 5.2, 1.2, 1300, (c, w, h) => { c.fillStyle = TEAL; c.fillRect(0, 0, w, h); text(c, 'HOTEL MIMPI', w / 2, h * 0.54, 160, '#FFFFFF'); }); b.position.set(0.8, 9.35, -4.0); const meja = new THREE.Group(); s.add(meja); meja.position.set(2.3, 0, -0.9); box(meja, '#8F5A2E', 0, 1.45, 0, 4.6, 2.9, 1.5, 0.12); box(meja, '#FFF1D6', 0, 3.0, 0, 5.0, 0.25, 1.9, 0.08); lathe(meja, '#F7C65B', [[0, 3.15], [0.36, 3.15], [0.34, 3.25], [0.3, 3.4], [0.12, 3.53], [0, 3.55]]).position.set(-1.5, 0, 0.3); ball(meja, '#F7C65B', -1.5, 3.6, 0.3, 0.07); const jam = jamDinding(0.95); jam.position.set(-3.2, 9.3, -3.95); s.add(jam); s.userData = { jam }; return s; }
 function koper() { const o = new THREE.Group(); box(o, '#E8533F', 0, 1.0, 0, 1.5, 1.9, 0.75, 0.2); for (const x of [-0.4, 0, 0.4]) box(o, '#C43F2E', x, 1.0, 0.39, 0.08, 1.6, 0.04, 0.02, 0); for (const x of [-0.3, 0.3]) rod(o, '#4A4750', [x, 1.9, 0], [x, 2.75, 0], 0.045); rod(o, '#4A4750', [-0.34, 2.75, 0], [0.34, 2.75, 0], 0.08); for (const x of [-0.5, 0.5]) ball(o, '#2D292E', x, 0.08, 0.2, 0.12); return o; }
@@ -30,7 +36,7 @@ function papanCek() { const o = new THREE.Group(); box(o, '#B9783F', 0, 0, 0, 1.
 function seprai() { const o = new THREE.Group(); box(o, '#FFFFFF', 0, 0, -0.3, 8.6, 4.6, 0.3, 0.25); for (let i = -5; i <= 5; i++) box(o, '#E4ECEE', i * 0.78, 0, -0.13, 0.05, 4.4, 0.02, 0.01, 0); const garis = new THREE.CatmullRomCurve3([V(-0.75, -0.35, 0), V(-0.3, 0.3, 0.02), V(0.2, -0.15, 0), V(0.55, 0.4, 0.02), V(0.8, 0.05, 0)]); const kecil = mesh(new THREE.TubeGeometry(garis, 60, 0.028, 8), toon('#2D292E', 0), o), k = kaca(1.35); o.add(k); o.userData = { k, kecil }; return floating(o); }
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/hotel.wav', cut: CUT,
   beeps: (S, E) => [...every(0.1, 1.0, 1).map((t) => [t, 130, 0.7, 90]), [S.sambut + 0.5, 1760, 0.35], ...every(S.sambut + 0.8, 0.4, 3).map((t) => [t, 1000, 0.035]), [S.bersih + 1.9, 1320, 0.12], [S.acak + 0.95, 140, 0.09], [S.acak + 1.15, 120, 0.09], [E.rapi - 0.15, 500, 0.2, 900], [E.rapi + 0.15, 1320, 0.1], [E.rapi + 0.3, 1760, 0.14], [S.mana + 0.7, 300, 0.12]],
   build({ S, E, DURATION, actor, add, models, muka, grab }) {
     const TO_LOBI = S.nama - 0.4, TO_SEPRAI = S.bersih - 0.3, TO_SEPATU = S.acak - 0.35, TO_END = S.bisa - 1.0, RAPI = E.rapi - 0.2;

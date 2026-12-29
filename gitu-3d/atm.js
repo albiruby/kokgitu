@@ -10,7 +10,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['habis', 'gitu', 0.9, 'Yah, uangnya *habis!*', { baca: 'Kecewa', blok: 1 }],
   ['tahu0', 'tara', 0.5, 'Banknya *udah tahu.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['kaset', 'gitu', 0.9, 'Di dalam ATM ada *kaset uang,*|isinya dipisah per pecahan.', { say: 'Di dalam a te em ada kaset uang, isinya dipisah per pecahan.', baca: '"ATM" dibaca "a te em"', blok: 2 }],
   ['hitung', 'gitu', 0.6, 'Tiap lembar yang keluar|*dihitung* mesinnya.', { baca: 'Jelas, pelan' }],
   ['pantau', 'gitu', 0.6, 'Sisanya kelihatan|dari *pusat pemantauan.*', { baca: 'Kagum' }],
@@ -21,8 +21,15 @@ const LINES = [
   ['diam', 'gitu', 0.6, 'Uang yang diam di mesin|itu *ada biayanya.*', { baca: 'Menjelaskan' }],
   ['dompet', 'gitu', 1.2, 'Dompetku bisa|*dipantau* juga?', { baca: 'Penasaran polos', blok: 4 }],
   ['bisa', 'tara', 0.7, 'Bisa. *Kosong.*', { baca: 'Datar, jeda sebelum "kosong"' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  habis: [0.00, 1.78], tahu0: [33.07, 34.08], kaget: [2.26, 2.61], kokgitu: [37.01, 38.37], kaset: [4.23, 7.82],
+  hitung: [8.24, 10.16], pantau: [10.60, 12.62], tebak: [13.01, 15.01], gajian: [15.39, 18.42], tahu: [18.87, 20.62],
+  rugi: [21.13, 23.68], diam: [23.88, 26.07], dompet: [26.50, 28.62], bisa: [34.96, 36.80], tawa: [29.29, 29.81],
+  hal: [38.77, 40.33],
+};
 const UNGU = '#8E7CC3', MERAH = '#E88A7D', BIRU = '#6FA8DC';
 /** Lembar uang mainan, bukan gambar uang asli. */
 const lembar = (parent, c, x = 0, y = 0, z = 0, k = 1) => { const o = new THREE.Group(); box(o, c, 0, 0, 0, 1.5, 0.05, 0.7, 0.015, 0.003); ball(o, '#FFFFFF', 0, 0.02, 0, 0.2, 0.02, 0.2, 0); box(o, '#FFFFFF', 0, 0.02, 0, 1.36, 0.02, 0.56, 0.01, 0).visible = false; o.position.set(x, y, z); o.scale.setScalar(k); parent?.add(o); return o; };
@@ -41,7 +48,7 @@ const grafik = () => floating(board(new THREE.Group(), 7.6, 3.9, 1450, (c, w, h,
 function dompet() { const o = new THREE.Group(); for (const q of [-1, 1]) { const g = new THREE.Group(); g.rotation.y = q * -0.32; o.add(g); box(g, '#8F5A2E', q * 0.36, 0, 0, 0.72, 0.62, 0.07, 0.05); box(g, '#A9703C', q * 0.36, -0.1, 0.045, 0.6, 0.32, 0.03, 0.03, 0.002); } return o; }
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/atm.wav', cut: CUT,
   beeps: (S, E) => [...every(0.08, 0.16, 4).map((t) => [t, 1100, 0.05]), [0.8, 260, 0.35, 180], ...every(S.hitung + 0.5, 0.22, 9).map((t) => [t, 1700, 0.04, 1100]), ...every(S.pantau + 1.1, 0.5, 4).map((t) => [t, 980, 0.12]), [S.tebak + 0.4, 700, 1.1, 260], [S.gajian + 0.8, 900, 0.7, 180], ...every(S.rugi + 0.4, 0.12, 10).map((t, i) => [t, 400 + 40 * i, 0.05]), [E.bisa + 0.1, 1300, 0.3, 900]],
   build({ S, E, DURATION, actor, add, grab, press, models }) {
     const TO_STUDIO = S.kaset - 0.4, TO_PANTAU = S.pantau - 0.35, TO_TEBAK = S.tebak - 0.35, TO_RUGI = S.rugi - 0.35, TO_END = S.dompet - 0.95, LAYAR = 0.8;

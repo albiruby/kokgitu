@@ -14,7 +14,7 @@ const LINES = [
   ['berhenti', 'gitu', 0.6, 'Lho, *berhenti?*', { baca: 'Bingung' }],
   ['lagi', 'gitu', 0.6, 'Eh, *getar lagi!*', { baca: 'Lebih heboh' }],
   ['meja', 'tara', 0.5, 'HP-mu *di meja.*', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.5, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.5, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['nama', 'gitu', 0.9, 'Ini ada namanya:|*getaran hantu!*', { baca: 'Sok misterius', blok: 2 }],
   ['survei', 'gitu', 0.6, 'Di satu survei staf rumah sakit,|*68 persen* pernah ngalamin.', { say: 'Di satu survei staf rumah sakit, enam puluh delapan persen pernah ngalamin.', baca: 'Angka dibaca jelas' }],
   ['pasti', 'gitu', 0.6, 'Penyebabnya *belum pasti.*', { baca: 'Jujur' }],
@@ -25,8 +25,15 @@ const LINES = [
   ['sabuk', 'gitu', 0.25, 'daripada yang di *sabuk.*', { baca: 'Menutup kalimat' }],
   ['paling', 'gitu', 1.9, 'Ah, paling *getaran hantu.*', { baca: 'Sok tahu, santai', blok: 4 }],
   ['ibu', 'tara', 0.5, 'Itu *ibumu.*|Udah lima kali.', { baca: 'Datar' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh', baca: 'Tawa gugup' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh', baca: 'Tawa gugup' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  getar: [0.00, 1.26], berhenti: [2.10, 3.04], lagi: [3.45, 4.44], meja: [35.00, 36.01], kaget: [4.91, 5.10],
+  kokgitu: [39.59, 40.95], nama: [6.92, 9.70], survei: [10.08, 14.25], pasti: [14.90, 16.02], otak: [16.44, 18.99],
+  baju: [19.58, 22.64], tahu: [23.27, 24.44], saku: [25.05, 27.46], sabuk: [28.15, 29.04], paling: [29.80, 31.28],
+  ibu: [36.66, 39.39], tawa: [31.41, 31.87], hal: [41.35, 42.91],
+};
 function hape(size, draw) { return floating(board(new THREE.Group(), size, size * 1.8, 500, (c, w, h, st) => { c.fillStyle = '#16302E'; c.fillRect(0, 0, w, h); draw?.(c, w, h, st); }, { frame: '#2D292E', edge: size * 0.12, depth: size * 0.12 })); }
 function hantu() { // hantu memeluk HP
   const s = new THREE.Group(), pts = [[0, 3.6]]; for (let i = 1; i <= 12; i++) { const a = i / 12 * Math.PI / 2; pts.push([1.35 * Math.sin(a), 2.25 + 1.35 * Math.cos(a)]); } pts.push([1.42, 1.2], [1.6, 0.25], [0, 0.35]);
@@ -42,7 +49,7 @@ const grid = () => floating(board(new THREE.Group(), 7.2, 5.2, 1440, (c, w, h, {
 const banding = () => floating(board(new THREE.Group(), 7.6, 4.9, 1520, (c, w, h, { a = 0, b = 0 }) => { c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, w, h); [['SAKU DADA', a, 1.66, ORANGE, 190], ['SABUK', b, 1, TEAL, 590]].forEach(([n, k, v, col, y]) => { text(c, n, 80, y - 70, 92, INK, 'left'); const l = 760 * v * k; if (l > 50) { c.fillStyle = col; c.beginPath(); c.roundRect(80, y + 10, l, 170, 44); c.fill(); } if (k > 0.95) text(c, v > 1 ? '± 1,7 kali' : '1 kali', 80 + l - 40, y + 98, 100, '#FFFFFF', 'right'); }); }));
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/getar.wav', cut: CUT,
   beeps: (S, E) => [[S.nama + 1.0, 520, 0.18], [S.nama + 1.2, 390, 0.3], [S.baju + 0.8, 130, 0.25], ...[0, 0.35].map((d) => [E.sabuk + 1.05 + d, 130, 0.25]), ...[0, 0.35].map((d) => [E.paling + 0.05 + d, 130, 0.2]), [S.survei + 1.8, 900, 0.07]],
   build({ S, E, DURATION, scene, actor, add, palm }) {
     const TO_STUDIO = S.nama - 0.4, TO_END = E.sabuk + 0.45;

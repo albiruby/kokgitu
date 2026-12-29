@@ -15,8 +15,8 @@ Angka di sini diambil dari `gitu-3d/alat.js`, `episode.js`, dan `token.js`. Kanv
 
 | Jenis | Ukuran | Letak (y) | Bentuk | Dipakai untuk |
 |---|---|---|---|---|
-| Subtitle | 50 px | 330 | Kartu putih, sudut 40 px, garis 9 px | Semua kalimat, kecuali "Kok gitu?!" dan kalimat penutup |
-| Stempel "KOK GITU?" | 170 px | 1400 | Miring sedikit, garis putih lalu garis hitam | Hanya saat frasa itu diucapkan |
+| Subtitle | 50 px | 330 | Kartu putih, sudut 40 px, garis 9 px | Semua kalimat, kecuali "Bentar, bongkar dulu!" dan kalimat penutup |
+| Stempel "BONGKAR DULU!" | 170 px | 1400 | Miring sedikit, garis putih lalu garis hitam | Hanya saat frasa itu diucapkan |
 | Stempel biasa | 110 sampai 150 px, paling sering 130 | 1610 | Sama | Kata kunci atau bunyi: "HUB", "BUK!" |
 | Catatan sumber | 26 px | 1765 | Teks polos, cokelat `#5A4632` | Sumber, "ilustrasi", "angka contoh" |
 | Stempel logo | 3D | Atas layar | Kertas bulat dicap | Kalimat penutup |

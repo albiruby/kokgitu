@@ -1,13 +1,13 @@
 # Panduan kamera dan transisi
 
-Kamera diatur di `shots` tiap episode. Satu baris berisi `[detik, x, y, tinggi]`. "Tinggi" adalah berapa satuan dunia yang terlihat dari atas ke bawah layar: makin kecil, makin dekat. Gitu tingginya 7,5 satuan.
+Kamera diatur di `shots` tiap episode. Satu baris berisi `[detik, x, y, tinggi]`. "Tinggi" adalah berapa satuan dunia yang terlihat dari atas ke bawah layar: makin kecil, makin dekat. Max tingginya 7,5 satuan.
 
 ## Ukuran gambar
 
 | Gambar | Tinggi | Dipakai untuk |
 |---|---|---|
 | Sangat dekat | 4,5 sampai 7 | Pembuka yang mengejutkan. Jarang, paling banyak sekali per video |
-| Dekat | 8 sampai 9,6 | Hook, "Kok gitu?!", dan "Tapi, tahu nggak?" |
+| Dekat | 8 sampai 9,6 | Hook, "Bentar, bongkar dulu!", dan "Tapi, tahu nggak?" |
 | Sedang | 11 sampai 15 | Dialog, tangan memegang benda, gag |
 | Lebar | 16 sampai 20 | Penjelasan di studio dengan benda besar |
 | Penutup | 19,5 ke 19,9 | Stempel logo, mundur pelan |
@@ -16,7 +16,7 @@ Kamera diatur di `shots` tiap episode. Satu baris berisi `[detik, x, y, tinggi]`
 
 - Kamera selalu bergerak pelan. Tidak ada gambar yang benar-benar diam.
 - Masuk pelan saat penasaran, mundur saat gambaran besarnya dibuka.
-- "Kok gitu?!" didekati cepat, sekitar 0,3 sampai 0,5 detik.
+- "Bentar, bongkar dulu!" didekati cepat, sekitar 0,3 sampai 0,5 detik.
 - Lensa 30 derajat untuk semua adegan. Jangan diganti per episode.
 - Kamera lurus dari depan. Kalau perlu sudut lain, putar benda atau pemerannya.
 - Guncangan hanya untuk benturan, dan langsung mereda.
@@ -31,7 +31,7 @@ Kamera diatur di `shots` tiap episode. Satu baris berisi `[detik, x, y, tinggi]`
 
 | Transisi | Lama | Kapan |
 |---|---|---|
-| **Lingkaran oranye** (`wipe`) | 0,3 detik menutup, 0,3 detik membuka | Pindah tempat. Wajib setelah "Kok gitu?!" |
+| **Lingkaran oranye** (`wipe`) | 0,3 detik menutup, 0,3 detik membuka | Pindah tempat. Wajib setelah "Bentar, bongkar dulu!" |
 | Potong langsung | Seketika | Masih di tempat yang sama, hanya ganti sudut |
 | Kilat krem | 0,1 detik di tiap sisi | Montase beberapa klip, sejauh ini hanya di teaser |
 | Gelembung Andai | 0,4 detik | Masuk ke andai-andai |

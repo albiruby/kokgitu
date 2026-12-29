@@ -8,16 +8,16 @@ import { buildBigPhone, buildCokelat, buildPaket, kausKaki, slot } from './cokel
 import { Actor, clamp, mix, pop, smooth } from './gerak.js';
 import { W, H, FPS, RATE, buildStage, shadowed, timeline, mixVoice, mouths, frameCamera, buildCap, capLines, CAP, canvas, g, card, stamp, note, show, wipe, RED, ORANGE, TEAL } from './alat.js';
 
-// BELUM ADA VO. Setelah rekaman jadi: isi VO dengan 'audio/gratis.wav', lalu ganti "dari" dan "sampai" tiap kalimat
-// dengan detik di rekaman. Adegan, subtitle, dan mulut ikut menyesuaikan sendiri. Sekarang "sampai" = perkiraan lama bicara.
-const VO = null;
+// [dari, sampai] tiap kalimat = detik dalam rekaman; mulut, subtitle, dan adegan mengikuti.
+// Rekaman: audio/gratis.wav
+const VO = 'audio/gratis.wav';
 // [kunci, siapa, dari, sampai, jeda sebelum]
 const PHRASES = [
-  ['yah', 'gitu', 0, 1.9, 0.5], ['eh', 'gitu', 0, 0.35, 0.7], ['tambah', 'gitu', 0, 1.8, 0.15], ['ongkir', 'gitu', 0, 1.1, 0.15],
-  ['lho', 'gitu', 0, 0.3, 1.4], ['keluar', 'gitu', 0, 2.4, 0.25], ['kaget', 'gitu', 0, 0.4, 0.25], ['kokgitu', 'gitu', 0, 0.6, 0.05],
-  ['dulu', 'gitu', 0, 2.4, 0.9], ['enak', 'gitu', 0, 2.0, 0.4], ['biasa', 'gitu', 0, 1.9, 0.3], ['pilih', 'gitu', 0, 2.3, 0.45], ['turun', 'gitu', 0, 2.1, 0.8], ['jadi', 'gitu', 0, 1.5, 0.3],
-  ['kebalik', 'gitu', 0, 1.8, 0.6], ['ambil', 'gitu', 0, 2.2, 0.4], ['selisih', 'gitu', 0, 2.5, 0.6], ['rugi', 'gitu', 0, 3.0, 0.7], ['tanya', 'gitu', 0, 1.6, 0.6], ['mau', 'gitu', 0, 2.4, 0.25],
-  ['kaus', 'tara', 0, 2.3, 1.3], ['muat', 'gitu', 0, 2.6, 0.6], ['emang', 'tara', 0, 1.1, 0.5], ['tawa', 'gitu', 0, 0.5, 0.3], ['hal', 'gitu', 0, 2.8, 0.15],
+  ['yah', 'gitu', 0.00, 2.18, 0.5], ['eh', 'gitu', 2.70, 2.95, 0.7], ['tambah', 'gitu', 3.53, 4.97, 0.15], ['ongkir', 'gitu', 5.10, 6.14, 0.15],
+  ['lho', 'gitu', 6.67, 6.90, 1.4], ['keluar', 'gitu', 7.57, 9.28, 0.25], ['kaget', 'gitu', 9.78, 10.01, 0.25], ['kokgitu', 'gitu', 54.09, 55.45, 0.05],
+  ['dulu', 'gitu', 11.54, 13.85, 0.9], ['enak', 'gitu', 14.33, 16.04, 0.4], ['biasa', 'gitu', 16.14, 17.48, 0.3], ['pilih', 'gitu', 18.02, 19.40, 0.45], ['turun', 'gitu', 20.15, 22.20, 0.8], ['jadi', 'gitu', 22.71, 24.62, 0.3],
+  ['kebalik', 'gitu', 25.36, 26.58, 0.6], ['ambil', 'gitu', 27.18, 28.77, 0.4], ['selisih', 'gitu', 29.38, 31.92, 0.6], ['rugi', 'gitu', 32.58, 36.44, 0.7], ['tanya', 'gitu', 37.08, 38.86, 0.6], ['mau', 'gitu', 39.29, 41.40, 0.25],
+  ['kaus', 'tara', 49.47, 52.02, 1.3], ['muat', 'gitu', 41.79, 45.29, 0.6], ['emang', 'tara', 55.85, 56.85, 0.5], ['tawa', 'gitu', 46.07, 46.30, 0.3], ['hal', 'gitu', 57.25, 58.81, 0.15],
 ];
 const time = timeline(PHRASES), { S, E } = time, SILENT = new Set(['kaget', 'tawa']);
 export const DURATION = time.DURATION;
@@ -97,7 +97,7 @@ const SUBS = [ // [kalimat awal, kalimat akhir, baris]
   ['dulu', 'dulu', ['Dulu ada eksperimen', '*jualan cokelat.*']], ['enak', 'enak', ['Cokelat enak, *15 sen.*']], ['biasa', 'biasa', ['Cokelat biasa, *1 sen.*']], ['pilih', 'pilih', ['Kebanyakan pembeli', 'pilih *yang enak.*']],
   ['turun', 'turun', ['Terus, dua-duanya', '*turun 1 sen.*']], ['jadi', 'jadi', ['Yang biasa jadi *gratis!*']], ['kebalik', 'kebalik', ['Pilihannya langsung', '*kebalik!*']], ['ambil', 'ambil', ['Kebanyakan malah', 'ambil *yang gratis.*']],
   ['selisih', 'selisih', ['Padahal, selisih harganya', '*tetap sama.*']], ['rugi', 'rugi', ['Soalnya, gratis itu rasanya', '*nggak ada ruginya.*']], ['tanya', 'tanya', ['Makanya, coba *tanya dulu:*']], ['mau', 'mau', ['kalau nggak gratis,', 'aku *tetap mau*, nggak?']],
-  ['kaus', 'kaus', ['Terus, *kaus kaki bayi* ini', 'buat siapa?']], ['muat', 'muat', ['Hmm... buat kakiku,', '*muat nggak, ya?*']], ['emang', 'emang', ['Ya *emang gitu.*']],
+  ['kaus', 'kaus', ['Terus, *kaus kaki bayi* ini', 'buat siapa?']], ['muat', 'muat', ['Hmm... buat kakiku,', '*muat nggak, ya?*']], ['emang', 'emang', ['*Biasa aja.*']],
 ];
 function overlay(t) {
   if (t < TO_STUDIO) {
@@ -114,7 +114,7 @@ function overlay(t) {
     const next = SUBS.find((s) => S[s[0]] > S[a]), end = Math.min(E[b] + 0.3, next ? S[next[0]] : Infinity);
     if (t >= S[a] && t < end) card(lines, 330, 0.85 + 0.15 * pop(S[a], t, 0.2), 50);
   }
-  if (t >= S.kokgitu - 0.03 && t < TO_STUDIO + 0.02) stamp('KOK GITU?', W / 2, 1400, 170, pop(S.kokgitu - 0.03, t, 0.32), ORANGE);
+  if (t >= S.kokgitu - 0.03 && t < TO_STUDIO + 0.02) stamp('BONGKAR DULU!', W / 2, 1400, 170, pop(S.kokgitu - 0.03, t, 0.32), ORANGE);
   capLines(t, S.hal, W / 2, 440, 345);
   for (const at of [TO_STUDIO, TO_END]) wipe(at, t);
 }

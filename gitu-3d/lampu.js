@@ -11,7 +11,7 @@ export { canvas, W, H, FPS, sampleRate } from './episode.js';
 const LINES = [
   ['lama', 'gitu', 0.9, 'Lama banget! Padahal|*jalannya kosong!*', { baca: 'Kesal', blok: 1 }],
   ['lihat', 'tara', 0.5, 'Lampunya *nggak tahu*|kamu di situ.', { baca: 'Datar' }],
-  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.4, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['jadwal', 'gitu', 0.9, 'Ada lampu yang ganti|pakai *jadwal tetap.*', { baca: 'Mulai menjelaskan', blok: 2 }],
   ['sama', 'gitu', 0.5, 'Mau rame, mau kosong,|hitungannya *sama aja.*', { baca: 'Pasrah' }],
   ['sensor', 'gitu', 0.7, 'Ada juga yang pakai *sensor.*', { baca: 'Semangat' }],
@@ -22,8 +22,15 @@ const LINES = [
   ['jakarta', 'gitu', 1.2, 'Di Jakarta, sebagian lampu|malah dibantu *kamera dan AI.*', { say: 'Di Jakarta, sebagian lampu malah dibantu kamera dan e-ai.', baca: '"AI" dibaca "e-ai"' }],
   ['wajan', 'gitu', 1.3, 'Kalau aku bawa *wajan,*|lampunya tahu nggak?', { baca: 'Penuh harap', blok: 4 }],
   ['malu', 'tara', 0.6, 'Nggak. *Malu-maluin,* iya.', { baca: 'Datar' }],
-  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.8, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  lama: [0.00, 2.48], lihat: [34.73, 36.97], kaget: [2.97, 3.26], kokgitu: [39.82, 41.18], jadwal: [5.09, 7.59],
+  sama: [8.08, 10.56], sensor: [11.18, 12.31], kabel: [12.94, 15.45], mobil: [16.03, 18.43], tahu: [19.09, 19.78],
+  logam: [20.34, 23.34], jakarta: [24.18, 27.46], wajan: [28.27, 30.27], malu: [37.61, 39.62], tawa: [30.89, 31.21],
+  hal: [41.58, 43.14],
+};
 const WARNA = { merah: '#FF4B3A', kuning: '#FFC83D', hijau: '#4BD96B' };
 function lampu(s = 1) { // kotak lampu tiga warna dengan topi peneduh; nyala(warna)
   const o = new THREE.Group(); box(o, '#2D292E', 0, 0, 0, 1.15, 3.0, 0.7, 0.18); const bulb = {};
@@ -52,7 +59,7 @@ function buildPantau() { const s = buildPanggung('#C9CFE0'), m = new THREE.Group
 function wajan() { const o = new THREE.Group(), pts = [[0, -0.32]]; for (let i = 1; i <= 8; i++) { const a = i / 8 * Math.PI / 2; pts.push([0.78 * Math.sin(a), -0.32 * Math.cos(a)]); } for (let i = 8; i >= 0; i--) { const a = i / 8 * Math.PI / 2; pts.push([0.72 * Math.sin(a), -0.26 * Math.cos(a) + 0.01]); } const p = lathe(o, '#4A4750', pts); p.rotation.x = Math.PI / 2; rod(o, '#4A4750', [0, -0.74, 0], [0, -1.05, 0], 0.07); rod(o, '#8F5A2E', [0, -1.0, 0], [0, -1.85, 0], 0.095); return o; }
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/lampu.wav', cut: CUT,
   beeps: (S, E) => [...every(0.1, 0.5, 2).map((t) => [t, 880, 0.05]), ...every(S.jadwal + 0.5, 0.42, 9).map((t) => [t, 1000, 0.035]), [S.mobil - 0.1, 160, 0.8, 420], [S.mobil + 1.25, 1320, 0.09], [S.mobil + 1.4, 1760, 0.12], [S.logam + 0.75, 110, 0.14], [S.logam + 1.05, 220, 0.2], [E.logam - 0.35, 1320, 0.09], [E.logam - 0.2, 1760, 0.12], ...every(S.jakarta + 1.3, 0.2, 5).map((t) => [t, 1500, 0.04]), [S.wajan - 0.55, 1250, 0.3], [S.wajan - 0.55, 1870, 0.22]],
   build({ S, E, DURATION, actor, add, grab }) {
     const TO_STUDIO = S.jadwal - 0.4, TO_KABEL = S.sensor - 0.3, TO_AI = S.jakarta - 0.45, TO_END = S.wajan - 0.95, ON = S.mobil + 1.2, DROP = S.logam + 0.75, ON2 = E.logam - 0.4;

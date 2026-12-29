@@ -12,7 +12,7 @@ const LINES = [
   ['cepat', 'gitu', 1.3, 'Hah? Baru pesan kemarin,|*udah sampai?*', { tag: 'surprised', baca: 'Kaget senang', blok: 1 }],
   ['antar', 'tara', 0.5, 'Kan ada yang *nganter.*', { baca: 'Datar' }],
   ['cuma', 'gitu', 0.4, 'Tapi kan *jauh banget!*', { baca: 'Nggak terima' }],
-  ['kaget', 'gitu', 0.3, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Kok gitu?!*', { baca: 'Frasa khas, paling ekspresif' }],
+  ['kaget', 'gitu', 0.3, '', { tag: 'gasp' }], ['kokgitu', 'gitu', 0.05, '*Bentar, bongkar dulu!*', { baca: 'Frasa khas, paling ekspresif' }],
   ['jemput', 'gitu', 0.9, 'Paketmu dijemput, terus dikumpulin|di gudang besar, namanya *hub.*', { say: 'Paketmu dijemput, terus dikumpulin di gudang besar, namanya hab.', baca: '"Hub" dibaca "hab"', blok: 2 }],
   ['sortir', 'gitu', 0.5, 'Di situ, paket *disortir*|sesuai tujuan.', { baca: 'Jelas' }],
   ['bareng', 'gitu', 0.6, 'Terus berangkat *bareng-bareng*|ke hub berikutnya.', { say: 'Terus berangkat bareng-bareng ke hab berikutnya.', baca: 'Semangat' }],
@@ -23,8 +23,15 @@ const LINES = [
   ['beda', 'gitu', 0.5, 'Alurnya *beda-beda*|tiap ekspedisi, ya.', { baca: 'Santai' }],
   ['isi', 'gitu', 1.3, 'Akhirnya! Isinya...|*kaus kaki bayi?!*', { baca: 'Girang, lalu bingung', blok: 4 }],
   ['lagi', 'tara', 0.5, '*Lagi?*', { baca: 'Sangat datar' }],
-  ['tawa', 'gitu', 0.4, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Hal biasa, *ternyata luar biasa.*', { baca: 'Hangat, penutup' }],
+  ['tawa', 'gitu', 0.4, '', { tag: 'laugh' }], ['hal', 'gitu', 0.15, 'Oke, *kebongkar!*', { baca: 'Hangat, penutup' }],
 ];
+// potongan tiap kalimat dalam rekaman, [dari, sampai] detik
+const CUT = {
+  cepat: [0.00, 2.91], antar: [42.11, 43.57], cuma: [3.46, 4.43], kaget: [4.96, 5.26], kokgitu: [44.78, 46.14],
+  jemput: [6.84, 11.34], sortir: [11.85, 14.42], bareng: [15.08, 17.37], kurir: [18.16, 19.93], tahu: [20.78, 21.96],
+  mampir: [22.56, 25.28], soal: [25.96, 29.07], beda: [29.92, 31.59], isi: [32.24, 36.86], lagi: [43.85, 44.58],
+  tawa: [36.86, 37.62], hal: [46.54, 48.1],
+};
 const KOTA = [['A', '#E8533F'], ['B', '#20A6AB'], ['C', '#F7C65B']], CARD = '#D9A066';
 function kardus(i, s = 1) { const b = new THREE.Group(), [n, c] = KOTA[i]; box(b, CARD, 0, 0.5 * s, 0, 1.15 * s, s, s, 0.05); box(b, '#F1E2C4', 0, 0.5 * s, 0, 0.2 * s, 1.01 * s, 1.01 * s, 0.01, 0); const l = label(b, n, 0.62 * s, c, '#FFFFFF', 0.55 * s); l.position.set(0.2 * s, 0.5 * s, 0.56 * s); return b; }
 
@@ -50,7 +57,7 @@ const peta = () => floating(board(new THREE.Group(), 8.4, 5.6, 1600, (c, w, h, {
 function truk() { const s = new THREE.Group(); box(s, '#FFFFFF', -0.35, 0.75, 0, 1.6, 1.05, 0.9, 0.06); box(s, ORANGE, -0.35, 0.6, 0.46, 1.6, 0.25, 0.02, 0.01, 0); box(s, ORANGE, 0.85, 0.6, 0, 0.75, 0.75, 0.88, 0.12); box(s, '#BDE7F0', 1.02, 0.75, 0.45, 0.35, 0.3, 0.03, 0.02, 0.002); for (const x of [-0.75, 0.75]) { mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.2, 24).rotateX(Math.PI / 2), toon(INK, 0.003), s, V(x, 0.2, 0.42)); ball(s, '#C9D3D2', x, 0.2, 0.53, 0.1, 0.1, 0.03, 0); } return floating(s); }
 
 export const { voice, renderAt, DURATION, CUES, LINES: SCRIPT } = await direct({
-  lines: LINES,
+  lines: LINES, vo: 'audio/paket.wav', cut: CUT,
   beeps: (S, E) => [[0.35, 1320, 0.12], [0.55, 1050, 0.25], ...every(S.sortir + 0.3, 0.55, 4).map((t) => [t, 520, 0.06]), [S.bareng + 0.3, 240, 0.25], [E.kurir - 0.2, 1320, 0.1], [S.mampir + 1.6, 420, 0.14], [S.isi + 0.5, 700, 0.08]],
   build({ S, E, DURATION, actor, add, palm, grab, press }) {
     const TO_STUDIO = S.jemput - 0.4, TO_PETA = S.bareng - 0.3, TO_END = S.isi - 0.95;

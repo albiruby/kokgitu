@@ -1,6 +1,6 @@
-# Dokumen produksi KOK GITU?
+# Dokumen produksi UNPACK
 
-Mulai dari [Production Bible](../KOK%20GITU%20-%20Production%20Bible.md) untuk gambaran besarnya, lalu buka panduan yang dibutuhkan.
+Mulai dari [Production Bible](./UNPACK%20-%20Production%20Bible.md) untuk gambaran besarnya, lalu buka panduan yang dibutuhkan.
 
 | Mau apa | Buka |
 |---|---|
@@ -13,7 +13,7 @@ Mulai dari [Production Bible](../KOK%20GITU%20-%20Production%20Bible.md) untuk g
 | Menaruh tulisan di layar | [Teks di layar](./teks.md) |
 | Memberi bunyi atau musik | [Bunyi dan musik](./bunyi.md) |
 | Membuat cover | [Cover](./cover.md) |
-| Mengunggah | [Caption](../CAPTION.md) |
+| Mengunggah | [Caption](./CAPTION.md) |
 | Melihat apa yang belum selesai | [Status episode](./status.md) |
 | Melihat jadwal dan mencatat hasil | [Kalender dan performa](./kalender.md) |
 | Menerima sponsor | [Konten bersponsor](./sponsor.md) |
