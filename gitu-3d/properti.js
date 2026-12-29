@@ -42,6 +42,7 @@ export const PROP_REGISTRY = {
   botol_sampel: { id: 'botol_sampel', assetSrc: 'ketiak.js#vial', physics: 'RIGID_CYLINDER', allowedGrips: ['wrap_grip'], bentuk: 'genggam:0.6:0.6', anchor: { R: [0, 0.32, 0] }, pivot: [0, 0.32, 0] },
   papan_nilai: { id: 'papan_nilai', assetSrc: 'ketiak.js#papan', physics: 'RIGID_CYLINDER', allowedGrips: ['wrap_grip'], bentuk: 'genggam:0.17:0.17', anchor: { R: [0, -0.95, 0] }, pivot: [0, -0.95, 0] },
   wajan: { id: 'wajan', assetSrc: 'lampu.js#pan', physics: 'RIGID_CYLINDER', allowedGrips: ['wrap_grip'], bentuk: 'genggam:0.19:0.19', anchor: { R: [0, -1.45, 0] }, pivot: [0, -1.45, 0] },
+  kaca_pembesar: { id: 'kaca_pembesar', assetSrc: 'teaser.js#kacaTangan', physics: 'RIGID_CYLINDER', allowedGrips: ['wrap_grip'], bentuk: 'genggam:0.24:0.24', anchor: { R: [0, -1.55, 0] }, pivot: [0, -1.55, 0] },
   koper: { id: 'koper', assetSrc: 'hotel.js#tas', physics: 'RIGID_CYLINDER', allowedGrips: ['wrap_grip'], bentuk: 'genggam:0.16:0.2', anchor: { R: [0, 2.75, 0] }, pivot: [0, 2.75, 0] },
   pegangan_bus: { id: 'pegangan_bus', assetSrc: 'bumi.js#kait', physics: 'RIGID_CYLINDER', allowedGrips: ['wrap_grip'], bentuk: 'genggam:0.13:0.4', anchor: { R: [0, -0.58, 0] }, pivot: [0, -0.58, 0] },
   bungkus_keripik: { id: 'bungkus_keripik', assetSrc: 'keripik.js#bungkus', physics: 'RIGID_CYLINDER', allowedGrips: ['wrap_grip'], bentuk: 'genggam:0.14:0.5', anchor: { L: [1.13, 0.3, 0] }, pivot: [1.13, 0.3, 0], balik: true }, // menggembung kencang, jadi dilingkari di tepinya

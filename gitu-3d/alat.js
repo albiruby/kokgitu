@@ -123,6 +123,8 @@ export const FONT = 'Montserrat, sans-serif', INK = '#1A1519', RED = '#E8533F', 
 export const canvas = document.createElement('canvas');
 canvas.width = W; canvas.height = H;
 export const g = canvas.getContext('2d');
+/** polos = true: gambar 3D saja, tanpa tulisan 2D dan transisi. Dipakai saat adegan episode lain diputar di dalam teaser. */
+export const mode = { polos: false };
 
 export function words(line, x, y, size) { // bagian di antara *...* berwarna oranye
   g.font = `900 ${size}px ${FONT}`;
@@ -137,7 +139,7 @@ export function words(line, x, y, size) { // bagian di antara *...* berwarna ora
 }
 
 export function card(lines, y, scale, size = 52) {
-  if (scale <= 0) return;
+  if (scale <= 0 || mode.polos) return;
   g.save();
   g.translate(W / 2, y); g.scale(scale, scale);
   const wide = () => { g.font = `900 ${size}px ${FONT}`; return Math.max(...lines.map((l) => g.measureText(l.replaceAll('*', '')).width)) + 90; };
@@ -151,7 +153,7 @@ export function card(lines, y, scale, size = 52) {
 }
 
 export function stamp(str, x, y, size, scale, color, angle = -0.06) {
-  if (scale <= 0) return;
+  if (scale <= 0 || mode.polos) return;
   g.save();
   g.font = `900 ${size}px ${FONT}`; const muat = 2 * (Math.min(x, W - x) - 48) / (g.measureText(str).width + size * 0.24); if (muat < 1) size *= muat; // selalu menyisakan tepi 48px
   g.translate(x, y); g.rotate(angle); g.scale(scale, scale);
@@ -164,7 +166,7 @@ export function stamp(str, x, y, size, scale, color, angle = -0.06) {
 }
 
 export function note(lines, x, y, k, color = '#5A4632') {
-  if (k <= 0) return;
+  if (k <= 0 || mode.polos) return;
   g.globalAlpha = k; g.font = `700 26px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillStyle = color; lines.forEach((l, i) => g.fillText(l, x, y + i * 34)); g.globalAlpha = 1;
 }
@@ -214,7 +216,7 @@ export async function buildCap(scene, camera, { y = 2.9, size = 3.85 } = {}) {
 /** Garis hentakan di sekeliling cap, sesaat setelah stempel mengenai kertas. */
 export function capLines(t, at, x, y, r) {
   const u = (t - at - CAP) / 0.34;
-  if (u < 0 || u > 1) return;
+  if (u < 0 || u > 1 || mode.polos) return;
   g.save(); g.translate(x, y); g.lineCap = 'round'; g.lineWidth = 14 * (1 - u); g.strokeStyle = INK;
   for (let i = 0; i < 14; i++) {
     const a = i * Math.PI / 7 + 0.2, from = r + 26 + 70 * smooth(0.1, 1, u), to = r + 40 + 90 * Math.sqrt(u);
@@ -227,7 +229,7 @@ export const show = (a, b, t) => (t < a || t >= b + 0.15 ? 0 : t < b ? pop(a, t)
 
 export function wipe(at, t) { // transisi Mode Kok Gitu: lingkaran oranye menutup lalu membuka
   const d = 0.3, far = Math.hypot(W, H) / 2;
-  if (t < at - d || t > at + d) return;
+  if (t < at - d || t > at + d || mode.polos) return;
   g.fillStyle = ORANGE; g.beginPath();
   if (t < at) g.arc(W / 2, H / 2, far * smooth(at - d, at - 0.03, t), 0, Math.PI * 2);
   else { g.rect(0, 0, W, H); g.arc(W / 2, H / 2, Math.max(0.01, far * smooth(at + 0.03, at + d, t)), 0, Math.PI * 2, true); }

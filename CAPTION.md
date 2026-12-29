@@ -12,6 +12,7 @@ Di Threads, hashtag diganti topik (satu per postingan), diisi di kolom topik.
 
 ## Daftar episode
 
+- [Teaser: Kenalan sama Gitu](#teaser-kenalan-sama-gitu)
 - [1. Kok bunyi "tit" di kasir langsung tahu harganya?](#1-kok-bunyi-tit-di-kasir-langsung-tahu-harganya)
 - [2. Andai Bulan tiba-tiba hilang?](#2-andai-bulan-tiba-tiba-hilang)
 - [3. Kok manusia suka ikut-ikutan?](#3-kok-manusia-suka-ikut-ikutan)
@@ -41,6 +42,58 @@ Di Threads, hashtag diganti topik (satu per postingan), diisi di kolom topik.
 - [27. Kok waktu terasa makin cepat saat dewasa?](#27-kok-waktu-terasa-makin-cepat-saat-dewasa)
 - [28. Ada orang yang kerjanya main perosotan?](#28-ada-orang-yang-kerjanya-main-perosotan)
 - [29. Kok kabin pesawat bisa cepat rapi lagi?](#29-kok-kabin-pesawat-bisa-cepat-rapi-lagi)
+
+## Teaser: Kenalan sama Gitu
+
+Video: folder [`Teaser`](./Teaser)
+
+Pasang paling awal dan sematkan (pin) di profil. Hashtag kelompoknya boleh `#animasi3d` khusus video ini, karena isinya kenalan, bukan fakta.
+
+**Threads** (topik: Animasi)
+
+```text
+Halo, aku Gitu.
+
+Hobi: nanya "kok gitu?" ke hal yang orang lain anggap biasa aja.
+
+Temanku Tara, jawabannya selalu "ya emang gitu."
+
+Kamu tim Gitu atau tim Tara?
+```
+
+**Instagram Reels**
+
+```text
+Kenalin, aku Gitu. Gampang penasaran, gampang panik juga.
+
+Di sini kita cari tahu hal sehari-hari yang ternyata aneh: kenapa nguap nular, kenapa keripik banyak anginnya, sampai orang yang kerjanya nyium ketiak.
+
+Kamu tim Gitu yang banyak nanya, atau tim Tara yang "ya emang gitu"? Follow dulu, kita satu geng.
+
+#KokGitu #animasi3d #kenalan
+```
+
+**TikTok**
+
+```text
+Kamu tim Gitu yang banyak nanya, atau tim Tara yang "ya emang gitu"? #KokGitu #animasi3d #kenalan
+```
+
+**YouTube Shorts, judul**
+
+```text
+Kenalin, aku Gitu! Kamu suka nanya "kok gitu?" juga?
+```
+
+**YouTube Shorts, deskripsi**
+
+```text
+Aku Gitu, dan ini Tara. Di channel ini kita cari tahu kenapa hal biasa ternyata luar biasa.
+
+Tulis satu hal yang bikin kamu mikir "kok gitu?", siapa tahu jadi episode berikutnya. Subscribe biar nggak ketinggalan.
+
+#KokGitu #animasi3d #kenalan
+```
 
 ## 1. Kok bunyi "tit" di kasir langsung tahu harganya?
 

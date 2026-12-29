@@ -78,6 +78,7 @@ export async function direct({ lines, vo = null, cut = {}, beeps = () => [], bui
     let i = 0;
     while (scenes[i + 1] && t >= scenes[i + 1].from) i++;
     const now = scenes[i];
+    if (now.film) { now.film(t); return tulis(t); } // adegan dari episode lain, sudah tergambar di kanvas yang sama
     scenes.forEach((s) => { if (s.set) s.set.visible = false; });
     if (now.set) now.set.visible = true;
     scene.background = typeof now.bg === 'function' ? now.bg(t) : now.bg;
@@ -99,6 +100,9 @@ export async function direct({ lines, vo = null, cut = {}, beeps = () => [], bui
     if (now.after) { now.after(t); scene.updateMatrixWorld(); }
     draw();
     g.drawImage(renderer.domElement, 0, 0);
+    tulis(t);
+  }
+  function tulis(t) {
     overlay(t);
     SUBS.forEach(([key, rows], n) => {
       const next = SUBS[n + 1], end = Math.min(E[key] + 0.3, next ? S[next[0]] : Infinity);
