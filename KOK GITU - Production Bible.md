@@ -6,6 +6,8 @@ Lanjutan dari Project Brief v1.1 (bagian 12, "Next phase"). Acuan visual utama: 
 
 **Keputusan 28 Desember 2026:** karakter dan environment dibuat **3D dengan three.js**. Ini menggantikan "2D cartoon illustration" dan "limited 2D animation" di bagian 6 brief. Tampilan kartunnya tetap dipertahankan, dan model sheet 2D jadi acuan bentuk serta warna.
 
+Panduan rinci tiap bagian ada di [`dokumen/`](./dokumen/README.md).
+
 Yang ditandai **(usulan)** belum ada di brief maupun model sheet, jadi masih bisa kamu ubah.
 
 ---
@@ -93,12 +95,17 @@ Kamar Gitu, gang dengan warung, minimarket, jalan raya dan pangkalan ojol, pusat
 
 ### Karakter pendukung
 
-| Karakter | Fungsi | Ciri |
+| Karakter | Fungsi | Penampilan |
 |---|---|---|
-| Tara | Teman Gitu yang menganggap semua hal wajar | "Ya emang gitu." |
-| Bu Sari | Pemilik warung, sumber kejadian sehari-hari | Praktis, komentarnya telak |
+| Tara | Teman Gitu yang menganggap semua hal wajar. Datar, cuek. "Ya emang gitu." | Rambut cokelat berkuncir dengan ikat oranye, kaus kuning, celana biru, tali sandal ungu muda |
+| Bapak | Figuran | Topi merah, kaus krem putih, celana cokelat, tali sandal biru |
+| Ibu | Figuran | Rambut bob cokelat, kaus merah muda keunguan, celana ungu, tali sandal hijau |
+| Kakak | Figuran, sering jadi pekerja | Rambut bob hitam, kaus biru, celana krem putih, tali sandal merah |
+| Mas | Figuran | Rambut pendek berjambul, kaus hijau, celana abu-abu, tali sandal merah |
+| Penguji | Penguji bau | Rambut bob hitam, kaus putih, celana panjang biru, tali sandal merah |
+| Bu Sari | Pemilik warung | Belum pernah muncul, baru namanya di papan warung |
 
-Keduanya belum punya desain. Buat setelah ada episode yang benar-benar memerlukannya.
+Semua memakai sandal jepit bersol putih. Kode warnanya ada di `CAST` dalam `gitu-3d/gitu.js`. Hanya Gitu dan Tara yang bicara.
 
 ## 4. Template Episode
 
@@ -216,6 +223,8 @@ Sumber dicek lewat ringkasan hasil pencarian web pada 28 Desember 2026. **Sebelu
 
 ### Urutan tayang **(usulan: 3 per minggu, 4 minggu)**
 
+Urutan awal untuk 11 konsep. Yang berlaku sekarang ada di [`dokumen/kalender.md`](./dokumen/kalender.md).
+
 | Minggu | Episode |
 |---|---|
 | 1 | W1, B1 |
@@ -225,7 +234,7 @@ Sumber dicek lewat ringkasan hasil pencarian web pada 28 Desember 2026. **Sebelu
 
 ### Batch 2: kopi + lima topik baru
 
-Sedang dibuat sebagai video tanpa VO: J1 (kopi), "Kok bungkus keripik isinya banyak angin?", "Andai Bumi berhenti berputar sedetik?", "Kok lampu merah tahu kapan harus ganti?", "Kok nguap bisa nular?", "Ada orang yang kerjanya nyium ketiak?".
+Sudah jadi sebagai video tanpa VO: J1 (kopi), "Kok bungkus keripik isinya banyak angin?", "Andai Bumi berhenti berputar sedetik?", "Kok lampu merah tahu kapan harus ganti?", "Kok nguap bisa nular?", "Ada orang yang kerjanya nyium ketiak?".
 
 ### Antrean ide berikutnya
 
@@ -294,5 +303,6 @@ Catat per episode: views, reach, rata-rata durasi tonton, completion rate, share
 
 ## Yang Masih Perlu Diputuskan
 
-1. Nama universe dan karakter pendukung.
-2. Suara Gitu: suara sendiri, pengisi suara, atau AI.
+1. Nama universe, dan apakah karakter pendukung perlu nama sendiri.
+
+Sudah diputuskan: suara Gitu dan Tara memakai AI (Puck dan Achernar), lihat [`dokumen/suara.md`](./dokumen/suara.md). Hal lain yang masih terbuka ada di [`dokumen/README.md`](./dokumen/README.md).
