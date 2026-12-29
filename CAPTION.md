@@ -1,11 +1,14 @@
 # Caption KOK GITU?
 
-Siap salin untuk Threads, Instagram Reels, TikTok, dan YouTube Shorts. Suaranya Gitu: "aku" itu Gitu, "kamu" itu penonton.
+Versi bangun audiens: pembuka pendek, satu pertanyaan yang gampang dijawab, dan ajakan follow yang nyambung ke topiknya. "Aku" itu Gitu, "kamu" itu penonton.
 
-- **Threads:** maksimal 500 karakter. Topik diisi di kolom topik, bukan sebagai hashtag di teks.
-- **Reels dan TikTok:** 5 hashtag, tidak lebih.
-- **YouTube Shorts:** judul maksimal 100 karakter, 3 hashtag di deskripsi.
-- Fakta diambil dari `naskah.md` tiap episode. Kata seperti "bisa", "dugaannya", dan "di satu penelitian" jangan dihapus.
+**Tiga hashtag, polanya selalu sama:**
+
+1. `#KokGitu`: nama channel, dipakai di semua video.
+2. Hashtag kelompok: `#faktaunik`, `#psikologi`, `#pekerjaanunik`, atau `#sains`.
+3. Hashtag isi video, misalnya `#kopi` atau `#lift`.
+
+Di Threads, hashtag diganti topik (satu per postingan), diisi di kolom topik.
 
 ## Daftar episode
 
@@ -46,45 +49,43 @@ Video: folder [`Barcode`](./Barcode)
 **Threads** (topik: Fakta unik)
 
 ```text
-Selama ini aku kira harga barang ditulis di barcode-nya.
+Umur segini baru tahu: barcode itu biasanya nggak nyimpen harga.
 
-Ternyata isinya biasanya cuma nomor. Kasir nge-scan, komputer toko nyari nomor itu di daftarnya, baru ketemu nama sama harganya.
+Isinya cuma nomor. Harganya ada di komputer toko.
 
-Satu lagi: angka depan 899 itu kode Indonesia, tapi belum tentu barangnya dibuat di sini.
-
-Coba cek barang di dekat kamu, depannya angka berapa?
+Ambil barang terdekat sekarang. Angka depannya berapa? Aku tebak 899.
 ```
 
 **Instagram Reels**
 
 ```text
-Bunyi "tit", harganya langsung keluar. Padahal barcode biasanya nggak nyimpen harga sama sekali.
+Barcode itu BUKAN harga.
 
-Terus isinya apa? Tonton sampai habis, terus cek angka depan barang di dekat kamu.
+Terus kok kasir cuma "tit" langsung tahu?
 
-Depannya 899 atau bukan? Tulis di komentar.
+Ambil barang terdekat dan cek angka depannya. Tulis di komentar, aku penasaran ada yang bukan 899 nggak.
 
-#KokGitu #barcode #faktaunik #minimarket #belajarbareng
+Follow kalau kamu juga suka kepikiran hal receh kayak gini.
+
+#KokGitu #faktaunik #barcode
 ```
 
 **TikTok**
 
 ```text
-Barcode itu isinya bukan harga. Coba cek barang di dekatmu, angka depannya berapa? #KokGitu #barcode #minimarket #samasamabelajar #faktaunik
+Ambil barang terdekat. Angka depan barcode-nya berapa? #KokGitu #faktaunik #barcode
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok bunyi "tit" di kasir langsung tahu harganya?
+Barcode itu bukan harga. Terus isinya apa?
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Barcode biasanya cuma berisi nomor, kayak nomor KTP buat barang. Harganya ada di daftar komputer toko. Terus, angka depan 899 artinya apa?
-
-Hal biasa, ternyata luar biasa.
+Bunyi "tit", harganya langsung keluar. Padahal barcode biasanya cuma berisi nomor. Angka depan barang di dekatmu berapa?
 
 Sumber: GS1, HISTORY
 
@@ -98,49 +99,50 @@ Video: folder [`Bulan-hilang`](./Bulan-hilang)
 **Threads** (topik: Astronomi)
 
 ```text
-Andai Bulan hilang malam ini, laut masih pasang surut nggak?
+Tebak dulu, jangan googling.
 
-Masih! Matahari juga ikut narik. Cuma, tarikan pasangnya nggak sampai setengah Bulan.
+Kalau malam ini Bulan hilang, laut masih pasang surut nggak?
 
-Dan Bulan memang lagi ngejauh dari kita, hampir 4 cm tiap tahun. Kira-kira secepat kuku kita tumbuh.
+A. Masih
+B. Nggak
 
-Kalau Bulan beneran hilang, apa yang paling kamu kangenin?
+Jawabannya ada di video. Yang salah nggak apa-apa, aku juga salah.
 ```
 
 **Instagram Reels**
 
 ```text
-Lagi mau foto Bulan, eh Bulannya nggak ada.
+Malam ini Bulan hilang. Laut masih pasang surut nggak?
 
-Andai dia beneran hilang, laut kita gimana? Musimnya gimana? Jawabannya ada di video.
+Tulis tebakanmu DULU, baru tonton sampai habis.
 
-Tag teman yang galerinya penuh foto Bulan burem.
+Benar atau salah, balik lagi ke komentar dan ngaku.
 
-#KokGitu #bulan #astronomi #faktaunik #andai
+Follow buat andai-andai berikutnya.
+
+#KokGitu #sains #bulan
 ```
 
 **TikTok**
 
 ```text
-Andai Bulan tiba-tiba hilang, laut masih pasang surut nggak? Tebak dulu sebelum nonton. #KokGitu #bulan #astronomi #samasamabelajar #faktaunik
+Bulan hilang malam ini. Laut masih pasang surut nggak? Tebak dulu! #KokGitu #sains #bulan
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Andai Bulan tiba-tiba hilang?
+Andai Bulan hilang malam ini, laut gimana?
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Tanpa Bulan, malam jadi lebih gelap, bintang lebih kelihatan, dan laut ikut berubah. Pasang surutnya hilang juga nggak, ya?
-
-Hal biasa, ternyata luar biasa.
+Tebak dulu sebelum nonton: tanpa Bulan, laut masih pasang surut nggak? Tulis jawabanmu di komentar.
 
 Sumber: NASA, NOAA
 
-#KokGitu #faktaunik #astronomi
+#KokGitu #sains #bulan
 ```
 
 ## 3. Kok manusia suka ikut-ikutan?
@@ -150,99 +152,98 @@ Video: folder [`Ikut-ikutan`](./Ikut-ikutan)
 **Threads** (topik: Psikologi)
 
 ```text
-Pernah ikut antre padahal nggak tahu antre apa?
+Pengakuan: aku pernah ikut antre 10 menit tanpa tahu itu antre apa.
 
-Tahun 1951 ada eksperimen: satu peserta, sisanya aktor yang kompak jawab salah. Sekitar sepertiga jawaban peserta ikut salah, padahal soalnya gampang banget.
+Ternyata ada eksperimennya. Jawaban jelas-jelas salah pun masih banyak yang ikutin, asal semua orang kompak.
 
-Begitu ada satu orang aja yang jawab benar, yang ikut-ikutan turun jadi 5%.
-
-Terakhir kali kamu ikut-ikutan, soal apa?
+Hal paling konyol yang pernah kamu ikutin cuma karena orang lain ikut?
 ```
 
 **Instagram Reels**
 
 ```text
-Antreannya panjang. Pasti enak, nih. Eh, ini antre apa, sih?
+Kamu yakin nggak gampang ikut-ikutan?
 
-Ternyata ada eksperimen yang ngetes seberapa gampang kita ikut-ikutan, dan hasilnya bikin mikir.
+Peserta eksperimen ini juga yakin. Terus satu ruangan kompak jawab salah.
 
-Tag teman yang paling sering bilang "aku ikut aja, deh".
+Ceritain hal paling konyol yang pernah kamu ikutin. Aku mulai: antre tanpa tahu antre apa.
 
-#KokGitu #psikologi #faktaunik #ikutikutan #belajarbareng
+Follow. Boleh ikut-ikutan, kok.
+
+#KokGitu #psikologi #ikutikutan
 ```
 
 **TikTok**
 
 ```text
-Kamu pernah ikut antre tanpa tahu itu antre apa? Ngaku di komentar. #KokGitu #psikologi #ikutikutan #samasamabelajar #faktaunik
+Hal paling konyol yang kamu ikutin cuma karena orang lain ikut? #KokGitu #psikologi #ikutikutan
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok manusia suka ikut-ikutan?
+Kamu yakin nggak gampang ikut-ikutan?
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Soalnya gampang banget, tapi banyak yang ikut jawab salah. Alasannya: nggak enak beda sendiri. Ini cerita eksperimen Asch tahun 1951.
-
-Hal biasa, ternyata luar biasa.
+Satu ruangan kompak jawab salah. Kamu berani beda sendiri? Ini cerita eksperimen Asch tahun 1951.
 
 Sumber: Simply Psychology (eksperimen Asch, 50 mahasiswa laki-laki di Amerika)
 
-#KokGitu #faktaunik #psikologi
+#KokGitu #psikologi #ikutikutan
 ```
 
 ## 4. Kok ukuran paling gede kelihatan paling untung?
 
 Video: folder [`Ukuran-popcorn`](./Ukuran-popcorn)
 
-**Threads** (topik: Psikologi)
+**Threads** (topik: Bioskop)
 
 ```text
-Popcorn kecil 20 ribu. Sedang 40 ribu. Besar 45 ribu.
+Popcorn:
+Kecil 20 ribu
+Sedang 40 ribu
+Besar 45 ribu
 
-Kamu pilih yang mana? Kalau langsung kepikiran yang besar, bisa jadi kamu kena efek umpan.
-
-Coba yang sedang dihapus. Yang besar tiba-tiba kerasa mahal, kan? Efeknya nggak selalu muncul, tapi sejak tahu ini aku jadi nanya dulu: perutku butuh seberapa?
+Kamu beli yang mana? Jawab jujur dulu, baru tonton videonya.
 ```
 
 **Instagram Reels**
 
 ```text
-Niatnya beli popcorn kecil. Keluarnya bawa yang besar.
+Kecil 20 ribu. Sedang 40 ribu. Besar 45 ribu.
 
-Kok bisa? Coba perhatiin yang ukuran sedang. Tugasnya bisa jadi bukan buat dibeli.
+Pilih satu sekarang. Udah?
 
-Simpan dulu, buka lagi pas antre di bioskop.
+Tonton videonya, terus tulis: kamu tetap di pilihan awal atau berubah pikiran?
 
-#KokGitu #popcorn #bioskop #psikologi #tipshemat
+Follow biar dompetmu ada temannya.
+
+#KokGitu #psikologi #popcorn
 ```
 
 **TikTok**
 
 ```text
-Kecil 20 ribu, sedang 40 ribu, besar 45 ribu. Kamu pilih mana? Jawab dulu, baru nonton. #KokGitu #popcorn #bioskop #samasamabelajar #faktaunik
+Kecil 20 ribu, sedang 40 ribu, besar 45 ribu. Kamu pilih mana? #KokGitu #psikologi #popcorn
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok ukuran paling gede kelihatan paling untung?
+Popcorn 20, 40, atau 45 ribu? Hati-hati milihnya
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Kenapa ukuran paling besar sering kelihatan paling untung? Namanya efek umpan. Harga di video cuma contoh, dan efeknya nggak selalu muncul.
-
-Hal biasa, ternyata luar biasa.
+Pilih dulu ukuranmu, baru nonton. Yang sedang itu bisa jadi cuma pembanding. Harga di video cuma contoh.
 
 Sumber: Huber, Payne & Puto; The Limits of Attraction
 
-#KokGitu #faktaunik #psikologi
+#KokGitu #psikologi #popcorn
 ```
 
 ## 5. Andai semua hewan penyerbuk hilang?
@@ -252,49 +253,51 @@ Video: folder [`Penyerbuk`](./Penyerbuk)
 **Threads** (topik: Alam)
 
 ```text
-Kamu suka cokelat? Coba bilang makasih ke agas.
+Harus ada satu yang hilang selamanya:
 
-Serangga kecil banget itu penyerbuk andalan tanaman kakao.
+Buah
+Kopi
+Cokelat
 
-Sekitar 75% jenis tanaman pangan terbantu hewan penyerbuk. Andai mereka hilang, nasi masih ada. Tapi buah, kopi, sama cokelat bisa jauh berkurang.
+Kamu korbankan yang mana?
 
-Pilih satu yang nggak rela kamu lepas: buah, kopi, atau cokelat?
+(Kalau hewan penyerbuk hilang, tiga-tiganya bisa jauh berkurang. Jadi baik-baik sama lebah.)
 ```
 
 **Instagram Reels**
 
 ```text
-Sebelum ngusir lebah, tonton ini dulu.
+Buah, kopi, cokelat. Kamu relain yang mana?
 
-Andai semua hewan penyerbuk hilang, nasi sih masih ada. Tapi ada yang bisa jauh berkurang, dan kemungkinan besar itu favoritmu.
+Pilih satu aja. Soalnya kalau hewan penyerbuk hilang, tiga-tiganya bisa jauh berkurang.
 
-Buah, kopi, atau cokelat? Mana yang nggak rela kamu lepas?
+Aku nggak bisa milih. Kamu?
 
-#KokGitu #lebah #cokelat #faktaunik #andai
+Follow sebelum ngusir lebah berikutnya.
+
+#KokGitu #sains #lebah
 ```
 
 **TikTok**
 
 ```text
-Buah, kopi, atau cokelat. Kalau penyerbuk hilang, mana yang nggak rela kamu lepas? #KokGitu #lebah #cokelat #samasamabelajar #faktaunik
+Buah, kopi, cokelat. Salah satu hilang selamanya. Kamu relain yang mana? #KokGitu #sains #lebah
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Andai semua hewan penyerbuk hilang?
+Andai lebah hilang, kamu masih bisa ngopi?
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Andai lebah, kupu-kupu, dan penyerbuk lain hilang, meja makan kita berubah. Dan penyerbuk andalan cokelat ternyata bukan lebah.
-
-Hal biasa, ternyata luar biasa.
+Buah, kopi, atau cokelat: mana yang paling nggak rela kamu lepas? Dan siapa sebenarnya penyerbuk andalan cokelat?
 
 Sumber: FAO, Our World in Data (75% itu jenis tanaman, bukan jumlah makanan)
 
-#KokGitu #faktaunik #lebah
+#KokGitu #sains #lebah
 ```
 
 ## 6. Andai internet mati seharian?
@@ -304,49 +307,47 @@ Video: folder [`Internet-mati`](./Internet-mati)
 **Threads** (topik: Teknologi)
 
 ```text
-Andai internet mati seharian, apa yang pertama kerasa?
+Internet mati seharian. Kamu cuma boleh pegang uang tunai yang ada di dompet sekarang.
 
-Bayar pakai QR bisa gagal, ojek online susah dipesan, grup keluarga sepi.
+Berapa totalnya? Cukup buat makan siang nggak?
 
-Yang bikin aku kaget: lebih dari 99% data antarbenua itu lewat kabel di dasar laut, bukan satelit.
-
-Hari ini kamu bawa uang tunai berapa? Jujur.
+Aku: dua ribu, sama uang mainan.
 ```
 
 **Instagram Reels**
 
 ```text
-Mau bayar kerupuk pakai QR, eh muter terus.
+Internet mati. Bayar pakai uang tunai doang.
 
-Andai internet mati seharian, hidup kita berubah sampai mana? Dan internet itu sebenarnya lewat mana, sih?
+Cek dompetmu SEKARANG. Isinya berapa?
 
-Cek dompet sekarang. Uang tunaimu berapa? Tulis di komentar.
+Tulis di komentar, kita lihat siapa yang masih bisa makan siang.
 
-#KokGitu #internet #teknologi #faktaunik #andai
+Follow selagi internetnya nyala.
+
+#KokGitu #sains #internet
 ```
 
 **TikTok**
 
 ```text
-Internet mati seharian dan kamu cuma pegang HP. Masih bisa jajan nggak? #KokGitu #internet #teknologi #samasamabelajar #faktaunik
+Internet mati seharian. Uang tunai di dompetmu sekarang berapa? #KokGitu #sains #internet
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Andai internet mati seharian?
+Internet mati seharian. Kamu masih bisa makan?
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Bayar QR gagal, ojek susah, grup keluarga sepi. Dan ternyata, data antarbenua hampir semuanya lewat kabel di dasar laut.
-
-Hal biasa, ternyata luar biasa.
+Cek dompetmu dulu: uang tunainya berapa? Terus lihat internet kita sebenarnya lewat mana.
 
 Sumber: ITU, Meta Engineering (gangguan 2021 cuma kena layanan Meta)
 
-#KokGitu #faktaunik #internet
+#KokGitu #sains #internet
 ```
 
 ## 7. Kok kata "GRATIS" bikin kita susah nolak?
@@ -356,49 +357,47 @@ Video: folder [`Gratis`](./Gratis)
 **Threads** (topik: Belanja)
 
 ```text
-Ongkir 12 ribu. Belanja lagi 30 ribu biar ongkirnya gratis.
+Demi gratis ongkir 12 ribu, aku nambah belanja 30 ribu.
 
-Aku hemat, atau malah keluar uang lebih banyak?
+Yang datang: kaus kaki bayi. Aku nggak punya bayi.
 
-Ada eksperimen cokelat yang mirip. Begitu yang biasa jadi gratis, kebanyakan orang langsung pindah pilihan, padahal selisih harganya sama persis.
-
-Barang paling nggak kepakai yang kamu beli demi gratis ongkir, apa?
+Giliran kamu. Barang paling nggak guna yang kamu beli demi gratis ongkir?
 ```
 
 **Instagram Reels**
 
 ```text
-Demi gratis ongkir 12 ribu, aku nambah belanja 30 ribu. Hemat, kan? Kan?
+Aku beli kaus kaki bayi demi gratis ongkir. Aku nggak punya bayi.
 
-Ternyata kata "gratis" bisa bikin pilihan kita kebalik, dan ada eksperimen cokelatnya.
+Kalau kamu ketawa, berarti kamu juga pernah.
 
-Kirim ke teman yang keranjangnya penuh demi gratis ongkir.
+Ngaku di komentar: barang paling nggak guna yang kamu beli demi gratis ongkir?
 
-#KokGitu #gratisongkir #belanjaonline #psikologi #tipshemat
+Follow. Beneran gratis, nggak pakai minimal belanja.
+
+#KokGitu #psikologi #gratisongkir
 ```
 
 **TikTok**
 
 ```text
-Barang paling nggak kepakai yang pernah kamu beli demi gratis ongkir, apa? #KokGitu #gratisongkir #belanjaonline #samasamabelajar #faktaunik
+Barang paling nggak guna yang kamu beli demi gratis ongkir? Aku: kaus kaki bayi. #KokGitu #psikologi #gratisongkir
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok kata "GRATIS" bikin kita susah nolak?
+Demi gratis ongkir, aku malah rugi
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Satu eksperimen cokelat nunjukin gimana kata "gratis" bisa ngebalik pilihan orang, padahal selisih harganya sama. Angka ongkir di video cuma contoh.
-
-Hal biasa, ternyata luar biasa.
+Kenapa kata "gratis" susah banget ditolak? Ada eksperimen cokelatnya. Angka ongkir di video cuma contoh.
 
 Sumber: Shampanier, Mazar & Ariely, 2007
 
-#KokGitu #faktaunik #psikologi
+#KokGitu #psikologi #gratisongkir
 ```
 
 ## 8. Kok paket bisa sampai secepat itu?
@@ -408,45 +407,43 @@ Video: folder [`Paket`](./Paket)
 **Threads** (topik: Belanja online)
 
 ```text
-Paketmu bisa mampir dulu ke kota yang nggak searah sama rumahmu.
+Resi paketku barusan: malah menjauh dari rumah.
 
-Bukan nyasar. Banyak paket dikumpulin di gudang besar namanya hub, disortir, terus berangkat bareng. Ngumpulin di satu titik bisa lebih efisien daripada jalan sendiri-sendiri.
+Ternyata itu belum tentu nyasar.
 
-Alurnya beda tiap ekspedisi, ya.
-
-Rute paket paling aneh yang pernah kamu lihat di resi, ke mana?
+Paketmu pernah jalan-jalan sampai kota mana dulu sebelum nyampe? Yang paling jauh menang.
 ```
 
 **Instagram Reels**
 
 ```text
-Lihat resi, paketnya malah ngejauh dari rumah. Nyasar?
+Paketmu lebih sering jalan-jalan daripada kamu.
 
-Belum tentu. Bisa jadi dia lagi mampir ke hub.
+Dan kalau dia mampir ke kota yang nggak searah, belum tentu nyasar.
 
-Pernah lihat rute paket yang muter-muter? Ceritain di komentar.
+Rute paket paling absurd yang pernah kamu lihat di resi? Tulis kotanya.
 
-#KokGitu #paket #belanjaonline #kurir #faktaunik
+Follow sambil nunggu paket.
+
+#KokGitu #faktaunik #paket
 ```
 
 **TikTok**
 
 ```text
-Paketmu pernah ngejauh dulu sebelum sampai rumah? Ini alasannya. #KokGitu #paket #belanjaonline #samasamabelajar #faktaunik
+Paketmu pernah mampir ke kota mana dulu sebelum sampai rumah? #KokGitu #faktaunik #paket
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok paket bisa sampai secepat itu?
+Paketmu nyasar? Belum tentu
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Dari dijemput, disortir di hub, sampai diantar kurir. Ini kenapa paket bisa cepat sampai walau rutenya kelihatan muter. Alurnya beda tiap ekspedisi.
-
-Hal biasa, ternyata luar biasa.
+Rutenya muter, tapi bisa tetap cepat. Paketmu pernah mampir ke kota mana? Alurnya beda tiap ekspedisi.
 
 Sumber: detikFinance, Good News From Indonesia
 
@@ -460,49 +457,48 @@ Video: folder [`HP-getar`](./HP-getar)
 **Threads** (topik: Psikologi)
 
 ```text
-HP kerasa getar di saku. Dicek, nggak ada apa-apa. HP-nya malah di meja.
+HP getar.
+Cek.
+Nggak ada apa-apa.
+HP-nya di meja.
 
-Itu ada namanya: getaran hantu. Di satu survei staf rumah sakit, 68% pernah ngalamin.
-
-Penyebabnya belum pasti. Dugaannya, otak salah baca rasa di kulit, misalnya gesekan baju.
-
-Kamu pernah juga, atau aku doang?
+Pernah gini nggak? Atau aku doang yang dihantui?
 ```
 
 **Instagram Reels**
 
 ```text
-HP getar. Dicek. Nggak ada apa-apa. HP-nya di meja.
+HP getar di saku. HP-nya di meja.
 
-Tenang, kamu nggak sendirian. Ini ada namanya.
+Terus yang getar tadi apa?!
 
-Pernah ngalamin? Tulis "pernah" di komentar, biar kelihatan kita rame.
+Ternyata banyak yang ngalamin, dan ada namanya. Kamu pernah? Seberapa sering?
 
-#KokGitu #getaranhantu #handphone #psikologi #faktaunik
+Follow, biar kali ini getarnya beneran notif.
+
+#KokGitu #psikologi #getaranhantu
 ```
 
 **TikTok**
 
 ```text
-HP kerasa getar padahal nggak ada notif. Kamu pernah? #KokGitu #getaranhantu #psikologi #samasamabelajar #faktaunik
+HP kerasa getar padahal nggak ada apa-apa. Kamu pernah? #KokGitu #psikologi #getaranhantu
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok HP terasa getar, padahal nggak?
+HP getar di saku, padahal HP-nya di meja
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Namanya getaran hantu: HP terasa getar, padahal nggak. Penyebabnya belum pasti, tapi ada dugaannya. Dan tempat nyimpen HP kayaknya ada hubungannya.
-
-Hal biasa, ternyata luar biasa.
+Pernah ngalamin? Namanya getaran hantu. Penyebabnya belum pasti, tapi dugaannya menarik.
 
 Sumber: Rothberg dkk., BMJ 2010
 
-#KokGitu #faktaunik #psikologi
+#KokGitu #psikologi #getaranhantu
 ```
 
 ## 10. Ada orang yang kerjanya bikin suara langkah kaki?
@@ -512,49 +508,51 @@ Video: folder [`Foley`](./Foley)
 **Threads** (topik: Film)
 
 ```text
-Suara langkah kaki di film bisa aja bukan suara kaki aktornya.
+Kuis dapur.
 
-Ada orang yang nonton filmnya, terus bikin ulang suaranya di studio. Namanya Foley artist.
+Suara orang jalan di salju di film bisa dibikin pakai:
 
-Suara kuda bisa dari batok kelapa. Jalan di salju bisa dari tepung maizena.
+A. Kerupuk
+B. Tepung maizena
+C. Es serut
 
-Menurutmu, suara patah tulang di film dibikin dari apa?
+Jawab dulu. Jawabannya bikin aku ngacak-ngacak dapur.
 ```
 
 **Instagram Reels**
 
 ```text
-Suara kuda di film, padahal nggak ada kudanya.
+Telingamu udah sering dibohongi film.
 
-Ada orang yang kerjanya bikin suara kayak gini, dan alatnya bisa ada di dapur kamu.
+Suara kuda? Bisa aja nggak ada kudanya. Salju? Bisa dari dapur.
 
-Habis ini, nonton film nggak bakal sama lagi. Tag teman nonton kamu.
+Sebelum nonton, tebak: suara salju dibikin pakai apa?
 
-#KokGitu #foley #film #pekerjaanunik #faktaunik
+Follow. Habis ini nonton film nggak bakal sama lagi.
+
+#KokGitu #pekerjaanunik #film
 ```
 
 **TikTok**
 
 ```text
-Suara jalan di salju ini dibikin pakai isi dapur. Tebak apa? #KokGitu #foley #film #samasamabelajar #faktaunik
+Suara jalan di salju di film ini dibikin pakai isi dapur. Tebak! #KokGitu #pekerjaanunik #film
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Ada orang yang kerjanya bikin suara langkah kaki?
+Telingamu udah sering dibohongi film
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Kenalan sama Foley artist, orang yang bikin ulang suara langkah, kuda, sampai salju buat film. Alatnya bikin kaget.
-
-Hal biasa, ternyata luar biasa.
+Ada orang yang kerjanya bikin suara langkah, kuda, sampai salju. Tebak dulu alatnya sebelum nonton.
 
 Sumber: NPR, Wikipedia
 
-#KokGitu #faktaunik #film
+#KokGitu #pekerjaanunik #film
 ```
 
 ## 11. Ada orang yang kerjanya nyeruput kopi?
@@ -564,49 +562,47 @@ Video: folder [`Nyeruput-kopi`](./Nyeruput-kopi)
 **Threads** (topik: Kopi)
 
 ```text
-Nyeruput kopi berisik-berisik itu ternyata bisa jadi bagian dari kerjaan.
+Pendapat nggak populer: nyeruput kopi keras-keras itu profesional.
 
-Salah satu profesinya Q Grader, orang yang menilai kualitas kopi. Diseruput keras biar kopinya nyebar di mulut dan aromanya naik ke hidung.
+Ada orang yang memang kerjanya gitu, dan berisiknya disengaja.
 
-Habis itu boleh dibuang lagi, biar nggak kebanyakan kafein.
-
-Kamu tim nyeruput atau tim diam-diam?
+Kamu tim SRUUUP atau tim diam-diam?
 ```
 
 **Instagram Reels**
 
 ```text
-Sruuup! Berisik? Memang disengaja.
+Diomelin karena nyeruput kopi? Bilang aja lagi kerja.
 
-Ada orang yang kerjanya menilai kopi, dan nyeruput itu bagian dari caranya. Ujiannya sembilan, semuanya harus lulus.
+Ada profesi yang nyeruputnya memang harus berisik. Ujiannya sembilan.
 
-Tag teman ngopi kamu yang paling berisik.
+Tim SRUUUP atau tim diam-diam? Pilih kubumu.
 
-#KokGitu #kopi #qgrader #pekerjaanunik #faktaunik
+Follow sambil ngopi.
+
+#KokGitu #pekerjaanunik #kopi
 ```
 
 **TikTok**
 
 ```text
-Dia digaji buat nyeruput kopi sekeras ini. Kamu daftar nggak? #KokGitu #kopi #qgrader #samasamabelajar #faktaunik
+Tim SRUUUP atau tim diam-diam? Pilih kubumu. #KokGitu #pekerjaanunik #kopi
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Ada orang yang kerjanya nyeruput kopi?
+Nyeruput kopi berisik? Itu kerjaan
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Q Grader itu orang yang menilai kualitas kopi. Kenapa nyeruputnya harus berisik, dan kenapa kopinya boleh dibuang lagi?
-
-Hal biasa, ternyata luar biasa.
+Kenapa penguji kopi nyeruputnya harus berisik? Dan kamu tim SRUUUP atau tim diam-diam?
 
 Sumber: Specialty Coffee Association (SCA)
 
-#KokGitu #faktaunik #kopi
+#KokGitu #pekerjaanunik #kopi
 ```
 
 ## 12. Kok bungkus keripik banyak anginnya?
@@ -616,45 +612,41 @@ Video: folder [`Keripik`](./Keripik)
 **Threads** (topik: Makanan)
 
 ```text
-Beli keripik, isinya setengah angin.
+Beli keripik: 30% keripik, 70% harapan.
 
-Tapi itu bukan angin biasa. Umumnya gas nitrogen. Oksigen bikin minyak di keripik cepat tengik, jadi oksigennya diusir. Gasnya juga jadi bantal biar keripiknya nggak remuk.
+(Angkanya ngarang, sakitnya nyata.)
 
-Tetap nyesek sih pas dibuka.
-
-Kamu tim ngabisin keripiknya, atau tim ngabisin remahannya?
+Ternyata "angin"-nya ada kerjaannya, lho. Kamu maafin nggak kalau udah tahu alasannya?
 ```
 
 **Instagram Reels**
 
 ```text
-Beli keripik jumbo. Dibuka, dapat angin.
+Beli keripik jumbo. Isinya harapan.
 
-Sebelum ngambek, lihat dulu gunanya apa. Ternyata gasnya kerja keras jagain keripikmu.
+Ternyata "angin"-nya punya dua tugas. Setelah nonton, jawab jujur: kamu maafin atau tetap kesal?
 
-Tag teman yang selalu ngabisin remahannya.
+Follow buat yang ngabisin sampai remahan terakhir.
 
-#KokGitu #keripik #makanan #faktaunik #jajan
+#KokGitu #faktaunik #keripik
 ```
 
 **TikTok**
 
 ```text
-Isi bungkus keripik ini bukan angin biasa. Terus apa? #KokGitu #keripik #jajan #samasamabelajar #faktaunik
+Angin di bungkus keripik ini ada gunanya. Kamu maafin atau tetap kesal? #KokGitu #faktaunik #keripik
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok bungkus keripik banyak anginnya?
+Kamu beli keripik atau beli angin?
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Gas di bungkus keripik umumnya nitrogen, dan ada dua tugasnya. Terus, apa yang terjadi kalau bungkusnya dibawa naik pesawat?
-
-Hal biasa, ternyata luar biasa.
+Gas di bungkus keripik umumnya nitrogen, dan dia punya dua tugas. Maafin atau tetap kesal?
 
 Sumber: Mental Floss, Food Chemistry, Davidson Institute
 
@@ -668,49 +660,47 @@ Video: folder [`Bumi-berhenti`](./Bumi-berhenti)
 **Threads** (topik: Sains)
 
 ```text
-Sambil baca ini, kamu lagi melaju hampir 1.700 km per jam.
+Kamu lagi rebahan sambil melaju hampir 1.700 km per jam.
 
-Itu kecepatan putar Bumi di sekitar Indonesia. Nggak kerasa, karena semua di sekitar kita ikut gerak bareng, kayak di bus yang mulus.
+Itu kecepatan putar Bumi di sekitar Indonesia.
 
-Andai Bumi ngerem mendadak sedetik aja, kita, udara, sama laut tetap melaju ke timur.
-
-Jadi, kamu pegangan di mana?
+Sekarang bayangin Bumi ngerem sedetik. Benda terdekat yang bisa kamu pegang apa? Itu nasibmu.
 ```
 
 **Instagram Reels**
 
 ```text
-Kamu lagi rebahan? Nggak juga. Kamu lagi melaju hampir 1.700 km per jam.
+Bumi ngerem mendadak. Kamu pegangan apa?
 
-Andai Bumi ngerem sedetik aja, apa yang terjadi sama kita, udara, dan laut?
+Lihat benda terdekat di kananmu. Itu penyelamatmu.
 
-Tulis di komentar: kamu bakal pegangan apa?
+Tulis bendanya di komentar, kita lihat siapa yang selamat.
 
-#KokGitu #bumi #sains #faktaunik #andai
+Follow sebelum Bumi berhenti.
+
+#KokGitu #sains #bumi
 ```
 
 **TikTok**
 
 ```text
-Andai Bumi berhenti sedetik, kamu pegangan apa? #KokGitu #bumi #sains #samasamabelajar #faktaunik
+Bumi ngerem mendadak. Benda di kananmu jadi pegangan. Kamu dapat apa? #KokGitu #sains #bumi
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Andai Bumi berhenti berputar sedetik?
+Kamu lagi melaju hampir 1.700 km/jam
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Di Indonesia, tanah yang kita injak berputar hampir 1.700 km per jam. Andai berhenti sedetik aja, isinya tetap melaju. Dan Bumi memang lagi melambat, tapi santai.
-
-Hal biasa, ternyata luar biasa.
+Di sekitar Indonesia, Bumi berputar hampir 1.700 km per jam. Kalau dia ngerem sedetik, kamu pegangan apa?
 
 Sumber: Space.com, Smithsonian, Scientific American
 
-#KokGitu #faktaunik #bumi
+#KokGitu #sains #bumi
 ```
 
 ## 14. Kok lampu merah tahu kapan harus ganti?
@@ -720,49 +710,45 @@ Video: folder [`Lampu-merah`](./Lampu-merah)
 **Threads** (topik: Lalu lintas)
 
 ```text
-Jalan kosong, lampunya tetap merah.
+Kita bikin daftar lampu merah paling lama se-Indonesia.
 
-Ada lampu yang ganti pakai jadwal tetap, jadi mau rame atau kosong, hitungannya sama. Ada juga yang pakai kumparan kabel di bawah aspal.
-
-Yang dirasain kumparan itu bukan berat mobilnya, tapi logamnya.
-
-Lampu merah paling lama di kotamu ada di mana?
+Tulis kota + nama perempatannya. Yang bisa sambil namatin satu lagu, prioritas.
 ```
 
 **Instagram Reels**
 
 ```text
-Jalan kosong. Lampu merah. Kita diam aja kayak patung.
+Lampu merah paling lama se-Indonesia ada di mana?
 
-Lampunya tahu nggak sih kita di situ? Tergantung lampunya.
+Tulis kota dan perempatannya. Aku mau lihat siapa yang paling sabar.
 
-Tulis lampu merah paling lama di kotamu. Biar yang lain siap mental.
+Terus tonton ini: lampunya tahu nggak sih kamu di situ?
 
-#KokGitu #lampumerah #lalulintas #teknologi #faktaunik
+Follow, tapi jangan sambil nyetir.
+
+#KokGitu #faktaunik #lampumerah
 ```
 
 **TikTok**
 
 ```text
-Lampu merah paling lama di kotamu ada di mana? #KokGitu #lampumerah #lalulintas #samasamabelajar #faktaunik
+Lampu merah paling lama se-Indonesia ada di mana? Tulis perempatannya! #KokGitu #faktaunik #lampumerah
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok lampu merah tahu kapan harus ganti?
+Lampu merah ini tahu nggak kamu di situ?
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Ada lampu merah yang ikut jadwal, ada yang punya sensor di bawah aspal. Yang dirasain sensornya ternyata bukan berat mobil.
-
-Hal biasa, ternyata luar biasa.
+Ada yang ikut jadwal, ada yang punya sensor. Lampu merah paling lama di kotamu di mana?
 
 Sumber: FHWA Traffic Detector Handbook, Akurat.co
 
-#KokGitu #faktaunik #lalulintas
+#KokGitu #faktaunik #lampumerah
 ```
 
 ## 15. Kok nguap bisa nular?
@@ -772,49 +758,47 @@ Video: folder [`Nguap`](./Nguap)
 **Threads** (topik: Psikologi)
 
 ```text
-Baca ini pelan-pelan: nguap.
+Eksperimen kecil.
 
-Udah kerasa mau nguap belum?
+Nguap.
+Nguap.
+Nguap.
 
-Di satu penelitian, 328 orang nonton video orang nguap. Sekitar dua pertiganya ikut nguap. Penyebabnya belum pasti, dan hubungannya sama empati masih campur buktinya.
-
-Kalau kamu nguap sebelum sampai baris ini, lapor di balasan.
+Kamu nguap di kata ke berapa? Lapor di balasan, aku catat korbannya.
 ```
 
 **Instagram Reels**
 
 ```text
-Tantangan: tonton sampai habis tanpa nguap.
+JANGAN NGUAP sampai video ini habis.
 
-Di satu penelitian, sekitar dua pertiga penontonnya gagal.
+Kalah di detik ke berapa? Tulis angkanya. Yang sampai akhir tanpa nguap, aku curiga kamu robot.
 
-Kamu berhasil atau nyerah di detik ke berapa? Jujur, ya.
+Follow kalau kamu kalah.
 
-#KokGitu #nguap #psikologi #faktaunik #tantangan
+#KokGitu #psikologi #nguap
 ```
 
 **TikTok**
 
 ```text
-Tantangan: jangan nguap sampai video ini habis. Kamu gagal di detik berapa? #KokGitu #nguap #tantangan #samasamabelajar #faktaunik
+Jangan nguap sampai habis. Kamu kalah di detik berapa? #KokGitu #psikologi #nguap
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok nguap bisa nular?
+Tantangan: jangan nguap sampai video ini habis
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Lihat orang nguap, kita ikut nguap. Kenapa? Penyebabnya belum pasti, tapi ada penelitian yang ngitung seberapa sering. Kamu ikut nguap nggak?
-
-Hal biasa, ternyata luar biasa.
+Kalah di detik berapa? Tulis angkanya. Kenapa nguap bisa nular pun ternyata belum pasti.
 
 Sumber: Bartholomew & Cirulli, PLOS ONE 2014; Joly-Mascheroni dkk., 2008
 
-#KokGitu #faktaunik #psikologi
+#KokGitu #psikologi #nguap
 ```
 
 ## 16. Ada orang yang kerjanya nyium ketiak?
@@ -824,49 +808,49 @@ Video: folder [`Penguji-bau`](./Penguji-bau)
 **Threads** (topik: Pekerjaan)
 
 ```text
-Ada orang yang digaji buat nyium ketiak. Serius.
+Lowongan:
 
-Namanya penguji bau. Tugasnya ngecek deodoran beneran mempan atau nggak, terus baunya dikasih nilai. Hidungnya dilatih dulu.
+Posisi: penguji bau ketiak
+Syarat: hidung terlatih
+Fasilitas: ketiak
 
-Dan ternyata keringat segar itu hampir nggak bau. Yang bikin bau, bakteri di kulit yang ngurai keringatnya.
-
-Gaji berapa baru kamu mau?
+Ini kerjaan beneran. Minimal digaji berapa baru kamu lamar?
 ```
 
 **Instagram Reels**
 
 ```text
-Senin pagi kamu ngeluh soal kerjaan. Ada orang yang Seninnya nyium ketiak.
+Lagi ngeluh soal kerjaan? Lihat yang ini dulu.
 
-Namanya penguji bau, dan caranya ternyata rapi banget.
+Ada orang yang digaji buat nyium ketiak. Beneran.
 
-Tag teman yang wajib nonton ini. Alasannya nggak usah ditulis.
+Sebut angkamu: gaji minimal berapa baru kamu mau?
 
-#KokGitu #pekerjaanunik #deodoran #faktaunik #ketiak
+Follow buat kerjaan aneh berikutnya.
+
+#KokGitu #pekerjaanunik #deodoran
 ```
 
 **TikTok**
 
 ```text
-Digaji berapa baru kamu mau kerja nyium ketiak? #KokGitu #pekerjaanunik #deodoran #samasamabelajar #faktaunik
+Digaji berapa per bulan baru kamu mau nyium ketiak? #KokGitu #pekerjaanunik #deodoran
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Ada orang yang kerjanya nyium ketiak?
+Digaji buat nyium ketiak. Kamu mau?
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Penguji bau itu kerjaan beneran: nyium, ngasih nilai, ngecek deodoran mempan atau nggak. Terus, kalau keringat segar hampir nggak bau, baunya dari mana?
-
-Hal biasa, ternyata luar biasa.
+Penguji bau itu kerjaan beneran. Sebut angkamu: minimal digaji berapa baru kamu mau?
 
 Sumber: ASTM E1207, CBS News, University of York
 
-#KokGitu #faktaunik #pekerjaanunik
+#KokGitu #pekerjaanunik #deodoran
 ```
 
 ## 17. Ada orang yang kerjanya tidur di hotel?
@@ -876,49 +860,47 @@ Video: folder [`Tidur-di-hotel`](./Tidur-di-hotel)
 **Threads** (topik: Hotel)
 
 ```text
-Ada orang yang nginap di hotel, terus dibayar.
+Kerjaan impian: nginap di hotel, dibayar.
 
-Namanya inspektur hotel atau tamu misterius. Dia pura-pura jadi tamu biasa, padahal lagi nyatet: disambutnya cepat nggak, kamarnya bersih nggak, ada rambut di seprai nggak.
+Kerjaan aslinya: nyari rambut di seprai.
 
-Jadi tidurnya cuma bagian kecil. Laporannya yang banyak.
-
-Hal pertama yang kamu cek pas masuk kamar hotel apa?
+Masih mau? Jujur, hal pertama yang kamu cek pas masuk kamar hotel apa?
 ```
 
 **Instagram Reels**
 
 ```text
-Tidur di hotel, terus dibayar. Kerjaan impian?
+Dibayar buat tidur di hotel. Kedengarannya enak, ya?
 
-Tunggu sampai tahu apa aja yang harus dicatat. Sampai sepatu pun ada tugasnya.
+Tonton dulu daftar yang harus dia cek.
 
-Hal pertama yang kamu cek pas masuk kamar hotel apa? Tulis di komentar.
+Hal pertama yang KAMU cek pas masuk kamar hotel apa? Aku: remote TV.
 
-#KokGitu #hotel #pekerjaanunik #traveling #faktaunik
+Follow, siapa tahu ada lowongan.
+
+#KokGitu #pekerjaanunik #hotel
 ```
 
 **TikTok**
 
 ```text
-Dibayar buat nginap di hotel. Mau? Dengar dulu kerjaannya. #KokGitu #hotel #pekerjaanunik #samasamabelajar #faktaunik
+Masuk kamar hotel, hal pertama yang kamu cek apa? #KokGitu #pekerjaanunik #hotel
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Ada orang yang kerjanya tidur di hotel?
+Dibayar buat tidur di hotel? Ada syaratnya
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Inspektur hotel nginap diam-diam kayak tamu biasa sambil ngecek semuanya. Ada juga yang sengaja ngacak sepatunya sendiri. Buat apa?
-
-Hal biasa, ternyata luar biasa.
+Inspektur hotel nginap diam-diam sambil ngecek semuanya. Hal pertama yang kamu cek di kamar hotel apa?
 
 Sumber: AFAR, Which?, AJC
 
-#KokGitu #faktaunik #pekerjaanunik
+#KokGitu #pekerjaanunik #hotel
 ```
 
 ## 18. Kok kita lupa mau ngapain saat masuk ruangan?
@@ -928,49 +910,50 @@ Video: folder [`Lupa-pas-masuk`](./Lupa-pas-masuk)
 **Threads** (topik: Psikologi)
 
 ```text
-Masuk dapur. Diam. Tadi mau ngapain, ya?
+Masuk dapur.
+Buka kulkas.
+Tatap kulkas.
+Tutup kulkas.
 
-Di sebuah penelitian, orang lebih sering lupa habis lewat pintu. Kayak otak nutup bab lama, terus buka bab baru.
+Tadi mau ngapain, ya?
 
-Tapi waktu diulang peneliti lain, efeknya nggak selalu muncul. Lebih kerasa kalau otaknya lagi penuh.
-
-Terakhir kamu lupa di ruangan mana?
+Ruangan mana yang paling sering bikin kamu lupa?
 ```
 
 **Instagram Reels**
 
 ```text
-Aku ke sini mau ngapain, ya?
+Masuk ruangan. Diam. Tadi mau ngapain, ya?
 
-Kalau kamu sering gini, bisa jadi pintunya ikut andil. Bisa jadi juga otaknya lagi penuh.
+Kalau kamu sering gini, bisa jadi pintunya ikut andil.
 
-Simpan video ini, siapa tahu nanti lupa mau nonton apa.
+Ruangan mana yang paling sering bikin kamu lupa? Aku: dapur.
 
-#KokGitu #pelupa #psikologi #otak #faktaunik
+Follow sekarang, nanti lupa.
+
+#KokGitu #psikologi #pelupa
 ```
 
 **TikTok**
 
 ```text
-Masuk ruangan terus lupa mau ngapain. Kamu seminggu berapa kali? #KokGitu #pelupa #psikologi #samasamabelajar #faktaunik
+Ruangan mana yang paling sering bikin kamu lupa mau ngapain? #KokGitu #psikologi #pelupa
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok kita lupa mau ngapain saat masuk ruangan?
+Tadi aku ke sini mau ngapain, ya?
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Pindah ruangan itu kayak ganti bab di buku, dan niat yang tadi bisa ketinggalan. Tapi efek pintu ini nggak selalu muncul, lho.
-
-Hal biasa, ternyata luar biasa.
+Masuk ruangan langsung lupa? Bisa jadi pintunya ikut andil, walau efeknya nggak selalu muncul. Ruangan mana yang paling sering bikin kamu lupa?
 
 Sumber: BPS Research Digest, PMC7938580, Bond University
 
-#KokGitu #faktaunik #psikologi
+#KokGitu #psikologi #pelupa
 ```
 
 ## 19. Kok pembayaran QRIS bisa langsung masuk?
@@ -980,45 +963,43 @@ Video: folder [`QRIS`](./QRIS)
 **Threads** (topik: Uang)
 
 ```text
-Habis bayar QRIS, HP penjual langsung bunyi. Uangnya udah masuk?
+Bayar QRIS, HP penjual bunyi "ting".
 
-Belum tentu. Yang sampai duluan itu kabarnya. Uangnya bisa masuk rekening belakangan, misalnya besoknya, tergantung penyedianya.
+Uangnya udah masuk rekening dia belum?
 
-Jadi yang ngebut itu pesannya, bukan uangnya.
-
-Kamu masih sering bawa tunai, atau udah full QRIS?
+Yang jualan, tolong jawab. Uangmu biasanya masuk kapan?
 ```
 
 **Instagram Reels**
 
 ```text
-Scan, bayar, ting! Cepat banget.
+"Ting!" Uangnya udah masuk?
 
-Tapi yang sampai duluan itu ternyata bukan uangnya.
+Belum tentu. Yang sampai duluan itu ternyata bukan uangnya.
 
-Punya teman yang jualan? Kirim ini, terus tanya uangnya biasa masuk kapan.
+Buat yang jualan: uang QRIS-mu biasa masuk kapan? Aku pengin tahu bedanya.
 
-#KokGitu #qris #uang #umkm #faktaunik
+Follow buat yang suka nanya hal kayak gini.
+
+#KokGitu #faktaunik #qris
 ```
 
 **TikTok**
 
 ```text
-Bunyi "ting" habis bayar QRIS itu artinya uangnya udah masuk belum? #KokGitu #qris #uang #samasamabelajar #faktaunik
+Habis bunyi "ting", uang QRIS-nya udah masuk belum? Yang jualan, jawab dong! #KokGitu #faktaunik #qris
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok pembayaran QRIS bisa langsung masuk?
+QRIS bunyi "ting", uangnya udah masuk belum?
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Dari scan sampai bunyi "ting", ini perjalanan pembayaran QRIS. Waktu uang masuk ke rekening penjual beda-beda tiap penyedia. Kode QR di video bukan kode pembayaran.
-
-Hal biasa, ternyata luar biasa.
+Yang sampai duluan ternyata bukan uangnya. Kamu jualan? Uang QRIS-mu biasa masuk kapan? Waktunya beda tiap penyedia.
 
 Sumber: Bank Indonesia, BRI Developers, Jurnal.id
 
@@ -1032,49 +1013,48 @@ Video: folder [`Gravitasi`](./Gravitasi)
 **Threads** (topik: Sains)
 
 ```text
-Andai gravitasi hilang 10 detik, kamu naik setinggi apa?
+Gravitasi hilang 10 detik, mulai sekarang.
 
-Hitunganku: cuma sekitar 1,5 meter, didorong putaran Bumi. Tapi kalau kamu sempat lompat, bisa lebih dari 20 meter.
+Kamu:
+A. Lompat
+B. Pegangan
+C. Rekam dulu
 
-Kelihatannya seru, sampai detik ke-11. Gravitasinya balik, dan semuanya jatuh bareng.
-
-Kamu pilih lompat atau pegangan?
+Pilih yang benar, ya. Detik ke-11 menentukan.
 ```
 
 **Instagram Reels**
 
 ```text
-10 detik tanpa gravitasi. Akhirnya bisa terbang!
+10 detik tanpa gravitasi. Lompat atau pegangan?
 
-Tapi yang paling bahaya bukan sepuluh detiknya.
+Jawab dulu sebelum nonton. Detik ke-11 bakal ngasih tahu pilihanmu bijak atau nggak.
 
-Lompat atau pegangan? Tulis pilihanmu sebelum nonton.
+Follow kalau kamu selamat.
 
-#KokGitu #gravitasi #sains #faktaunik #andai
+#KokGitu #sains #gravitasi
 ```
 
 **TikTok**
 
 ```text
-Gravitasi hilang 10 detik. Lompat atau pegangan? #KokGitu #gravitasi #sains #samasamabelajar #faktaunik
+Gravitasi hilang 10 detik. Lompat, pegangan, atau rekam dulu? #KokGitu #sains #gravitasi
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Andai gravitasi Bumi hilang 10 detik?
+Gravitasi hilang 10 detik. Jangan lompat dulu!
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Andai gravitasi Bumi hilang 10 detik, kita naik setinggi apa, dan kenapa detik kesebelas paling bahaya? Ini andai-andai, angkanya hitungan sendiri.
-
-Hal biasa, ternyata luar biasa.
+Lompat atau pegangan? Pilih dulu, terus lihat apa yang terjadi di detik ke-11. Ini andai-andai, angkanya hitungan sendiri.
 
 Sumber: Science ABC, ditambah hitungan sendiri
 
-#KokGitu #faktaunik #gravitasi
+#KokGitu #sains #gravitasi
 ```
 
 ## 21. Kok susu di supermarket sering ada di paling belakang?
@@ -1084,45 +1064,43 @@ Video: folder [`Supermarket`](./Supermarket)
 **Threads** (topik: Belanja)
 
 ```text
-Cuma mau beli susu. Pulangnya satu troli.
+Niat: beli susu.
 
-Susu sering ada di paling belakang, jadi kita lewatin rak lain dulu. Di satu penelitian, tiap nambah 17 meter jalan, belanja tak terencana nambah sekitar 1 dolar.
+Struk: 14 barang. Susunya nggak ada.
 
-Tapi alasannya bisa juga sederhana: kulkasnya diisi dari gudang belakang.
-
-Niat beli satu, pulang bawa berapa?
+Terakhir kali kamu ke supermarket, niat beli apa dan pulang bawa apa?
 ```
 
 **Instagram Reels**
 
 ```text
-Aku cuma mau beli susu. Kenapa trolinya penuh?
+Niat beli susu. Pulang bawa satu troli. Susunya lupa.
 
-Perhatiin letak susunya. Ada dua kemungkinan alasannya, dan yang satu ternyata sederhana banget.
+Letak susunya ternyata bisa ada hubungannya.
 
-Simpan ini sebelum belanja bulanan.
+Main, yuk. Tulis: "niat beli ___, pulang bawa ___".
 
-#KokGitu #supermarket #belanjabulanan #tipshemat #faktaunik
+Follow sebelum belanja lagi.
+
+#KokGitu #faktaunik #supermarket
 ```
 
 **TikTok**
 
 ```text
-Niat beli susu doang, pulang bawa apa aja? Absen di komentar. #KokGitu #supermarket #belanjabulanan #samasamabelajar #faktaunik
+Niat beli ___, pulang bawa ___. Isi punyamu! #KokGitu #faktaunik #supermarket
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok susu di supermarket sering ada di paling belakang?
+Niat beli susu, pulang bawa satu troli
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Kenapa susu sering ada di ujung paling belakang supermarket? Bisa soal belanja tambahan, bisa juga soal kulkas dan gudang.
-
-Hal biasa, ternyata luar biasa.
+Kenapa susu sering ada di paling belakang? Ada dua kemungkinan alasannya. Terakhir belanja, kamu niat beli apa dan pulang bawa apa?
 
 Sumber: Hui dkk. (Journal of Marketing, 2013), Mental Floss
 
@@ -1133,48 +1111,46 @@ Sumber: Hui dkk. (Journal of Marketing, 2013), Mental Floss
 
 Video: folder [`Lift`](./Lift)
 
-**Threads** (topik: Teknologi)
+**Threads** (topik: Kantor)
 
 ```text
-Aku mencet duluan, liftnya malah lewat.
+Mencet tombol lift 10 kali nggak bikin dia datang lebih cepat.
 
-Ternyata lift biasanya nggak ngikutin siapa yang mencet duluan. Dia beresin satu arah dulu: sambil naik, ambil yang mau naik. Baru balik jemput yang mau turun.
+Aku tahu. Kamu juga tahu.
 
-Kalau ngikutin urutan pencet, dia bakal bolak-balik terus.
-
-Jadi, mencet 10 kali ngaruh nggak? Nggak. Kamu tetap ngelakuin?
+Tapi kita tetap mencet, kan?
 ```
 
 **Instagram Reels**
 
 ```text
-Udah mencet duluan, liftnya lewat gitu aja. Sakit hati.
+Kamu mencet duluan, liftnya lewat gitu aja.
 
-Ternyata dia bukan nyuekin kamu. Dia lagi beresin satu arah dulu.
+Dia bukan nyuekin kamu. Dia punya aturan sendiri.
 
-Tag teman kantor yang mencet tombol lift berkali-kali.
+Jujur: kamu mencet tombol lift sekali, atau berkali-kali biar mantap?
 
-#KokGitu #lift #kantor #teknologi #faktaunik
+Follow sambil nunggu lift.
+
+#KokGitu #faktaunik #lift
 ```
 
 **TikTok**
 
 ```text
-Mencet tombol lift 10 kali bikin lebih cepat nggak? #KokGitu #lift #kantor #samasamabelajar #faktaunik
+Mencet tombol lift: sekali atau berkali-kali? Jujur. #KokGitu #faktaunik #lift
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok lift sering lewat begitu saja?
+Kenapa lift lewat aja, padahal aku duluan?
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Kenapa lift lewat gitu aja padahal kita mencet duluan? Ini pola umum cara lift milih penumpang. Aturan tiap gedung bisa beda.
-
-Hal biasa, ternyata luar biasa.
+Dia bukan nyuekin kamu, dia lagi beresin satu arah dulu. Kamu tim mencet sekali atau berkali-kali?
 
 Sumber: Aalto University (Sorsa dkk.)
 
@@ -1188,49 +1164,47 @@ Video: folder [`Tanpa-tidur`](./Tanpa-tidur)
 **Threads** (topik: Tidur)
 
 ```text
-Tidur 8 jam sehari itu sepertiga hidup kita.
+Kamu dikasih 8 jam ekstra tiap hari karena nggak perlu tidur lagi.
 
-Kalau umurnya 75, berarti sekitar 25 tahun di kasur.
+Jawaban ideal: belajar, olahraga, bangun usaha.
 
-Buang waktu? Nggak juga. Pas kita tidur, otak tetap kerja beresin ingatan hari itu. Diduga, sekalian bersihin sisa kerjanya juga.
-
-Andai kamu dapat 8 jam ekstra tiap hari, dipakai buat apa?
+Jawaban jujurnya apa?
 ```
 
 **Instagram Reels**
 
 ```text
-25 tahun di kasur. Itu kira-kira jatah tidur kita kalau umurnya 75.
+Kalau umurmu 75, kira-kira 25 tahunnya habis di kasur.
 
-Andai manusia nggak perlu tidur, enak atau malah repot?
+Andai nggak perlu tidur, 8 jam ekstramu dipakai buat apa?
 
-Dapat 8 jam ekstra tiap hari, kamu pakai buat apa? Jawab di komentar, habis itu tidur.
+Tulis jawaban jujurnya, bukan yang buat dipamerin.
 
-#KokGitu #tidur #otak #faktaunik #andai
+Follow, terus tidur.
+
+#KokGitu #sains #tidur
 ```
 
 **TikTok**
 
 ```text
-Andai nggak perlu tidur, 8 jam ekstramu buat apa? #KokGitu #tidur #otak #samasamabelajar #faktaunik
+Nggak perlu tidur lagi. 8 jam ekstramu dipakai buat apa? Jujur! #KokGitu #sains #tidur
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Andai manusia nggak perlu tidur?
+25 tahun hidupmu habis di kasur
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Andai manusia nggak perlu tidur, dunia jadi 24 jam beneran. Tapi waktu kita tidur, otak ternyata lagi sibuk. Soal bersih-bersih otak masih dugaan, diteliti pada tikus.
-
-Hal biasa, ternyata luar biasa.
+Tidur 8 jam sehari sampai umur 75 berarti sekitar 25 tahun. Andai nggak perlu tidur, 8 jam ekstramu buat apa?
 
 Sumber: PubMed 15450165, University of Rochester
 
-#KokGitu #faktaunik #tidur
+#KokGitu #sains #tidur
 ```
 
 ## 24. Kok bank bisa tahu ATM hampir kosong?
@@ -1240,45 +1214,41 @@ Video: folder [`ATM`](./ATM)
 **Threads** (topik: Uang)
 
 ```text
-Kok bank bisa tahu ATM hampir kosong?
+ATM hampir kosong: banknya bisa tahu.
 
-Di dalamnya ada kaset uang, dipisah per pecahan. Tiap lembar yang keluar dihitung, dan sisanya kelihatan dari pusat pemantauan. Sistemnya juga nebak kapan habis, soalnya habis gajian uangnya cepat ludes.
+Dompet hampir kosong: aku tahunya pas udah di kasir.
 
-Sayangnya dompetku nggak punya fitur itu.
-
-Tanggal berapa dompetmu biasanya kosong?
+Habis gajian, uangmu biasanya bertahan berapa hari?
 ```
 
 **Instagram Reels**
 
 ```text
-Uang di ATM habis, banknya udah tahu. Uang di dompetku habis, aku baru sadar di kasir.
+Bank bisa tahu ATM hampir kosong. Aku nggak pernah tahu dompetku hampir kosong.
 
-Ternyata ATM punya cara sendiri buat ngitung sisanya.
+Habis gajian, uangmu bertahan berapa hari? Tulis angkanya aja, nggak usah dijelasin. Kita saling ngerti.
 
-Dompetmu biasanya kosong tanggal berapa? Tulis di komentar.
+Follow. Nggak ada biaya admin.
 
-#KokGitu #atm #bank #gajian #faktaunik
+#KokGitu #faktaunik #atm
 ```
 
 **TikTok**
 
 ```text
-Gajian tanggal 25, dompet kosong tanggal berapa? #KokGitu #atm #gajian #samasamabelajar #faktaunik
+Habis gajian, uangmu bertahan berapa hari? Angkanya aja. #KokGitu #faktaunik #atm
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok bank bisa tahu ATM hampir kosong?
+Bank tahu ATM kosong. Dompetku siapa yang tahu?
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Ada kaset uang, penghitung tiap lembar, dan pusat pemantauan. Ini cara bank tahu ATM hampir kosong, dan kenapa ngisi terlalu penuh juga rugi.
-
-Hal biasa, ternyata luar biasa.
+Di dalam ATM ada kaset uang, dan tiap lembarnya dihitung. Habis gajian, uangmu bertahan berapa hari?
 
 Sumber: DBS Tech Blog, Brinks Indonesia, Bloomberg Technoz
 
@@ -1292,49 +1262,47 @@ Video: folder [`Air-toilet`](./Air-toilet)
 **Threads** (topik: Rumah)
 
 ```text
-Habis disiram, airnya pergi ke mana?
+Pertanyaan yang bikin satu rumah saling lihat-lihatan:
 
-Di banyak rumah, masuk ke tangki septik. Yang berat tenggelam, yang ringan mengapung, bakteri ngurai kotorannya, airnya meresap ke tanah. Endapannya harus disedot, terus diolah.
+"Tangki septik kita terakhir disedot kapan?"
 
-Ada juga rumah yang nyambung ke pipa bawah kota.
-
-Tangki septik di rumahmu terakhir disedot kapan?
+Coba tanya sekarang. Jawabannya apa?
 ```
 
 **Instagram Reels**
 
 ```text
-Dadah! Eh, airnya pergi ke mana?
+Tiap hari kamu siram. Pernah kepikiran airnya ke mana?
 
-Perjalanannya lebih panjang dari yang aku kira, dan ada bakteri yang kerja di sana.
+Coba tanya orang rumah: tangki septik kita terakhir disedot kapan?
 
-Kirim ke orang rumah, terus tanya: tangki septik kita terakhir disedot kapan?
+Tulis jawaban mereka di komentar. Aku siapin mental.
 
-#KokGitu #toilet #rumah #lingkungan #faktaunik
+Follow buat pertanyaan yang nggak sempat kamu tanyain.
+
+#KokGitu #faktaunik #toilet
 ```
 
 **TikTok**
 
 ```text
-Tangki septik di rumahmu terakhir disedot kapan? Nah, bingung kan. #KokGitu #toilet #rumah #samasamabelajar #faktaunik
+Tanya orang rumah: tangki septik terakhir disedot kapan? Tulis jawabannya! #KokGitu #faktaunik #toilet
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Ke mana perginya air setelah kita menyiram toilet?
+Disiram, terus airnya pergi ke mana?
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Dari toilet ke tangki septik, atau lewat pipa bawah kota. Ini perjalanan air setelah disiram, lengkap sama bakteri yang bantu ngurai.
-
-Hal biasa, ternyata luar biasa.
+Perjalanan air toilet lebih panjang dari yang kukira. Tangki septik di rumahmu terakhir disedot kapan?
 
 Sumber: EPA, RRI, Lestari Kompas
 
-#KokGitu #faktaunik #lingkungan
+#KokGitu #faktaunik #toilet
 ```
 
 ## 26. Kok lagu bisa nyangkut di kepala?
@@ -1344,49 +1312,47 @@ Video: folder [`Lagu-di-kepala`](./Lagu-di-kepala)
 **Threads** (topik: Musik)
 
 ```text
-Satu potong lagu, muter di kepala tiga jam. Itu ada namanya: earworm, cacing telinga. Tenang, bukan cacing beneran.
+Tulis satu potong lirik yang susah banget hilang dari kepala.
 
-Di satu survei, lebih dari 9 dari 10 orang ngalamin tiap minggu.
+Jangan tulis judulnya. Yang baca, langsung nyanyi dalam hati.
 
-Coba ngunyah permen karet. Di satu penelitian, itu bantu ngurangin, walau nggak langsung hilang total.
-
-Sekarang yang lagi nyangkut di kepalamu lagu apa?
+Maaf duluan.
 ```
 
 **Instagram Reels**
 
 ```text
-Na na na... Aduh, nggak mau berhenti!
+Tulis judul lagu yang lagi nyangkut di kepalamu.
 
-Kalau ada lagu yang nyangkut di kepala, ada satu cara yang bisa kamu coba. Murah, tinggal dikunyah.
+Kita saling nularin. Kolom komentar ini nggak aman.
 
-Tulis lagu yang lagi nyangkut di kepalamu. Biar yang lain ketularan.
+Penawarnya ada di video, tinggal dikunyah.
 
-#KokGitu #earworm #musik #psikologi #faktaunik
+Follow kalau lagunya udah pindah ke kepalamu.
+
+#KokGitu #psikologi #lagu
 ```
 
 **TikTok**
 
 ```text
-Tulis lagu yang lagi nyangkut di kepalamu. Biar yang lain ketularan. #KokGitu #earworm #musik #samasamabelajar #faktaunik
+Tulis lagu yang lagi nyangkut di kepalamu. Kita saling nularin. #KokGitu #psikologi #lagu
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok lagu bisa nyangkut di kepala?
+Jangan baca komentar, lagunya nular
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Lagu yang muter terus di kepala namanya earworm. Kenapa bisa nyangkut, dan kenapa permen karet bisa bantu ngurangin?
-
-Hal biasa, ternyata luar biasa.
+Tulis lagu yang nyangkut di kepalamu, terus tonton cara ngusirnya. Namanya earworm, dan bukan cacing beneran.
 
 Sumber: University of Reading, Scientific American
 
-#KokGitu #faktaunik #earworm
+#KokGitu #psikologi #lagu
 ```
 
 ## 27. Kok waktu terasa makin cepat saat dewasa?
@@ -1396,13 +1362,11 @@ Video: folder [`Waktu-cepat`](./Waktu-cepat)
 **Threads** (topik: Psikologi)
 
 ```text
-Perasaan kemarin masih Januari.
+Coba scroll galeri HP-mu sampai foto paling lama.
 
-Salah satu dugaannya: waktu umur 5, setahun itu seperlima hidup kita. Di umur 50, cuma seperlima puluhnya.
+Tahun berapa?
 
-Dugaan lain: hari yang isinya sama terus, ingatannya numpuk jadi satu. Penyebab pastinya belum ketahuan.
-
-Tahun ini, hal baru apa yang pertama kali kamu coba?
+Kerasa udah selama itu nggak? Aku barusan nyoba, terus diam lima menit.
 ```
 
 **Instagram Reels**
@@ -1410,35 +1374,35 @@ Tahun ini, hal baru apa yang pertama kali kamu coba?
 ```text
 Hah? Udah akhir tahun lagi?
 
-Makin gede, waktu kok makin ngebut. Penyebab pastinya belum ketahuan, tapi ada dua dugaan yang bikin mikir.
+Makin gede, setahun makin kerasa ngebut. Kenapa, ya?
 
-Sebutin satu hal baru yang kamu coba tahun ini.
+Sebutin satu hal yang baru pertama kali kamu coba tahun ini. Sekecil apa pun.
 
-#KokGitu #waktu #psikologi #akhirtahun #faktaunik
+Follow, biar tahun depan ada hal barunya.
+
+#KokGitu #psikologi #akhirtahun
 ```
 
 **TikTok**
 
 ```text
-Tahun ini kerasa cepat banget nggak, sih? #KokGitu #waktu #psikologi #samasamabelajar #faktaunik
+Satu hal yang baru pertama kali kamu coba tahun ini apa? #KokGitu #psikologi #akhirtahun
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok waktu terasa makin cepat saat dewasa?
+Kok udah akhir tahun lagi?!
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Kenapa makin dewasa, setahun kerasa makin cepat? Ada dugaan soal umur, ada soal ingatan. Penyebab pastinya belum ketahuan.
-
-Hal biasa, ternyata luar biasa.
+Makin dewasa, waktu kerasa makin cepat. Penyebab pastinya belum ketahuan, tapi dugaannya bikin mikir. Hal baru apa yang kamu coba tahun ini?
 
 Sumber: Discover Magazine, Psychology Today, World Economic Forum
 
-#KokGitu #faktaunik #psikologi
+#KokGitu #psikologi #akhirtahun
 ```
 
 ## 28. Ada orang yang kerjanya main perosotan?
@@ -1448,50 +1412,48 @@ Video: folder [`Penguji-perosotan`](./Penguji-perosotan)
 **Threads** (topik: Pekerjaan)
 
 ```text
-"Kerja apa?"
-"Main perosotan."
+Ibu: "Kamu kerja apa sekarang?"
+Aku: "Main perosotan, Bu."
 
-Beneran ada, namanya slide tester. Yang dicek ketinggian, kecepatan, keamanan, sampai airnya. Kurang air seret, kebanyakan jadi kecepetan.
+Ini kerjaan beneran, namanya slide tester. Ada satu orang yang udah meluncur sekitar 5.000 kali.
 
-Ada satu penguji yang meluncur sekitar 5.000 kali.
-
-Kamu kuat berapa kali sebelum bosan?
+Cara kamu jelasin kerjaanmu ke ibu gimana?
 ```
 
 **Instagram Reels**
 
 ```text
-Kerjanya main perosotan. Kedengarannya santai, sampai kamu berdiri di atasnya.
+Cita-cita masa kecil yang ternyata ada gajinya: main perosotan.
 
-Ada yang dicek tiap kali meluncur, dan airnya pun harus pas.
+Tapi naik dulu ke atasnya, baru bilang berani.
 
-Tag teman yang paling cocok jadi slide tester. Atau yang paling takut tinggi.
+Kamu di atas perosotan setinggi itu: langsung meluncur atau pura-pura benerin sandal?
 
-#KokGitu #pekerjaanunik #waterpark #perosotan #faktaunik
+Follow buat kerjaan aneh lainnya.
+
+#KokGitu #pekerjaanunik #perosotan
 ```
 
 **TikTok**
 
 ```text
-Digaji buat main perosotan. Daftar atau kabur? #KokGitu #pekerjaanunik #waterpark #samasamabelajar #faktaunik
+Di atas perosotan tinggi: langsung meluncur atau pura-pura benerin sandal? #KokGitu #pekerjaanunik #perosotan
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Ada orang yang kerjanya main perosotan?
+Kerjanya main perosotan. Serius.
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Slide tester itu kerjaan beneran: ngecek tinggi, kecepatan, keamanan, dan air di perosotan. Satu pengujinya meluncur sekitar 5.000 kali.
-
-Hal biasa, ternyata luar biasa.
+Slide tester itu kerjaan beneran, dan ada penguji yang meluncur sekitar 5.000 kali. Kamu berani atau pura-pura benerin sandal?
 
 Sumber: Dnevnik.hr, Travelers Today, NHPR
 
-#KokGitu #faktaunik #pekerjaanunik
+#KokGitu #pekerjaanunik #perosotan
 ```
 
 ## 29. Kok kabin pesawat bisa cepat rapi lagi?
@@ -1501,47 +1463,45 @@ Video: folder [`Pembersih-pesawat`](./Pembersih-pesawat)
 **Threads** (topik: Pesawat)
 
 ```text
-Penumpang turun, kabin berantakan. Nggak lama, penumpang berikutnya masuk, semuanya rapi lagi.
+Ngerapiin kabin pesawat: kadang cuma dikasih 8 menit.
 
-Di pesawat kecil, tim kebersihan kabin cuma punya sekitar 15 sampai 25 menit. Kadang malah 8 menit. Makanya, meja lipat belum tentu sempat dilap.
+Ngerapiin kamarku: udah tiga minggu, masih rencana.
 
-Waktunya beda tiap maskapai.
-
-Sampahmu di pesawat dibawa atau ditinggal?
+Kamarmu sekarang kondisinya gimana, skala 1 sampai kapal pecah?
 ```
 
 **Instagram Reels**
 
 ```text
-8 menit buat ngerapiin satu kabin pesawat. Kamarku aja nggak kelar segitu.
+Mereka kadang cuma punya 8 menit buat ngerapiin satu kabin.
 
-Kenalan sama tim yang kerjanya balapan sama jam, dan cari tahu apa yang kadang nggak sempat dibersihin.
+Meja lipatnya sempat dilap nggak? Nah.
 
-Kirim ke teman yang mau terbang minggu ini.
+Mulai sekarang, kamu tim lap meja lipat sendiri atau tim pasrah?
 
-#KokGitu #pesawat #traveling #pekerjaanunik #faktaunik
+Follow sebelum boarding.
+
+#KokGitu #pekerjaanunik #pesawat
 ```
 
 **TikTok**
 
 ```text
-Meja lipat di pesawat itu dilap nggak, sih? #KokGitu #pesawat #traveling #samasamabelajar #faktaunik
+Meja lipat di pesawat: kamu lap dulu atau pasrah? #KokGitu #pekerjaanunik #pesawat
 ```
 
 **YouTube Shorts, judul**
 
 ```text
-Kok kabin pesawat bisa cepat rapi lagi?
+Kadang cuma 8 menit buat ngerapiin satu kabin
 ```
 
 **YouTube Shorts, deskripsi**
 
 ```text
-Sampah, sabuk, toilet, semuanya harus beres sebelum penumpang berikutnya masuk. Waktunya sempit, jadi ada bagian yang belum tentu sempat dibersihin.
-
-Hal biasa, ternyata luar biasa.
+Meja lipatnya belum tentu sempat dilap. Kamu tim lap sendiri atau tim pasrah? Waktunya beda tiap maskapai.
 
 Sumber: AviationPros, Which?, Your Mileage May Vary (beda-beda tiap maskapai)
 
-#KokGitu #faktaunik #pesawat
+#KokGitu #pekerjaanunik #pesawat
 ```
