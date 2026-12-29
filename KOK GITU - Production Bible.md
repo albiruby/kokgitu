@@ -229,7 +229,7 @@ Sedang dibuat sebagai video tanpa VO: J1 (kopi), "Kok bungkus keripik isinya ban
 
 ### Antrean ide berikutnya
 
-13 ide pilihan dari pemilik channel, 28 Desember 2026. Riset, naskah, dan adegannya sudah dibuat sebagai video tanpa VO; menunggu render dan rekaman VO. Judul akhirnya ada di `naskah.md` tiap folder. Judul "Gimana kalau" disamakan dengan pola pilar: "Andai".
+13 ide pilihan dari pemilik channel, 28 Desember 2026. Riset, naskah, dan adegannya sudah dibuat sebagai video tanpa VO dan sudah dirender (29 Desember 2026); tinggal rekaman VO. Judul akhirnya ada di `naskah.md` tiap folder. Judul "Gimana kalau" disamakan dengan pola pilar: "Andai".
 
 | Pilar | Topik | Isi | Catatan |
 |---|---|---|---|
