@@ -41,9 +41,12 @@ Diatur otomatis di `alat.js`: suara orang paling depan dan diratakan tiap kalima
 
 ## Musik
 
-**Semua video sekarang tanpa musik.** Kalau nanti dipakai:
+**Diputuskan: pakai lagu tema asli, satu versi untuk tiap kategori.** Daftar lagunya ada di [`gitu-3d/musik/`](../gitu-3d/musik/README.md). Belum dipasang di video mana pun; musik ikut saat render bersama suara.
 
-- Pakai satu lagu tema untuk semua episode, supaya jadi ciri channel.
-- Lisensinya harus jelas boleh untuk konten komersial di semua platform. Catat nama lagu, pembuat, tautan, dan lisensinya di sini.
-- Musik jauh di bawah suara orang, dan berhenti sebentar tepat sebelum "Kok gitu?!".
-- Lagu tren di TikTok atau Reels belum tentu boleh untuk akun bisnis atau konten bersponsor. Cek dulu.
+Pemasangannya otomatis lewat `gitu-3d/musik.js`:
+
+- Lagu dipilih dari kategori episodenya.
+- Musik berhenti tepat sebelum "Kok gitu?!", lalu masuk lagi saat pindah tempat.
+- Bar terakhir jatuh tepat di stempel logo, jadi tiga nada "kok gi-tu?" selalu menutup video.
+- Musik mengecil sendiri selama ada yang bicara.
+- Tidak perlu kredit musik di caption.

@@ -1,6 +1,6 @@
 # Musik KOK GITU?
 
-**Status: contoh, belum dipakai di video mana pun.**
+**Status: dipilih sebagai musik tetap, tapi belum dipasang di video mana pun.** Pemasangannya lewat [`musik.js`](../musik.js); baru dites di 15 dari 30 episode.
 
 Melodi dan aransemennya asli, dibuat lewat [`tema.py`](./tema.py), jadi tidak perlu mencantumkan kredit musik. Bunyi alat musiknya dari FluidR3 GM (lisensi MIT).
 
@@ -15,4 +15,4 @@ Motifnya tiga nada naik, mengikuti ucapan "Kok gi-tu?". Jawabannya tiga nada ren
 | `consumerism.mp3` | Consumerism | Bosanova ala musik supermarket |
 | `invisible-jobs.mp3` | Invisible Jobs | Klarinet dan tuba, seperti orang berangkat kerja |
 
-Satu putaran 34 sampai 46 detik dan bisa diulang. Buat ulang: `python3 musik/tema.py <folder keluaran> [nama]`.
+Satu putaran 34 sampai 46 detik dan bisa diulang. Buat ulang: `python3 gitu-3d/musik/tema.py <folder keluaran> [nama]`.

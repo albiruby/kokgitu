@@ -59,17 +59,19 @@ if (params.has('sheet')) {
   const muxer = new Muxer({
     target: new ArrayBufferTarget(), fastStart: 'in-memory',
     video: { codec: 'avc', width: W, height: H },
-    audio: { codec: 'aac', sampleRate, numberOfChannels: 1 },
+    audio: { codec: 'aac', sampleRate, numberOfChannels: 2 },
   });
   const sound = new AudioEncoder({
     output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
     error: (e) => console.error(e),
   });
-  sound.configure({ codec: 'mp4a.40.2', sampleRate, numberOfChannels: 1, bitrate: 128000 });
-  for (let i = 0; i < voice.length; i += sampleRate) {
-    const part = voice.slice(i, i + sampleRate);
-    const data = new AudioData({ format: 'f32', sampleRate, numberOfChannels: 1,
-      numberOfFrames: part.length, timestamp: Math.round(i * 1e6 / sampleRate), data: part });
+  sound.configure({ codec: 'mp4a.40.2', sampleRate, numberOfChannels: 2, bitrate: 192000 });
+  const { denganMusik } = await import('./musik.js');
+  const campur = await denganMusik(params.get('ep') || 'video', voice, CUES, DURATION), frames = campur.length / 2;
+  for (let i = 0; i < frames; i += sampleRate) {
+    const part = campur.slice(2 * i, 2 * (i + sampleRate));
+    const data = new AudioData({ format: 'f32', sampleRate, numberOfChannels: 2,
+      numberOfFrames: part.length / 2, timestamp: Math.round(i * 1e6 / sampleRate), data: part });
     sound.encode(data);
     data.close();
   }

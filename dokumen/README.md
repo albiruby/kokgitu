@@ -24,5 +24,4 @@ Aturan gambar, kartu ikon, dan cara memegang benda ada di [`AGENTS.md`](../AGENT
 
 1. Stempel dan catatan sumber mungkin tertutup caption aplikasi. Lihat [area aman](./teks.md#area-aman).
 2. Gelembung Andai baru dipakai penuh di satu episode What If. Lihat [transisi](./kamera-transisi.md#transisi).
-3. Musik: tetap tanpa musik, atau pakai satu lagu tema. Lihat [musik](./bunyi.md#musik).
-4. Tanggal mulai tayang. Lihat [kalender](./kalender.md).
+3. Tanggal mulai tayang. Lihat [kalender](./kalender.md).
