@@ -1,4 +1,5 @@
 # setelan alat lokal dan gambar percobaan
-.claude/
+.claude/*
+!.claude/skills/
 gitu-3d/preview/
 __pycache__/
