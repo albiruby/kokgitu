@@ -37,6 +37,8 @@ Setelah ada perubahan, ubah barisnya. Kolom "Sumber" diisi "Sudah" setelah semua
 | 29 | [Kok susu di supermarket sering ada di paling belakang?](../Supermarket) | Consumerism | 42 dtk | Belum | Tanpa VO | Belum |  |
 | 30 | [Andai manusia nggak perlu tidur?](../Tanpa-tidur) | What If | 47 dtk | Belum | Tanpa VO | Belum |  |
 
+Semua video tanpa VO di repo dirender sebelum model Bapak, Penguji, dan rambut bob (Ibu, Kakak, Penguji) diperbarui. Penampilan barunya ikut saat render ulang bersama suara.
+
 Durasi video tanpa VO masih sementara. Panjang akhirnya mengikuti rekaman.
 
 ## Urutan sampai siap tayang

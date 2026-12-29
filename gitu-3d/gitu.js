@@ -185,18 +185,28 @@ const BANGS = [
 const SIDES = (y) => [-1, 1].map((s) => [[s * 1.0, 0.3, 0.3], [s * 1.28, -0.2, 0.45], [s * 1.08, y, 0.5], 0.2]);
 const HAIR = {
   gitu: { f: hairShape(LOCKS), h: 0.034 },
-  // Tara: poni, cambang panjang, kuncir kuda
+  // Tara: poni, cambang panjang, kuncir kuda. Bob: volumenya menutup telinga
   tara: { f: hairShape([...BANGS, ...SIDES(-0.95), [[0, 0.75, -0.95], [0.1, 1.45, -1.9], [0.25, -0.75, -1.95], 0.5]]), h: 0.038, tie: true },
-  bob: { f: hairShape([...BANGS, ...SIDES(-1.0)], { low: -1.12, ears: false, volume: (x, y, z) => ellipsoidD(x, y + 0.35, z + 0.25, 1.38, 1.15, 1.08) }), h: 0.042 },
+  bob: { f: hairShape([...BANGS, ...SIDES(-1.0)], { low: -1.12, ears: false, volume: (x, y, z) => smin(ellipsoidD(x, y + 0.35, z + 0.25, 1.38, 1.15, 1.08), ellipsoidD(Math.abs(x) - 1.08, y + 0.5, z + 0.06, 0.42, 0.62, 0.44), 0.25) }), h: 0.042 },
   pendek: { f: hairShape([
     [[-0.3, 1.0, 0.5], [-0.1, 1.5, 0.85], [0.55, 1.42, 0.9], 0.36], [[0.2, 1.0, 0.4], [0.6, 1.5, 0.6], [1.0, 1.15, 0.6], 0.34],
     [[-0.7, 0.8, 0.4], [-0.8, 1.2, 0.8], [-0.25, 1.35, 1.0], 0.3]], { low: -0.5 }), h: 0.042 },
   cepak: { f: hairShape([], { low: -0.5 }), h: 0.042 }, // di bawah topi
 };
-// topi: mahkota menutup rambut, lidah topi ke depan
-const capD = (x, y, z) => smin(
-  smax(ellipsoidD(x, y - 0.12, z + 0.05, 1.32, 1.38, 1.26), 0.42 - 0.12 * z - y, 0.05),
-  smax(ellipsoidD(x, y - 0.5 + 0.12 * (z - 1), z - 0.95, 1.0, 0.09, 0.95), 0.4 - z, 0.1), 0.06);
+// topi: mahkota dan lidahnya dua bentuk terpisah, supaya garis di sambungannya bersih
+const crownD = (x, y, z) => smax(ellipsoidD(x, y - 0.12, z + 0.05, 1.32, 1.38, 1.26), 0.42 - 0.12 * z - y, 0.05);
+// dibuat dari bola yang dipipihkan dan dilengkungkan, karena tepi setipis ini jadi bergerigi lewat polygonize
+const visorShape = () => {
+  const g = new THREE.SphereGeometry(1, 72, 28), p = g.attributes.position, n = g.attributes.normal, R = [1.04, 0.085, 0.95];
+  for (let i = 0; i < p.count; i++) {
+    const [ux, uy, uz] = [p.getX(i), p.getY(i), p.getZ(i)], x = ux * R[0], z = uz * R[2];
+    p.setXYZ(i, x, uy * R[1] - 0.12 * z - 0.12 * x * x, z);
+    // normal permukaan sesudah dilengkungkan
+    const ny = uy / R[1], v = V(ux / R[0] + ny * 0.24 * x, ny, uz / R[2] + ny * 0.12).normalize();
+    n.setXYZ(i, v.x, v.y, v.z);
+  }
+  return g;
+};
 
 function hair(head, look) {
   const style = HAIR[look.hairStyle];
@@ -206,7 +216,11 @@ function hair(head, look) {
     const ring = mesh(new THREE.TorusGeometry(0.3, 0.13, 12, 32), toon(C.orange, 0.004), head, V(0.03, 1.0, -1.3));
     ring.rotation.x = 0.75;
   }
-  if (look.cap) mesh(shape('topi', () => polygonize(capD, [-1.5, 0.1, -1.5], [1.5, 1.7, 2.05], 0.04)), toon(look.cap), head);
+  if (look.cap) {
+    mesh(shape('topi', () => polygonize(crownD, [-1.5, 0.1, -1.5], [1.5, 1.7, 1.4], 0.04)), toon(look.cap), head);
+    mesh(shape('lidah-topi', visorShape), toon(look.cap), head, V(0, 0.45, 0.95));
+    ellipsoid(head, toon(look.cap, 0.004), V(0, 1.5, -0.05), 0.13, 0.07, 0.13);
+  }
 }
 
 
@@ -226,7 +240,10 @@ export const EXPRESSIONS = {
 
 const FX = 1.02, FY0 = -1.2, FY1 = 0.75;
 
-function faceTexture(name, mouth, lash) {
+// jarak garis senyum dari tengah, mengikuti lebar tiap bentuk mulut
+const SENYUM = { laugh: 0.53, panic: 0.46, open: 0.42, nguap: 0.4, half: 0.36, smile: 0.35 };
+
+function faceTexture(name, mouth, { lash, kerut }) {
   const e = mouth ? { ...EXPRESSIONS[name], mouth } : EXPRESSIONS[name];
   const cv = document.createElement('canvas');
   cv.width = 1024; cv.height = 980;
@@ -321,13 +338,18 @@ function faceTexture(name, mouth, lash) {
     g.beginPath(); g.moveTo(-0.2, -0.88); g.quadraticCurveTo(0, -0.79, 0.22, -0.8);
     g.strokeStyle = ink; g.lineWidth = 0.065; g.stroke();
   }
+  if (kerut) for (const s of [-1, 1]) { // garis senyum untuk pemeran yang lebih tua
+    const x = SENYUM[e.mouth] || 0.34;
+    g.beginPath(); g.moveTo(s * (x - 0.03), -0.58); g.quadraticCurveTo(s * (x + 0.08), -0.66, s * (x + 0.08), -0.8);
+    g.strokeStyle = kerut; g.lineWidth = 0.04; g.stroke();
+  }
   const t = new THREE.CanvasTexture(cv);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
   return t;
 }
 
-function face(head, name, lash) {
+function face(head, name, look) {
   const N = 72;
   const g = new THREE.PlaneGeometry(1, 1, N, N);
   const p = g.attributes.position, uv = g.attributes.uv;
@@ -341,10 +363,23 @@ function face(head, name, lash) {
     uv.setXY(i, (x + FX) / (FX * 2), (y - FY0) / (FY1 - FY0));
   }
   const textures = {};
-  const texture = (n, mouth) => (textures[`${n}/${mouth || ''}`] ||= faceTexture(n, mouth, lash));
+  const texture = (n, mouth) => (textures[`${n}/${mouth || ''}`] ||= faceTexture(n, mouth, look));
   const m = new THREE.MeshBasicMaterial({ map: texture(name), transparent: true, depthWrite: false });
   mesh(g, m, head);
   return (n, mouth) => { m.map = texture(n, mouth); };
+}
+
+// kacamata bulat: bingkai mengikuti lengkung wajah, gagang masuk ke balik rambut
+function kacamata(head, color) {
+  const mat = toon(color, 0.0015), R = 0.385, cx = 0.475, cy = -0.15, cz = 0.99, turn = 0.42;
+  const rim = (s, a) => V(s * (cx + R * Math.cos(a) * Math.cos(turn)), cy + R * Math.sin(a), cz - R * Math.cos(a) * Math.sin(turn));
+  for (const s of [-1, 1]) {
+    const o = mesh(new THREE.TorusGeometry(R, 0.036, 12, 56), mat, head, V(s * cx, cy, cz));
+    o.rotation.y = s * turn;
+    limb(head, mat, rim(s, 0.25), V(s * 1.2, 0, 0.35), 0.036, 0.036);
+  }
+  const curve = new THREE.QuadraticBezierCurve3(rim(-1, Math.PI - 0.2), V(0, cy + 0.14, cz + 0.2), rim(1, Math.PI - 0.2));
+  mesh(new THREE.TubeGeometry(curve, 16, 0.036, 10), mat, head);
 }
 
 // ---------- badan ----------
@@ -535,8 +570,9 @@ function buildHead(name, look) {
   head.position.set(0, 5.75, 0);
   mesh(shape('kepala', () => polygonize(headD, [-1.45, -1.35, -1.15], [1.45, 1.35, 1.15], 0.045)), toon(look.skin), head);
   for (const s of [-1, 1]) ellipsoid(head, toon(C.ear, 0), V(s * 1.2, -0.5, 0.035), 0.1, 0.17, 0.045);
-  head.userData.setExpression = face(head, name, look.lash);
+  head.userData.setExpression = face(head, name, look);
   hair(head, look);
+  if (look.kacamata) kacamata(head, look.kacamata);
   return head;
 }
 
@@ -782,9 +818,9 @@ export const POSES = {
 // pemeran lain: rangka yang sama dengan Gitu, beda rambut dan pakaian
 export const CAST = {
   tara: { hairStyle: 'tara', hair: '#4A2C22', lash: true, watch: false, shirt: '#F7C65B', collar: '#D9A53A', shorts: '#4A6FA5', strap: '#C96FB5' },
-  bapak: { hairStyle: 'cepak', cap: '#E8533F', skin: '#E3A06C', watch: false, shirt: '#FDF6ED', collar: '#DDD0BD', shorts: '#8F5A2E', strap: '#4DA3D9' },
+  bapak: { hairStyle: 'cepak', cap: '#E8533F', skin: '#E3A06C', kerut: '#A9683C', watch: false, shirt: '#FDF6ED', collar: '#DDD0BD', shorts: '#8F5A2E', strap: '#4DA3D9' },
   ibu: { hairStyle: 'bob', hair: '#3A2620', lash: true, skin: '#F2B686', watch: false, shirt: '#C96FB5', collar: '#A5508F', shorts: '#5B3A66', strap: '#7CBF5B' },
   kakak: { hairStyle: 'bob', hair: '#231F24', lash: true, watch: false, shirt: '#4DA3D9', collar: '#3A86B8', shorts: '#FDF6ED', strap: '#E8533F' },
-  penguji: { hairStyle: 'bob', hair: '#231F24', lash: true, watch: false, shirt: '#FFFFFF', collar: '#C9D3D2', shorts: '#4A6FA5', long: '#4A6FA5', strap: '#E8533F' },
+  penguji: { hairStyle: 'bob', hair: '#231F24', lash: true, kacamata: '#231F24', watch: false, shirt: '#FFFFFF', collar: '#C9D3D2', shorts: '#4A6FA5', long: '#4A6FA5', strap: '#E8533F' },
   mas: { hairStyle: 'pendek', skin: '#C98A58', shirt: '#7CBF5B', collar: '#5E9C41', shorts: '#4A4750', strap: '#E8533F', watch: false },
 };

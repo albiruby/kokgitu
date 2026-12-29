@@ -20,6 +20,6 @@ Yang benar adalah model 3D, karena itu yang tampil di video.
 | Sol sandal | Sewarna tali | Putih |
 | Telinga Ibu, Kakak, Penguji | Kelihatan | Tertutup rambut |
 | Warna | Bisa bergeser sedikit, misalnya kulit dan kaus Bapak | Kode warna di `CAST` dalam `gitu-3d/gitu.js` |
-| Garis senyum Bapak | Ada | Belum ada |
+| Kacamata Penguji | Tidak ada | Bulat, bingkai hitam, supaya beda dari Kakak |
 
 Salah ketik di gambar yang bisa diabaikan: "Color Paletts" di sheet Bapak dan "Eurekal" di sheet Penguji.

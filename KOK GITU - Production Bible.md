@@ -98,11 +98,11 @@ Kamar Gitu, gang dengan warung, minimarket, jalan raya dan pangkalan ojol, pusat
 | Karakter | Fungsi | Penampilan |
 |---|---|---|
 | Tara | Teman Gitu yang menganggap semua hal wajar. Datar, cuek. "Ya emang gitu." | Rambut cokelat berkuncir dengan ikat oranye, kaus kuning, celana biru, tali sandal ungu muda |
-| Bapak | Figuran | Topi merah, kaus krem putih, celana cokelat, tali sandal biru |
+| Bapak | Figuran | Topi merah, garis senyum, kaus krem putih, celana cokelat, tali sandal biru |
 | Ibu | Figuran | Rambut bob cokelat, kaus merah muda keunguan, celana ungu, tali sandal hijau |
 | Kakak | Figuran, sering jadi pekerja | Rambut bob hitam, kaus biru, celana krem putih, tali sandal merah |
 | Mas | Figuran | Rambut pendek berjambul, kaus hijau, celana abu-abu, tali sandal merah |
-| Penguji | Penguji bau | Rambut bob hitam, kaus putih, celana panjang biru, tali sandal merah |
+| Penguji | Penguji bau | Rambut bob hitam, kacamata bulat hitam, kaus putih, celana panjang biru, tali sandal merah |
 | Bu Sari | Pemilik warung | Belum pernah muncul, baru namanya di papan warung |
 
 Semua memakai sandal jepit bersol putih. Gambarnya ada di [`model-sheet/`](./model-sheet/README.md), kode warnanya ada di `CAST` dalam `gitu-3d/gitu.js`. Hanya Gitu dan Tara yang bicara.
