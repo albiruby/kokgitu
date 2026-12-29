@@ -105,7 +105,7 @@ Kamar Gitu, gang dengan warung, minimarket, jalan raya dan pangkalan ojol, pusat
 | Penguji | Penguji bau | Rambut bob hitam, kaus putih, celana panjang biru, tali sandal merah |
 | Bu Sari | Pemilik warung | Belum pernah muncul, baru namanya di papan warung |
 
-Semua memakai sandal jepit bersol putih. Kode warnanya ada di `CAST` dalam `gitu-3d/gitu.js`. Hanya Gitu dan Tara yang bicara.
+Semua memakai sandal jepit bersol putih. Gambarnya ada di [`model-sheet/`](./model-sheet/README.md), kode warnanya ada di `CAST` dalam `gitu-3d/gitu.js`. Hanya Gitu dan Tara yang bicara.
 
 ## 4. Template Episode
 

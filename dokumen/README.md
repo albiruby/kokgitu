@@ -6,6 +6,7 @@ Mulai dari [Production Bible](../KOK%20GITU%20-%20Production%20Bible.md) untuk g
 |---|---|
 | Menulis naskah | [Gaya nulis](./gaya-nulis.md) |
 | Merekam suara | [Suara](./suara.md) |
+| Melihat penampilan pemeran | [Model sheet](../model-sheet/README.md) |
 | Memilih tempat | [Katalog lokasi](./lokasi.md) |
 | Memilih atau membuat benda | [Katalog properti](./properti.md) |
 | Mengatur kamera dan transisi | [Kamera dan transisi](./kamera-transisi.md) |
